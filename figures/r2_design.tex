@@ -1,0 +1,33 @@
+% Figure: the R2 procedure (Section 3.3.4) and the hypothesis limbs each phase feeds
+% (Section 3.3.6, Table B1). Maintained by hand: a change to the procedure or to a
+% limb's measure must be carried here.
+\begin{altfigure}{Flow diagram of the R2 study, read from the top. Three familiarity self-ratings come first. Phase 1, current practice: Scenarios A and C, six baseline questions each and the interventions recommended, with any tools used at work, each declared; it feeds H1(a), the Phase 1 count of characteristics; H2(a), whether the infrastructure-service distinction is in the record; H3(a), the baseline intervention mapped onto the instrument's levels; and H4, the Scenario C output. Phase 1 is then locked and only then is the instrument served. Phase 2, the AIDE: every input assigned, or skipped, for both scenarios without any output shown, at most the three deciding gap questions asked, of 16; it feeds H1(a), the Phase 2 count and the novelty count; H3(a), the computed intervention; and H4, the Scenario C output. The inputs are then locked together. The outputs are revealed one scenario at a time, each with its sensitivity to each input; each is rated for the appropriateness of its direction and for its realism, and the interventions now recommended are given, which feeds H1(a), the rest of the Phase 2 record, and H3(b). Phase 3, the written debrief: the 16-item list beside the practitioner's own Phase 1 answers, raised or not, and the importance of each, and whether the distinction was present in Phase 1, in part, or not; it feeds H1(b), the importance of items coded novel; H2(a), the practitioner's judgement; and H2(c), the importance of the items that carry the distinction.}
+  \begin{tikzpicture}[rufig,
+    node distance=4.5mm and 9mm,
+    stage/.style={figcard, align=left, font=\sffamily\scriptsize, text width=6.9cm},
+    limb/.style={figcard, align=left, font=\sffamily\scriptsize, text width=4.9cm, fill=figCard},
+    lock/.style={fignote, align=left}
+  ]
+    \node[stage] (start) {\textbf{Three familiarity self-ratings} (1--5): \acs{DORA}, the \acs{EU} \acs{AI} Act, provider lifecycle practice};
+    \node[stage, below=of start] (p1) {\figstep{1}{Phase 1: current practice}\\ Scenarios A and C, six baseline questions each and the interventions recommended; any tool used at work, an {\hypersetup{linkcolor=figInk}\acs{AI}} assistant and web search included, each declared};
+    \node[stage, below=10mm of p1] (p2) {\figstep{2}{Phase 2: the \acs{AIDE}}\\ every input assigned, or skipped, for both scenarios, with an optional evidence note and no output shown; at most the 3 deciding gap questions of 16};
+    \node[stage, below=10mm of p2] (rev) {\textbf{Reveal}, one scenario at a time\\ each output shown with its sensitivity to each input, then rated for its direction and its realism (1--5); the interventions now recommended};
+    \node[stage, below=of rev] (p3) {\figstep{3}{Phase 3: written debrief}\\ the 16-item list beside the practitioner's own Phase~1 answers: raised in Phase~1 or not, and the importance of each (1--5); the distinction present in Phase~1, in part, or not};
+    \node[limb, right=of p1] (l1) {\textbf{H1(a)} the Phase 1 count\\ \textbf{H2(a)} the distinction in the record\\ \textbf{H3(a)} the baseline intervention\\ \textbf{H4} the Scenario C output};
+    \node[limb, right=of p2] (l2) {\textbf{H1(a)} the Phase 2 count and novelty\\ \textbf{H3(a)} the computed intervention\\ \textbf{H4} the Scenario C output};
+    \node[limb, right=of rev] (l3) {\textbf{H1(a)} the rest of the Phase 2 record\\ \textbf{H3(b)} the appropriateness rating};
+    \node[limb, right=of p3] (l4) {\textbf{H1(b)} the importance of novel items\\ \textbf{H2(a)} the practitioner's judgement\\ \textbf{H2(c)} the importance of the items that carry the distinction};
+    \draw[figflow] (start) -- (p1);
+    \draw[figflow] (p1) -- node[lock, right] {Phase 1 locked; the instrument served only now} (p2);
+    \draw[figflow] (p2) -- node[lock, right] {inputs locked together, then the outputs shown} (rev);
+    \draw[figflow] (rev) -- (p3);
+    \draw[figflowsmall] (p1) -- (l1);
+    \draw[figflowsmall] (p2) -- (l2);
+    \draw[figflowsmall] (rev) -- (l3);
+    \draw[figflowsmall] (p3) -- (l4);
+    \node[fignote, anchor=south] at (l1.north) {what each phase feeds};
+    \begin{pgfonlayer}{figpanel}
+      \node[figpanel, fit=(start)(p3)(l1)(l4)] {};
+    \end{pgfonlayer}
+  \end{tikzpicture}
+\end{altfigure}

@@ -1,0 +1,80 @@
+% Dot chart of the R1 content validity ratios. The values are those of Table D1
+% (appendices/generated/cvr_table.tex); maintained by hand in this repository.
+% The shaded band at the right holds the anchors rated by four experts, which
+% have no CVR; it is outside the numeric axis.
+
+\begin{altfigure}{Dot chart of the content validity ratio (CVR) of each of the 34 version 1.0 anchors, one row per dimension, against the critical value of .736 for five raters. RI-4 and RI-5 reach 1.00 and pass. 14 anchors are at .60 and 14 at .20, below the critical value; the 3 at .20 marked with a cross, CP-0, CP-1, CP-2, are rejected. U-2, U-3, C-3 and PD-1 were rated by four experts and are unrated; they sit in a shaded band to the right of the axis, outside its scale.}
+\begin{tikzpicture}[rufig, x=1cm, y=1cm]
+\begin{pgfonlayer}{background}
+\fill[figCard] (13.850,.35) rectangle (15.150,-4.690);
+\end{pgfonlayer}
+\draw[figRule, line width=.3pt] (3.650,.35) -- (3.650,-4.690);
+\node[fignote, anchor=north] at (3.650,-4.740) {.00};
+\draw[figRule, line width=.3pt] (5.570,.35) -- (5.570,-4.690);
+\node[fignote, anchor=north] at (5.570,-4.740) {.20};
+\draw[figRule, line width=.3pt] (9.410,.35) -- (9.410,-4.690);
+\node[fignote, anchor=north] at (9.410,-4.740) {.60};
+\draw[figRule, line width=.3pt] (13.250,.35) -- (13.250,-4.690);
+\node[fignote, anchor=north] at (13.250,-4.740) {1.00};
+\node[anchor=north, font=\sffamily\scriptsize\bfseries, text=figMuted] at (8.450,-5.190) {CVR};
+\draw[HRred, line width=1.1pt] (10.716,.35) -- (10.716,-4.690);
+\node[fignote, anchor=north, text=HRred!80!black] at (10.716,-4.740) {.736};
+\node[anchor=south, font=\sffamily\scriptsize, text=figInk] at (10.716,.38) {critical value at $N = 5$};
+\draw[figRule, dashed, line width=.4pt] (13.850,.35) -- (13.850,-4.690);
+\node[anchor=south, font=\sffamily\scriptsize, text=figInk] at (14.550,.38) {unrated ($N = 4$)};
+\node[anchor=south, font=\sffamily\scriptsize\bfseries, text=figInk] at (5.570,.05) {14 anchors};
+\node[anchor=south, font=\sffamily\scriptsize\bfseries, text=figInk] at (9.410,.05) {14 anchors};
+\node[anchor=south, font=\sffamily\scriptsize\bfseries, text=figInk] at (13.250,.05) {2};
+\node[anchor=south, font=\sffamily\scriptsize\bfseries, text=figInk] at (14.550,.05) {4};
+\node[anchor=east, font=\sffamily\scriptsize, text=figInk] at (3.35,.000) {Volatility};
+\fill[figMuted!50] (8.870,.000) circle (.15); \node[font=\sffamily\tiny\bfseries, text=figInk] at (8.870,.000) {0};
+\fill[figMuted!50] (9.230,.000) circle (.15); \node[font=\sffamily\tiny\bfseries, text=figInk] at (9.230,.000) {1};
+\fill[figMuted!50] (9.590,.000) circle (.15); \node[font=\sffamily\tiny\bfseries, text=figInk] at (9.590,.000) {2};
+\fill[figMuted!50] (9.950,.000) circle (.15); \node[font=\sffamily\tiny\bfseries, text=figInk] at (9.950,.000) {3};
+\node[anchor=east, font=\sffamily\scriptsize, text=figInk] at (3.35,-.620) {Uncertainty};
+\fill[figMuted!50] (9.230,-.620) circle (.15); \node[font=\sffamily\tiny\bfseries, text=figInk] at (9.230,-.620) {0};
+\fill[figMuted!50] (9.590,-.620) circle (.15); \node[font=\sffamily\tiny\bfseries, text=figInk] at (9.590,-.620) {1};
+\draw[figInk, line width=.7pt, fill=white] (14.370,-.620) circle (.15); \node[font=\sffamily\tiny\bfseries, text=figInk] at (14.370,-.620) {2};
+\draw[figInk, line width=.7pt, fill=white] (14.730,-.620) circle (.15); \node[font=\sffamily\tiny\bfseries, text=figInk] at (14.730,-.620) {3};
+\node[anchor=east, font=\sffamily\scriptsize, text=figInk] at (3.35,-1.240) {Complexity};
+\fill[figMuted!50] (5.390,-1.240) circle (.15); \node[font=\sffamily\tiny\bfseries, text=figInk] at (5.390,-1.240) {0};
+\fill[figMuted!50] (5.750,-1.240) circle (.15); \node[font=\sffamily\tiny\bfseries, text=figInk] at (5.750,-1.240) {2};
+\fill[figMuted!50] (9.410,-1.240) circle (.15); \node[font=\sffamily\tiny\bfseries, text=figInk] at (9.410,-1.240) {1};
+\draw[figInk, line width=.7pt, fill=white] (14.550,-1.240) circle (.15); \node[font=\sffamily\tiny\bfseries, text=figInk] at (14.550,-1.240) {3};
+\node[anchor=east, font=\sffamily\scriptsize, text=figInk] at (3.35,-1.860) {Ambiguity};
+\fill[figMuted!50] (9.410,-1.860) circle (.15); \node[font=\sffamily\tiny\bfseries, text=figInk] at (9.410,-1.860) {0};
+\fill[figMuted!50] (5.210,-1.860) circle (.15); \node[font=\sffamily\tiny\bfseries, text=figInk] at (5.210,-1.860) {1};
+\fill[figMuted!50] (5.570,-1.860) circle (.15); \node[font=\sffamily\tiny\bfseries, text=figInk] at (5.570,-1.860) {2};
+\fill[figMuted!50] (5.930,-1.860) circle (.15); \node[font=\sffamily\tiny\bfseries, text=figInk] at (5.930,-1.860) {3};
+\node[anchor=east, font=\sffamily\scriptsize, text=figInk] at (3.35,-2.480) {Resource criticality};
+\fill[figMuted!50] (9.230,-2.480) circle (.15); \node[font=\sffamily\tiny\bfseries, text=figInk] at (9.230,-2.480) {1};
+\fill[figMuted!50] (9.590,-2.480) circle (.15); \node[font=\sffamily\tiny\bfseries, text=figInk] at (9.590,-2.480) {3};
+\fill[figMuted!50] (5.570,-2.480) circle (.15); \node[font=\sffamily\tiny\bfseries, text=figInk] at (5.570,-2.480) {2};
+\fill[figInk] (13.070,-2.480) circle (.15); \node[font=\sffamily\tiny\bfseries, text=white] at (13.070,-2.480) {4};
+\fill[figInk] (13.430,-2.480) circle (.15); \node[font=\sffamily\tiny\bfseries, text=white] at (13.430,-2.480) {5};
+\node[anchor=east, font=\sffamily\scriptsize, text=figInk] at (3.35,-3.100) {Provider discretion};
+\fill[figMuted!50] (8.870,-3.100) circle (.15); \node[font=\sffamily\tiny\bfseries, text=figInk] at (8.870,-3.100) {2};
+\fill[figMuted!50] (9.230,-3.100) circle (.15); \node[font=\sffamily\tiny\bfseries, text=figInk] at (9.230,-3.100) {3};
+\fill[figMuted!50] (9.590,-3.100) circle (.15); \node[font=\sffamily\tiny\bfseries, text=figInk] at (9.590,-3.100) {4};
+\fill[figMuted!50] (9.950,-3.100) circle (.15); \node[font=\sffamily\tiny\bfseries, text=figInk] at (9.950,-3.100) {5};
+\draw[figInk, line width=.7pt, fill=white] (14.550,-3.100) circle (.15); \node[font=\sffamily\tiny\bfseries, text=figInk] at (14.550,-3.100) {1};
+\node[anchor=east, font=\sffamily\scriptsize, text=figInk] at (3.35,-3.720) {Resource concentration};
+\fill[figMuted!50] (4.850,-3.720) circle (.15); \node[font=\sffamily\tiny\bfseries, text=figInk] at (4.850,-3.720) {1};
+\fill[figMuted!50] (5.210,-3.720) circle (.15); \node[font=\sffamily\tiny\bfseries, text=figInk] at (5.210,-3.720) {2};
+\fill[figMuted!50] (5.570,-3.720) circle (.15); \node[font=\sffamily\tiny\bfseries, text=figInk] at (5.570,-3.720) {3};
+\fill[figMuted!50] (5.930,-3.720) circle (.15); \node[font=\sffamily\tiny\bfseries, text=figInk] at (5.930,-3.720) {4};
+\fill[figMuted!50] (6.290,-3.720) circle (.15); \node[font=\sffamily\tiny\bfseries, text=figInk] at (6.290,-3.720) {5};
+\node[anchor=east, font=\sffamily\scriptsize, text=figInk] at (3.35,-4.340) {Countervailing power};
+\draw[figInk, line width=1.1pt] (5.110,-4.440) -- (5.310,-4.240) (5.110,-4.240) -- (5.310,-4.440);
+\draw[figInk, line width=1.1pt] (5.470,-4.440) -- (5.670,-4.240) (5.470,-4.240) -- (5.670,-4.440);
+\draw[figInk, line width=1.1pt] (5.830,-4.440) -- (6.030,-4.240) (5.830,-4.240) -- (6.030,-4.440);
+\fill[figInk] (1.100,1.620) circle (.15);
+\node[anchor=west, font=\sffamily\scriptsize, text=figInk] at (1.32,1.62) {passes: retained unchanged};
+\fill[figMuted!50] (7.600,1.620) circle (.15);
+\node[anchor=west, font=\sffamily\scriptsize, text=figInk] at (7.82,1.62) {below the critical value: revised};
+\draw[figInk, line width=1.1pt] (1.000,1.070) -- (1.200,1.270) (1.000,1.270) -- (1.200,1.070);
+\node[anchor=west, font=\sffamily\scriptsize, text=figInk] at (1.32,1.17) {below the critical value: rejected};
+\draw[figInk, line width=.7pt, fill=white] (7.600,1.170) circle (.15);
+\node[anchor=west, font=\sffamily\scriptsize, text=figInk] at (7.82,1.17) {rated by four: revised on the comments alone};
+\end{tikzpicture}
+\end{altfigure}

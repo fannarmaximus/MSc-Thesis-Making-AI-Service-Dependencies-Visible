@@ -1,0 +1,68 @@
+% =============================================================================
+% preamble/config.tex — Template switches (read BEFORE \documentclass)
+% =============================================================================
+% Everything a student chooses about the SHAPE of the document is here; names,
+% titles and dates are in preamble/metadata.tex. The class (ruthesis.cls) checks
+% every value and stops the build with a clear message if one is mistyped.
+% =============================================================================
+
+% --- Language of the document ---------------------------------------------
+% english   : American English main text (APA default); Icelandic abstract second.
+% icelandic : Icelandic main text, headings and lists; English abstract second.
+\newcommand{\RUlanguage}{english}
+
+% --- Document type ----------------------------------------------------------
+% thesis       : B.Sc./M.Sc. thesis         -> "Thesis of 30 ECTS credits ..."
+% dissertation : Ph.D. dissertation         -> "Dissertation submitted ...", a thesis
+%                committee instead of supervisors/examiner, ISBN/ISSN on the copyright page
+% report       : final project report       -> "Project Report of 12 ECTS credits ..."
+\newcommand{\RUdocumentType}{thesis}
+
+% --- Paper and apa7 mode ----------------------------------------------------
+% a4paper (RU default) or b5paper (printed dissertations).
+\newcommand{\RUpaper}{a4paper}
+% man : APA professional-manuscript look (double-spaced body, running head). RU default.
+% doc : APA "document" look (single-spaced, no running head), closer to a printed book.
+\newcommand{\RUapamode}{man}
+
+% --- Body text --------------------------------------------------------------
+% single : single-spaced, as RU's official LaTeX thesis template. Default.
+% double : double-spaced, as APA's manuscript format and RU library's APA Word template.
+\newcommand{\RUspacing}{single}
+\newif\ifRUnumberedheadings \RUnumberedheadingstrue % headings 1, 1.1, 1.1.1 (RU's official template); false: unnumbered APA headings
+\newif\ifRUchapterbreaks    \RUchapterbreakstrue     % each chapter starts on a new page, a right-hand page in print; false: chapters run on (APA)
+
+% --- Optional parts (true = included) --------------------------------------
+% Every optional page is on, so you can see it in the PDF; each of your own pages
+% says so in a blue note. Switch off the ones you do not need (a PDF-only Skemman
+% copy usually leaves out the signature and library-permission pages).
+\newif\ifRUsecondabstract   \RUsecondabstracttrue   % abstract in the other language (RU rules ask for both)
+\newif\ifRUsignaturepages   \RUsignaturepagesfalse  % signature + library-permission pages (print copies)
+\newif\ifRUblankverso       \RUblankversotrue       % blank back of the title page / odd-page starts (double-sided print)
+\newif\ifRUdedication       \RUdedicationfalse
+\newif\ifRUacknowledgments  \RUacknowledgmentstrue
+\newif\ifRUpreface          \RUprefacefalse
+\newif\ifRUcoi              \RUcoifalse             % Declaration of Competing Interests (off: the employment is disclosed in the methods, 3.3.7)
+\newif\ifRUaidisclosure     \RUaidisclosuretrue     % Disclosure of AI Integration
+% This thesis's own switch (not the template's): the constructed seven-capability estate in 4.1.4.
+\newif\ifRUestate           \RUestatetrue           % the constructed seven-capability estate in 4.1.4 (set false to leave it out)
+\newif\ifRUglossary         \RUglossarytrue      % restored 14 Dec 2026 (examiner: risk, risk vector, standards' definitions)
+\newif\ifRUsymbols          \RUsymbolsfalse
+\newif\ifRUcclicense        \RUcclicensefalse       % CC BY-NC-ND statement on the copyright page (as in the official RU template)
+\newif\ifRUrunninghead      \RUrunningheadfalse      % APA running head (short title in capitals) in the page header
+\newif\ifRUapatitlepage     \RUapatitlepagefalse    % plain APA manuscript title page INSTEAD of the RU title page
+\newif\ifRUtodolist         \RUtodolistfalse        % list of open \todo items after the front matter (drafts only)
+
+% --- RU logo on the title page ---------------------------------------------
+% tikz : the logo drawn by rulogo.sty (the same drawing the official RU template
+%        ships). Default, and the one this thesis uses.
+% file : the logo as a PDF you supply at figures/ru-logo.pdf (not in this repository,
+%        and not used here).
+% none : no logo (e.g. when RU's printed cover carries it).
+% The RU logo is a registered trademark of Reykjavik University in every case.
+\newcommand{\RUlogo}{tikz}
+
+% --- Cover PDF --------------------------------------------------------------
+% RU's library produces the printed cover; to make it page 1 of the electronic copy,
+% give the path of its PDF here. Empty in this thesis.
+\newcommand{\RUcoverPDF}{}

@@ -1,0 +1,707 @@
+% appendices/instrument_specification.tex — the AIDE v2.0 specification in the thesis's style.
+% Converted on 8 Nov 2026 from the study's document of record; the thesis copy is the
+% published one. Left out: the notes for practitioners who administer the instrument
+% (the reporting colours), the purpose and version notes, the
+% logic-verification note (the body reports it), and the document's own reference list.
+% chktex-file 36 (function notation such as max(PD, RC) and legal subdivisions such as Art.~28(3), not parentheticals)
+% chktex-file 13 (a capital letter before a colon, a semicolon or a paragraph end, never a sentence end inside a paragraph)
+
+\subsection{Scope and Scoring Conventions}\label{app:spec_conventions}
+
+The instrument is administered in five steps (\secref{sct:4.1.5}). Steps 1--4 are assessed per capability, the unit of assessment defined below (\appref{app:spec_scope}); Step 5 scores the programme and portfolio tiers across capabilities and runs on its own cadence (\appref{app:spec_step5}).
+
+\subsubsection{Scope: What Is Assessed, and What Is Not}\label{app:spec_scope}
+
+\textbf{Unit of assessment.} One \ac{AI} capability as deployed: the model the capability uses, reached through its access channel (a provider's \ac{API}, a cloud platform, a vendor product, or weights the institution runs itself), together with the components that change the model's behaviour in use: provider-side filters and guardrails, the serving runtime and middleware. An application that uses several models is assessed once per model-dependent capability; a platform is assessed only through the capabilities that run on it.
+
+\textbf{Not scored.} Model quality, accuracy, bias, robustness and drift, data quality, and the institution's wider \ac{AI}-governance maturity. These are governed elsewhere: by the \ac{EU} \ac{AI} Act's requirements for high-risk systems \parencite{EuropeanParliamentCo2024}, by model risk management, and by \ac{DORA}'s \ac{ICT} risk-management framework \parencite{EuropeanParliamentCo2022a}. \ac{AIDE} scores dependency on the parties that control the model and the institution's ability to leave them. Where one of these properties bears on dependency (whether the institution can detect a behaviour change, whether its tests and monitors are portable), it is scored under the dimension named for it (U, RC).
+
+\subsubsection{Who Supplies the Evidence}\label{app:spec_evidence}
+
+\textbf{Two roles.} A governance assessor scores. The technical owner of the capability, the engineer or architect responsible for it, assembles the evidence before the scoring sitting: the record of model and behaviour changes and how they were detected (V, U), the dependency map and its components (C), the alternatives tested and the provider-specific share of the capability's performance (RC, GD8), and the contract and published lifecycle terms (PD, Step~3). Third-party-risk and \ac{DORA} records the institution already holds (the register of information, the business-impact analysis, the exit plan) are used as evidence rather than collected again. The institution's \ac{AI} governance function administers all five steps (\secref{sct:4.1.5}).
+
+\textbf{Evidence before scoring.} The evidence is collected before the sitting. An item the technical owner cannot evidence is recorded as unevidenced; how such an item bears on the score is left to the next version (\secref{sct:6.3}).
+
+\textbf{Assessor competence.} The assessor needs working knowledge of \ac{DORA}'s \ac{ICT} third-party requirements and of the \ac{EU} \ac{AI} Act's classification rules. The technical content of the \ac{AI} anchors (model versions, weights, fine-tuning) is carried by the technical owner's evidence, not assumed of the assessor.
+
+\textbf{Independent review.} Every assessment is reviewed by a governance function that has no commercial stake in the sourcing decision and did not make the sourcing recommendation. The review covers the Step~2 scores and their evidence; from Elevated intensity (\ac{VUCA} total 5 or more) it extends to the Step~3 answers and the Step~4 placement (\appref{app:spec_vuca_summary}). At High intensity and where the intervention is Architectural Redesign, an external governance assessment is added (\appref{app:spec_logic}).
+
+\textbf{Reuse, with one limit.} A platform's approval, for example a cloud centre of excellence's sign-off of an \ac{AI} platform, does not answer the model-layer questions. They are asked per capability, because the model, its versions and its provider terms differ between capabilities on the same platform.
+
+\subsubsection{Scoring Semantics (All Graded Scales)}\label{app:spec_semantics}
+\begin{itemize}
+  \item Anchor descriptions are behavioural exemplars of ordered dependency levels, not exhaustive partitions of every possible profile; a band applies when at least its threshold conditions are met, and a band's threshold conditions are read cumulatively: meeting a single clause of a band's description does not by itself trigger that band.
+  \item Where a capability's profile meets the conditions of more than one band, the assessor assigns the \textbf{highest} (most dependency-acknowledging) applicable score. The Strategic Optionality scale, whose levels are ordered by the strongest \textit{demonstrated} form of exit capability, is scored conversely: assign the \textbf{lowest} score whose condition is demonstrably met.
+  \item The sentences of an anchor description are that level's threshold conditions and are read together; parenthetical examples (``e.g.'' or ``for example'') illustrate a condition and are not conditions themselves. % chktex 38 (the full stop belongs to the abbreviation e.g., not to the sentence)
+  \item Where the capability under assessment has no operating history of its own (a pre-contract assessment under \ac{DORA} Art.~28(4) or Art.~29), the history-based conditions in the anchors (announced changes, deprecations, migrations, incidents) are scored on the provider's documented track record for comparable deployments (the same model family through the same access channel, over the 24 months before the assessment) and on its published retirement schedule and lifecycle policy, which give forward evidence of the changes to come.
+  \item Hard constraints in the scoring prompts (e.g., PT-RC1) resolve by the same stringency principle as the intervention logic: where two constraints conflict, the more dependency-acknowledging constraint prevails, unless the prompt states its own precedence for that conflict, in which case the stated precedence governs.
+  \item \textbf{Hosting neutrality.} Hosting mode is not itself a score. Where the model runs (a provider's \ac{API}, a cloud platform, the institution's own infrastructure) moves a score only through the control over the model it confers: a pinned copy of the weights is beyond the provider's power to change, and a bound the institution can enforce limits it. A self-hosted stack's own changes (runtime, middleware, templates, licence terms, unpinned updates) count as a hosted provider's changes do, and every clause is read for hosted and self-hosted deployments alike. The one intended difference is stated at PD-2: a bound the institution can enforce is control over the model; a published floor the provider can withdraw is not.
+\end{itemize}
+
+\subsubsection{Where the Numbers Come From}\label{app:spec_numbers}
+
+Every threshold in this instrument falls into one of three classes. 
+
+\begin{enumerate}
+  \item \textbf{Read from law.} The value is not a design choice: the instrument reads a classification the institution already holds under \ac{EU} regulation. RI-4 turns on the \enquote{critical or important function} test of \ac{DORA} Art.~3(22) (the fact; that it maps to level 4 rather than 5 is a stipulation of the third class); PT-RC3 on the institution's own classification under its policy on the use of \ac{ICT} services supporting critical or important functions (Art.~28(2)); PT-RC1(a) and (b) on whether the output is the operative or evidentiary basis of a regulatory obligation: the fact each clause reads is of this class; the scores it then attaches ($\ge$4, 5) are stipulations of the third class. Where the facts are contested, the dispute is with the regulation or with the institution's own application of it (PT-RC3 reads the institution's own classification), not with this instrument.
+
+  \item \textbf{Structure from theory.} A theory fixes the \textit{form} of a rule without fixing its number. \ac{RDT}'s conjunctive definition of dependence
+  \parencite{pfefferExternalControlOrganizations1978a}, reviewed in \secref{sct:2.2.1}, is why Resource Criticality gates escalation to Architectural Redesign and Veto rather than being traded off inside the index: the criticality cap (\appref{app:spec_logic}). Asset specificity and hold-up \parencite{Williamson1985}, also reviewed in \secref{sct:2.2.1}, are why concentration and discretion are read together in the Hold-up Exposure Flag rather than separately (\appref{app:spec_holdup}). Real-options logic \parencite{dixitInvestmentUncertainty1994} is why irreversible interventions are reserved for high stakes (\appref{app:spec_rationale}). In each case the theory warrants the structure; it does not warrant the cut-point.
+
+  \item \textbf{Stipulated by design.} The remaining values are the designer's cut-points, adopted to make the instrument decide rather than because any source fixes them. These include: the \ac{VUCA} governance intensity bands (\appref{app:spec_vuca_summary}); the Dependency Index band boundaries at 6/9/12 (\appref{app:spec_di}); the unit weights of the index; the criticality cap at RI $\le$2; the provider-power floors on the two upper \ac{VUCA} paths (min(PD, RC) $\ge$3 and $\ge$4); the danger-quadrant (\appref{app:spec_matrix}) and hold-up cut-points; PT-RC1's five-business-day substitute test and its failure-tolerance test against the major-incident classification criteria; and the scores PT-RC1(a) and (b) attach to the facts they read ($\ge$4 and 5). The numeric thresholds inside the anchor descriptions (the 24-month change window and the notice periods of the Volatility anchors and of Provider Discretion level 4, the 12-month forecast horizon and the 24-month window of the Uncertainty anchors, the migration horizons and the 50\% provider-specific share of the Resource Concentration anchors) are stipulations of this class too. The values listed first were put to the R1 expert panel as stringency judgements (\secref{sct:4.2.3}); the thresholds inside the anchors were rated with their anchors, and the values v2.0 introduces (PD-4's 24-month window; the 24-month exit window on the model generation in use, in RC-1 and PF-SO1; RC-4's 50\% share, which version~1.0 applied to the institution's investment and v2.0 applies to the capability's performance; U-3's count of more than one unexplained change within 24 months; and the 24-month track record read before a commitment, \appref{app:spec_semantics}) were not put to R1. The programme- and portfolio-tier cut-points are stipulations of the same kind and are not on the stringency scale either: the concentration bands, the substitutability bands and their override window, the systemic-exposure and strategic-optionality anchors, and PF-SO1's test-exit window (the model generation in use, at most 24 months). R1 assessed those two tiers for face plausibility only (\secref{sct:3.3.3}). RI-5's major-incident limb is of this third class, not the first, although the panel rated it as an anchor rather than judging it on the stringency scale: it reads reportability under \ac{DORA} Art.~19, but that reportability turns on a classification made after an incident has occurred (Art.~18(1) and Delegated Regulation (EU) 2024/1772;~\cite{europeancommissionCommissionDelegatedRegulation2024}), so treating a capability's prospective failure as a reportable major incident is the designer's stipulation, not a value the Regulation fixes. None of the values of this class has been calibrated against outcomes; \secref{sct:6.3} names the calibration, against cases whose outcome is known.
+\end{enumerate}
+
+\subsection{Step 1: VUCA Pre-Diagnostic}\label{app:spec_step1}
+
+The \ac{VUCA} pre-diagnostic (\secref{sct:4.1.3}) calibrates governance intensity before the structural dependency conditions (Step 2) are scored; its output also feeds the \ac{BANI} failure-mode prediction (\secref{sct:2.2.4}), recorded provisionally here and completed at the end of Step 2 (three of the four prediction rules reference the Step 2 RC and PD scores), and gates the portfolio-tier Aggressive posture (Step 5).
+
+The four dimensions are adapted from the \ac{VUCA} Meter of \textcite{fridgeirssonVUCAlityProjectsNew2021}; \secref{sct:4.1.3} sets out what was borrowed, changed, and departed from. Score the following four dimensions for the specific \ac{AI} capability under assessment. Each dimension is scored 0–3 using the anchor descriptions below. Score based on the current state of the capability and its provider environment, not on a hypothetical worst case or on institutional averages. A change counts where it reached this capability: it altered the model, interface, terms or availability the capability uses, whether or not the institution noticed it at the time. A change the provider made to other models or services describes the environment but does not raise this capability's scores. For a self-hosted capability, the changes counted are those of the stack the institution runs (the serving runtime, middleware, prompt templates, and any model update it pulls), as a hosted provider's are. A capability running in production on a preview model or interface is scored as such: preview terms carry no notice commitment, so its changes count as short-notice changes.
+
+\subsubsection{Dimension V: Volatility}
+
+\textbf{Definition.} The rate and magnitude of change in what this capability depends on (the model, its interface, its terms and its availability), whether the change comes from the primary provider or, for a self-hosted capability, from the stack the institution runs.
+
+\specanchor{V-0}{Stable}
+The model and interface the capability depends on have been unchanged in the past 24 months, or every change was announced with $\ge$6 months' notice and the institution's own testing showed it left the capability's behaviour unchanged; a provider's ``backward-compatible'' label alone does not establish this. Deprecation events are absent or infrequent (fewer than one material event per 24 months). Availability and effective cost have been stable. The direction of the provider, or of the stack's maintainers, is readable and consistent.
+
+\specanchor{V-1}{Moderate change}
+1–2 changes to model behaviour, interface, terms or availability reached the capability in the past 24 months and required adaptation by the institution. Changes were announced with $\ge$2 months' notice. Availability dips and effective-cost changes (including a change in token consumption at an unchanged list price, or in self-hosted compute cost) were absorbed within the service and budget plan. The direction of the provider, or of the stack's maintainers, is broadly predictable. Deprecation events occurred but were manageable within standard planning horizons.
+
+\specanchor{V-2}{Rapid change}
+3 or more changes to model behaviour, interface, terms, availability or effective price (including token consumption, or self-hosted compute cost) reached the capability in the past 24 months. At least one required prompt re-engineering, interface adjustment, or fine-tuning rework by the institution. At least one was announced with less than 2 months' notice.
+
+\specanchor{V-3}{Discontinuous}
+Changes reaching the capability are frequent and abrupt: at least one change to model behaviour, access terms or interface arrived with less than 4 weeks' notice or without notice and forced rework or a service interruption, and changes arrive faster than the institution can revalidate the capability between them. The current capability state may not persist through the next contract renewal cycle.
+
+\par\textbf{Scoring note.} The Volatility anchors are distinct from Provider Power, Axis 2 of the project tier. V scores the rate and magnitude of change, not causal opacity, which is Uncertainty.
+
+\subsubsection{Dimension U: Uncertainty}
+
+\textbf{Definition.} The degree to which the behaviour of what the provider supplies (the model together with the provider-side filters and guardrails that shape its outputs) is knowable: whether the institution can detect a change in it, explain the change, and anticipate how it will behave, from available information and its own testing. For a self-hosted model, the object is the model as obtained and the stack the institution runs around it.
+
+\specanchor{U-0}{Causal relationships clear}
+The institution can explain the behaviour of the model and of the provider's filters and guardrails from the contract, the provider's technical documentation, and its own track record with them. It monitors the capability's outputs and tests them across versions, so a behaviour change would be detected. Behaviour changes are explained in release notes, specifically enough for the institution to anticipate the effect on its own use; a notice that a change was made, or a general characterisation of it (for example ``improved instruction following''), is not enough. The institution can assess, with reasonable confidence, how the model will behave 12 months from now.
+
+\specanchor{U-1}{Some unknowns; analytic tools available}
+Some aspects of the model's behaviour, or of the provider's filters and guardrails, are not publicly documented, but the institution can assess them using available proxies (provider communications, independent benchmarks, third-party assessments) and its own monitoring, which would detect a behaviour change. The provider's track record is assessable. The institution has sufficient information to make a reasoned 12-month forecast, though with \mbox{acknowledged} gaps; where a behavioural change has occurred, the institution has been able to explain it (to identify what in the change produced the effect; naming the release it arrived with is not enough), even if only through its own analysis rather than the provider's disclosure.
+
+\specanchor{U-2}{Causal opacity; provider update schedules undisclosed}
+The provider does not disclose model training changes, alignment intervention schedules, changes to its filters and guardrails, or the reasons for output behaviour changes. The institution cannot reliably predict model behaviour changes from provider communications. At least one material output behaviour change has occurred in the past 24 months whose behavioural effect the institution was neither notified of in advance nor given an explanation for afterwards, and which it has not been able to explain through its own analysis: notice that a change is coming, without notice of what it will do, does not count as notice of the behavioural effect.
+
+\specanchor{U-3}{Causal mechanism unknown}
+Changes in the model's behaviour can be neither explained nor anticipated by any available route. More than one material behaviour change in the past 24 months has gone unexplained (by the provider, by independent sources, and by the institution's own analysis), and such changes recur without a pattern the institution can plan around. No published lifecycle or change policy covers the changes that have reached the capability, so the institution's governance function has no basis for a reasoned view of what comes next. U-3 concerns changes, not the model's internal mechanism: no provider can explain how a large model works internally, and that alone does not score U-3.
+
+\par\textbf{Detection and disclosure.} An institution that cannot detect a behaviour change cannot score U-0 or U-1: a change it did not detect is not one it could explain. Where the institution integrates a general-purpose \ac{AI} model into its own \ac{AI} system, the information and documentation the model's provider must make available to it under the \ac{EU} \ac{AI} Act (Art.~53(1)(b); not owed, under Art.~53(2), for a model released under a free and open-source licence without systemic risk) is evidence of disclosure, as is, where the institution becomes the provider of a high-risk \ac{AI} system built on another's, the information and technical access Art.~25(2) requires of the initial provider, unless that provider excluded the change to high-risk use. What the institution received is evidence for U-0 and U-1; what it requested and could not obtain is evidence for U-2.
+
+\par\textbf{Scoring note.} U and A (Ambiguity) are distinct: Uncertainty is about the institution's \textit{epistemic access} to causal relationships (can we know, even with analysis?); Ambiguity is about whether \textit{governance concepts and frameworks} apply stably (is there a stable classification category?). Non-disclosure alone does not establish U-2; apply the complete U-2 anchor. A\nobreakdash-2 concerns uncertain application of a known governing framework; uncertainty over which framework governs is addressed by A-3.
+
+\subsubsection{Dimension C: Complexity}\label{app:spec_vuca_c}
+
+\textbf{Definition.} The degree of interdependence among the components the capability depends on: the number of interacting layers, and whether their interactions are predictable. C measures the structure of the dependency, not the sophistication of the model: a sophisticated model in a simple deployment scores low, and a simple function in a many-layered stack scores high. Layers are counted on both sides of the hosting choice: a host and a model provider, or the model maker, serving runtime, middleware and guardrails of a self-hosted stack.
+
+\specanchor{C-0}{Low interdependency; linear relationships}
+The capability has a simple dependency structure: one use case and at most two layers whose changes can reach it (for example a model provider and the platform that hosts it, or a model maker and the runtime the institution serves it on), with no further components between them and the capability. The relationship between a change in any layer and its operational consequence is direct and predictable. No emergent dynamics across layers.
+
+\specanchor{C-1}{Many variables; manageable interdependencies}
+The capability involves several interacting layers (for example a model provider, a host, a system integrator, and the middleware, guardrails, data-leak prevention, monitoring and test environments around the model, whether a provider supplies them or the institution runs them), but the interdependencies are documented and their failure modes understood. For each layer the institution records whether it raises dependency (a provider-controlled filter the institution cannot change or take with it) or lowers it (an abstraction that lets the model be replaced). The institution can map the full dependency chain and assess the impact of a change at any layer.
+
+\specanchor{C-2}{High interdependency; emergent dynamics}
+The capability involves multiple interacting layers (model, interface, filters and guardrails, middleware, output parsing, downstream system integration) where a change at one layer produces non-obvious effects at others. At least once, a change in some layer, at a provider or in the institution's own stack, produced unexpected downstream effects that no component-level analysis predicted.
+
+\specanchor{C-3}{Non-decomposable; complex adaptive system dynamics}
+The capability is embedded in a dependency stack whose full set of interactions cannot be mapped in advance. At least one prior change in some layer, at a provider or in the institution's own stack, produced system-wide effects the institution could not explain or predict from its understanding of the components. After that change, the institution's recorded attempt to restore the capability to its earlier baseline failed; that record is the evidence that the capability is not recoverable to a predictable baseline.
+
+\subsubsection{Dimension A: Ambiguity}
+
+\textbf{Definition.} The degree to which established governance frameworks, regulatory classifications, and institutional concepts provide stable, shared reference points for assessing the \ac{AI} capability.
+
+\specanchor{A-0}{Clear meaning; governance concepts stable and shared}
+The capability is clearly classifiable under existing regulatory frameworks (e.g., \ac{DORA}, the \ac{EU} \ac{AI} Act, or the sectoral outsourcing regime), and clear classification is not enough on its own: the institution's governance function and the relevant supervisor share a common understanding of how to classify and govern this capability, and the institution has established practice for meeting the requirements. No definitional disputes. This is the state of a capability whose classification was settled before adoption.
+
+\specanchor{A-1}{Disputed interpretation in some areas}
+The capability is broadly classifiable under existing frameworks, but either some specific provisions are disputed or unclear (the institution has engaged its supervisor on, or has identified without yet raising, at least one classification question that remains unresolved) or the classification is clear and the shared understanding with the supervisor, or the institution's established practice for meeting it, is not yet in place. The institution is operating under a reasonable but uncertain interpretation of its governance obligations in at least one dimension.
+
+\specanchor{A-2}{Governance concepts contested; no shared framework between institution and regulator}
+The framework that governs the capability is known, but the institution and its supervisor do not share a consistent way of applying it: at least one significant governance dimension within it (criticality classification, third-party risk categorisation, \ac{AI} Act risk class) is actively uncertain and would require supervisory guidance to resolve. The institution is operating on a reasonable but unvalidated interpretation.
+
+\specanchor{A-3}{Fundamental ambiguity; no stable regulatory reference class}
+No established regulatory framework provides a clear governance classification for this capability: the institution cannot determine which framework's requirements govern it, because multiple competing classifications could apply and independent analysis does not resolve them; which supervisor has primary jurisdiction, and how the requirements would apply to this dependency structure, may then also be open. Any governance decision the institution takes rests on a bet about future regulatory interpretation.
+
+\par\textbf{Scoring A.} Clear classification is necessary for A-0 but not sufficient: a capability clearly classifiable as a high-risk \ac{AI} system under the \ac{EU} \ac{AI} Act scores A-0 only once the institution and its supervisor share how it is governed and the institution has established practice for it; until then it is A-1. A capability in a regulatory grey zone (for example an \ac{AI} system that pre-sorts consumer-credit applications before a human assessment, where it is open whether this is an Annex III 5(b) creditworthiness use or, if it profiles no natural person, a preparatory task outside high-risk under Art.~6(3)(d)) scores A-2 where the governing framework is known but its application is uncertain, and A-3 where which framework governs is itself open. A is re-scored at the annual re-execution of Steps 1--5 (\appref{app:spec_lifecycle}) and whenever the institution's role under the \ac{EU} \ac{AI} Act changes, for example when it modifies a system and becomes its provider. At a pre-contract assessment, A-3 holds the decision until the classification is resolved (\appref{app:spec_logic}); for a capability already in production it enters the \ac{VUCA} total like any other~score.
+
+\subsubsection{VUCA Pre-Diagnostic Summary and Governance Intensity}\label{app:spec_vuca_summary}
+
+After scoring all four dimensions (0–3 each), sum the scores and apply the governance intensity mapping (Table~\ref{tab:spec_vuca_intensity}):
+
+\Needspace{18\baselineskip}
+{\small\captionsetup{font=normalsize}%
+\begin{xltabular}{\textwidth}{@{}L{1.4cm} L{3.6cm} Y@{}}
+\caption{VUCA Pre-Diagnostic Governance Intensity Mapping}\label{tab:spec_vuca_intensity}\\
+\toprule
+\textbf{Total} & \textbf{Governance intensity} & \textbf{Effect on tier scoring} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Total} & \textbf{Governance intensity} & \textbf{Effect on tier scoring} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{\footnotesize\textit{(continued)}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+0–4 & \textbf{Standard} & Apply tier scoring thresholds as specified \\
+    5–8 & \textbf{Elevated} & Borderline axis scores resolve conservatively: apply the High-Resilience additions to any Moderate (3) axis score and flag a Moderate--Moderate placement for independent review, rather than reclassifying it into the danger quadrant (Step 4); extend Step 2's documented evidence base to the Step 3 gap-diagnostic answers and the Step 4 placement \\
+    9–11 & \textbf{High} & Apply maximum threshold stringency; require independent external assessment of all axis scores; escalate all project-tier "moderate" quadrant decisions to programme tier. The per-capability intervention is Architectural Redesign where min(PD, RC) $\ge$3, subject to the RI $\le$2 criticality cap and the Veto triggers (\appref{app:spec_logic}) \\
+    12 & \textbf{Critical} & Framework evaluation suspended; initiate crisis governance protocol; no new \ac{AI} sourcing decisions until the \ac{VUCA} total falls below 9: an institution-wide circuit-breaker, separate from the per-capability intervention (\appref{app:spec_logic}). The per-capability intervention is Veto where min(PD, RC) $\ge$4, subject to the RI $\le$2 criticality cap (see the criticality cap, \appref{app:spec_logic}) \\
+\end{xltabular}}
+{\footnotesize\raggedright\textit{\notelabel.} The total is the sum of the four \acs{VUCA} scores, each 0 to 3; the High row's \enquote{maximum threshold stringency} and \enquote{moderate} quadrant decisions are not defined further, and whether they can be applied as written is untested; \acs{VUCA} = Volatility, Uncertainty, Complexity, and Ambiguity; RI = resource criticality; PD = provider discretion; RC = resource concentration; min(PD, RC) = the lower of the two.\par}
+
+\medskip
+Table~\ref{tab:spec_bani} gives the \ac{BANI} failure-mode prediction rules. Multiple \ac{BANI} failure modes may be predicted simultaneously. Two or more activating modes raise an advisory \ac{BANI} flag, recorded in the assessment record, which informs the intervention tier without determining it: it strengthens the case for the programme-tier barbell and for the High-Resilience additions and identifies which failure modes those measures must address, but it does not by itself override the scored intervention output (the Step~2 Dependency Index, the project-tier matrix, and the intervention cascade).
+
+\Needspace{20\baselineskip}
+{\small\captionsetup{font=normalsize}%
+\begin{xltabular}{\textwidth}{@{}L{4.0cm} L{4.0cm} Y@{}}
+\caption{BANI Failure-Mode Prediction Rules (Derived Output)}\label{tab:spec_bani}\\
+\toprule
+\textbf{VUCA profile} & \textbf{Predicted \ac{BANI} failure mode} & \textbf{Meaning for governance} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{VUCA profile} & \textbf{Predicted \ac{BANI} failure mode} & \textbf{Meaning for governance} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{\footnotesize\textit{(continued)}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+V$\ge$2 + RC (Step 2) $\ge$ 4 & \textbf{Brittleness} & Single-point concentration means any provider disruption causes nonlinear capability loss; redundancy does not help (redundancy fails simultaneously) \\
+    U$\ge$2 + PD (Step 2) $\ge$ 3 & \textbf{Anxiety} & Governance cannot form stable assessments; the institution is exposed to decisions it cannot anticipate and cannot contractually constrain \\
+    C$\ge$2 + RC (Step 2) $\ge$ 3 & \textbf{Nonlinearity} & Interventions at one layer produce unpredictable effects at others; switching providers does not restore capability to a predictable baseline \\
+    A$\ge$2 + U$\ge$2 & \textbf{Incomprehensibility} & Even after a disruption event, the institution cannot explain what happened, assign accountability, or prevent recurrence (Ambiguity supplies the absence of shared meaning, Uncertainty the unknowable causal mechanism) \\
+\end{xltabular}}
+{\footnotesize\raggedright\textit{\notelabel.} A derived output, not scored by the assessor; + joins conditions that must all hold; the nonlinearity explanation describes the failed restoration the C-3 anchor reserves, which \secref{sct:5.3} takes up; \acs{BANI} = Brittle, Anxious, Nonlinear, and Incomprehensible; \acs{VUCA} = Volatility, Uncertainty, Complexity, and Ambiguity; V, U, C, and A = the Volatility, Uncertainty, Complexity, and Ambiguity scores, each 0 to 3; PD = provider discretion; RC = resource concentration.\par}
+
+\subsection{Step 2: RDT Dependency Assessment}\label{app:spec_step2}
+
+Score the three \textcite{pfefferExternalControlOrganizations1978a} dependency conditions (\secref{sct:2.2.1}) for this specific capability.
+
+Document the evidence base for each score; the completed dependency assessment must then be independently reviewed (\appref{app:spec_evidence}), a structural safeguard: teams invested in a provider relationship are taken to be the least able to score that provider's discretion objectively.
+
+The three conditions are scored independently.
+
+\subsubsection{Condition 1: Resource Criticality (RI), 1--5}
+
+\textbf{Definition.} How important this \ac{AI} capability is to the institution's goals: what its failure would do to the service, to the institution's regulated obligations and to its continuity.
+
+\speccode{RI-1} Experimental or convenience use; no regulated output; manual substitute readily available with no measurable degradation of the service.
+
+\speccode{RI-2} Operational benefit; on failure the process runs on its manual substitute at reduced efficiency; no regulatory output.
+
+\speccode{RI-3} Significant operational function, as recorded in the institution's business-impact analysis or availability rating; degradation causes a service quality decline measurable against the recovery or service objectives set there; regulated output possible but not primary.
+
+\speccode{RI-4} Critical regulated function: an \ac{ICT} service supporting a critical or important function (\ac{DORA} Art.~3(22)); failure causes regulatory non-compliance or material client impact.
+
+\speccode{RI-5} Mission-critical; failure threatens business continuity, triggers systemic exposure (a dependency whose failure would propagate beyond the institution; Step 5), or constitutes a major \ac{ICT}-related incident reportable under \ac{DORA} Art.~19.
+
+\par\textbf{Reading RI.} RI-1 is available only to a contained use: a sandbox or a limited user group whose failure reaches no customer and no regulated process. An experimental use that is not contained is scored at least RI-2. The same containment is a condition of the barbell risk end (Step~5). RI-1 marks the boundary of no dependence; the outputs already treat RI-1 and RI-2 alike (the criticality cap), so the distinction records how the capability is used rather than changing what is prescribed. RI-4 reads \ac{DORA} Art.~3(22) in full: a function is critical or important if its disruption would materially impair the institution's financial performance or the soundness or continuity of its services and activities, or if its discontinued, defective or failed performance would materially impair its continuing compliance with its authorisation or its other financial-services obligations. The anchor names the compliance and client-impact consequences; the financial-performance limb is part of the test as well.
+
+\subsubsection{Condition 2: Provider Discretion (PD), 1--5}
+
+\textbf{Definition.} How far the provider can change, restrict, reprice or withdraw the model, or access to it, without the institution's consent.
+
+Discretion is the provider's capacity for unilateral governance: to alter, withhold, restrict, reprice, or deprecate access without the institution's consent. It is distinct from concentration: a provider can have high discretion over a resource even when alternatives exist, and low discretion over a self-hosted resource even when no alternatives exist.
+
+\speccode{PD-1} The institution holds a pinned revision of a permissively licensed model and serves it itself: the model maker cannot alter the deployed weights, and no ongoing access depends on it. What freezing costs is stated, not hidden: updates to the serving runtime and middleware, security fixes included, bring change back in and are scored under V. Weights pulled without pinning, or held under a licence the model maker can change or terminate, do not meet PD-1: the licence, acceptable-use terms and update channel are the model maker's levers and are scored on the rungs above, as a hosted provider's are.
+
+\speccode{PD-2} Provider retains the right to alter the service, but the institution's exposure to \textit{model-layer} change is contractually bounded: a committed availability window for the named model version the capability runs on, advance notice of its successor, and a testing period before any forced migration. The constraint is on \textit{when} the provider may change the model the institution depends on, not on whether it may, and what it buys is time to revalidate or to leave. A service-level or availability commitment alone does not satisfy this level: it constrains delivery of the service, not the behaviour of the model. The bound may come from the model maker, the host, or a sector clause set: whoever supplies it, provided the institution can enforce it against its counterparty. A published floor the provider can withdraw is not a bound; it is PD-3, or PD-4 where it has not been kept. This is the one intended difference between hosting arrangements: a hosted capability without an enforceable bound does not reach PD-2.
+
+\speccode{PD-3} No enforceable bound on model-layer change, but the provider publishes a lifecycle and minimum-notice commitment for the model version the capability runs on (retirement dates, notice of successors) and has kept it: no change that reached the capability arrived with less notice than the commitment promised. Behaviour changes are announced but not subject to institution approval. The provider can also alter pricing, rate limits, capacity allocation and data-handling terms (prompt routing, retention, residency) under its standard terms; these are secondary levers at this level.
+
+\speccode{PD-4} In the past 24 months, at least one material unilateral change that reached the capability (to model behaviour, to its retirement or successor, or to its access or data-handling terms) arrived with less than 60 days' notice, or with less notice than the provider's own published commitment; changes on a preview model or interface count as short-notice changes. No contractual constraint on future changes; the institution has no recourse beyond switching. A published lifecycle or minimum-notice commitment exists but has not been kept, or does not cover the change.
+
+\speccode{PD-5} The provider controls the model, its alignment, its retirement and successors, and its access and data-handling terms with no constraint of any kind: neither an enforceable bound nor a published lifecycle or minimum-notice commitment the institution can plan against. The institution has no governance input and no recourse other than exit.
+
+\par\textbf{What counts as short notice.} PD-4's 60 days corresponds to the two-month threshold V-1 and V-2 use, and like them it counts changes that reached the capability, over the past 24 months. Volatility reads the same notice as the rate of change and Provider Discretion as the provider's power to act unilaterally, so one short-notice change may count in both; whether the change's behavioural effect was explained is scored under U. A government measure that blocks or restricts access to a provider or a model is a forced change outside the provider's discretion: it is not scored here, but in the gap diagnostic (GD7) and as a forced switch under RC.
+
+\subsubsection{Condition 3: Resource Concentration (RC), 1--5}\label{app:spec_rc}
+
+\textbf{Definition.} How few real alternatives the capability has: how many functional equivalents the institution can use, and how much of the capability (prompts, fine-tunes, evaluation set, data) it could take to one.
+
+Concentration is the inverse of substitutability, and portability orders it: what the institution can export and revalidate elsewhere (prompts, fine-tunes, evaluation sets, and the configuration, metadata and logs held on the provider's platform) decides how far an alternative is a real one. The \ac{EU} Data Act's switching rules (Arts.~23--31) give the institution a floor: its exportable data, the input and output data including metadata generated by its use of the service, but not the provider's own protected assets (Art.~2(38)). Concentration also reflects market structure (how many functional equivalents exist in the market the institution can use) and the institution's own switching position. A provider that falls behind (an outperforming alternative the institution cannot reach, or loss of access to the latest models) raises the switching pressure without adding an alternative, and is read here.
+
+\par\textbf{What counts as a functional equivalent.} An alternative is a functional equivalent only if it can carry the capability at the institution's production volume and latency, beyond reproducing its outputs on a test set, and only if it does so in the languages the capability must work in: an alternative that passes a general benchmark but fails the institution's own language validation is not an equivalent. The rate limits, quota tiers, regional availability and context-window limits at issue here are \textit{the alternative's}, under the institution's own load: an alternative that cannot sustain it is not an alternative, and the capability is more concentrated than a count of vendors suggests. The \textit{incumbent's} exercise of the same levers (throttling, quota denial, capacity-tier gating) is an act of provider discretion and is scored under PD, not here. The two are different facts about different parties, and a score on one is not evidence for the other. The capacity test qualifies the existing attribute rather than adding one: the scale still orders substitutability, not capacity. Alternatives are counted in the market the institution can use, including the legal and language constraints of a small national market. An alternative whose data-handling terms (prompt routing, retention, residency) the institution cannot accept is not an equivalent, and a successor that requires such terms is a forced switch. A government measure that blocks access to a provider or model is a forced switch outside the provider's discretion: what is counted is the alternatives that remain.
+
+\speccode{RC-1} Three or more functional equivalents available, and the capability is portable to them: its prompts, evaluation set, configuration and data can be exported and have been revalidated on at least one; switching feasible within 3 months with no material capability degradation; the institution has executed, or rehearsed as a documented dry run, a migration of this capability within the past 24 months on the model generation it now runs on.
+
+\speccode{RC-2} Two credible alternatives identified, and the capability's prompts, evaluation set and configuration can be exported to them; switching feasible within 6 months; some prompt-engineering rework required but no capability loss; a tested migration is not required at this level, but the alternatives are operationally credible.
+
+\speccode{RC-3} One credible alternative with a partial capability gap; switching feasible within 12 months; part of the capability's assets (fine-tunes, or configuration and metadata held on the provider's platform) cannot be exported and would have to be rebuilt; the market offers limited but genuine choice.
+
+\speccode{RC-4} No credible full equivalent; 1–2 partial alternatives with material capability gaps; switching requires 12–24 months and forfeits sunk investment; more than 50\% of the capability's performance is provider-specific: the performance lost when the institution's own evaluation set is re-run on the best available alternative without rework.
+
+\speccode{RC-5} No functional equivalent exists within any practical planning horizon in the market the institution can use; the capability's assets cannot be carried to an alternative in usable form; capability loss on any exit scenario; the institution is structurally locked in at the model layer.
+
+\subsubsection{Dependency Index}\label{app:spec_di}
+
+\[ \mathrm{DI} = \mathrm{RI} + \mathrm{PD} + \mathrm{RC} \]
+
+The index ranges from 3 to 15.
+
+Version 2.0 has no countervailing power modifier (\secref{sct:4.2.5}). Power the institution exercises lowers a determinant (a fallback that holds RI down, a tested alternative that lowers RC, an enforceable bound that lowers PD), and the legislated floor, the termination right of \ac{DORA} Art.~28(7)(b), is recorded in the gap diagnostic (GD12).
+
+The index has four bands: Low (3--6), Moderate (7--9), High (10--12), and Critical (13--15). What a band returns follows from the intervention cascade (\appref{app:spec_logic}), whose index triggers apply from the Moderate band at RI $\ge$3; its other triggers operate independently of the index and can produce a more stringent output at any band, and all of them remain subject to the RI $\le$2 criticality cap.
+
+\textbf{Theoretical note (RDT fidelity).} \textcite{pfefferExternalControlOrganizations1978a} define dependence conjunctively: strictly, as the product of resource importance and concentration of control, such that a resource of low importance cannot create dependence however concentrated its control. The Dependency Index is an \textbf{additive (compensatory)} screening composite, adopted so that each anchor stays interpretable and can be rated for content validity (\secref{sct:3.3.3}). Resource criticality is preserved as a necessary condition through the intervention logic rather than the index arithmetic: every Dependency-Index escalation trigger is gated on Resource Criticality (RI $\ge$3 for both High-Resilience and Architectural Redesign). The criticality cap (\appref{app:spec_logic}) extends this boundary to the \mbox{\ac{VUCA}-intensity}~paths.
+\subsubsection{Hold-Up Exposure Flag}\label{app:spec_holdup}
+
+The hold-up flag is \textbf{raised automatically} when \textbf{RC $\ge$ 4 AND PD $\ge$ 3}. No additional scoring is required; it is a deterministic output from the existing condition scores. The flag does not change the intervention. The version R2 administered also let it raise Standard Adoption and High-Resilience Implementation one level, but that escalation changed no output in any of the 128,000 profiles: a flag at Resource Criticality 3 or more comes with a Dependency Index of 10 or more, which already returns Architectural Redesign, and below that the criticality cap undoes it. The escalation is therefore removed here, and every output is unchanged. 
+
+\textbf{What the flag means.} When raised, the flag signals that the institution is in a structural position where the provider can increase prices, reduce capability, change terms, or alter model behaviour in ways that impose migration costs the institution cannot credibly threaten to avoid. The flag does not assert that hold-up will occur, only that the structural conditions for it are present.
+
+\textbf{What the flag adds.} With High-Resilience Implementation, an exit-plan validation requirement. With Architectural Redesign, a record of the hold-up exposure in the assessment; Table~\ref{tab:spec_project_matrix} names the routes that do not depend on the institution's size: a channel whose standard terms bound model-layer change; standard clauses developed by a public authority (\ac{DORA} Art.~30(4)), or a sector clause set; a built and tested alternative; a non-\ac{AI} fallback that holds RI down; and the collective channel (an industry association, or the competent authority) for lifecycle risk. With Veto, nothing further. The flag cannot be raised with Standard Adoption: it needs resource concentration 4 or more, which returns at least High-Resilience Implementation.
+
+The hold-up flag must be recorded in the assessment record and included in reviews at the programme tier. When the flag is raised for two or more capabilities with the same provider, the programme tier should treat this as evidence of deliberate specificity accumulation and assess whether the provider's product design (\ac{API} structure, fine-tuning interfaces, deprecation schedule) is creating hold-up conditions.
+
+\subsection{Step 3: Infrastructure--Service Gap Diagnostic}\label{app:spec_step3}
+
+Before proceeding to Step~4, matrix placement, complete the gap diagnostic for this capability. The diagnostic surfaces the governance side of the provider control the paradox starts from (\secref{sct:2.2.2}, \secref{sct:2.2.3}): that an institution's infrastructure governance decisions (where the \ac{AI} runs) do not govern the service-layer dependency (who controls the model).
+
+\textbf{Model provider and infrastructure provider.} The model provider is the party that develops and controls the model: its weights, alignment and versions (for example OpenAI); the infrastructure provider is the party that operates the platform on which the institution accesses it and that sets the platform's access terms and lifecycle, including the retirement schedule of the model versions it hosts (for example Microsoft, for Azure OpenAI Service). A third party may stand between them and the institution (a reseller, a system integrator, or a vendor whose product embeds the model) and is then the institution's contractual counterparty while neither of the other two is. Where one party does both, GD9 answers Yes. Where the model provider is not the institution's contractual counterparty, GD5 asks whether the institution's own records identify it as a distinct dependency, whether or not the register of information carries it as~an~entry.
+
+\textbf{Self-hosted models.} Where the institution runs the model itself, the model maker (whose weights, licence and update channel the institution depends on) is the model provider, and the institution is its own infrastructure provider: GD9 answers No, and GD10 and GD11 ask whether the institution governs its dependency on the model maker (the licence terms, the update channel, an alternative model) as a dependency at all.
+
+\subsubsection{Gap Diagnostic Questions (Answer Yes, No, or Uncertain for Each)}
+
+\textbf{Routing note.} On the routing questions GD9 and GD10, an \textit{Uncertain} answer is treated as the gap-confirming branch (GD9 Uncertain $\rightarrow$ proceed as No; GD10 Uncertain $\rightarrow$ proceed as No), consistent with the stringency principle in \appref{app:spec_semantics}: not knowing whether the model provider is the same legal entity, or whether governance has distinguished the two, is itself evidence that the distinction is not being governed. Record the Uncertain answer verbatim in the assessment record.
+
+\textbf{Evidence.} GD5, GD10 and GD13 are answered from the identification and mapping that \ac{DORA} Art.~8(4)--(5) requires, of the documented \ac{ICT} assets, their configuration and interconnections, and the processes that depend on \ac{ICT} third-party service providers, and from the institution's inventories (its configuration-management database, and an \ac{AI} bill of materials where one is held), not from the register of information alone; C-1 is evidenced from the same map. What these records cannot confirm is answered Uncertain. A register or policy answer may describe the paper rather than the practice; where the assessor has reason to think so, the answer is Uncertain. The same principle governs the \textit{GD11} elements: an element the institution cannot confirm is present is recorded as \textit{Uncertain} and treated as absent for the determination, since an element that cannot be evidenced is not a completed service-layer governance requirement. A \textit{partial} determination reached this way records which elements were absent and which were Uncertain, so the two are distinguishable in the assessment record even though they route alike.
+
+\medskip\noindent\textbf{Section 1: Infrastructure layer}
+
+\speccode{GD1.} Does the institution's contractual arrangement for this capability specify the locations, namely the regions or countries, where data is processed and stored (\ac{DORA} Art.~30(2)(b))? GD1 reads the contract and GD14 the terms the institution is bound by. Neither establishes where data is in fact processed and stored: a Yes records what the terms say.
+
+\speccode{GD2.} Does the institution control (own or lease) the compute infrastructure on which this capability runs?
+
+\speccode{GD3.} Does the institution's third-party risk register identify the infrastructure provider for this capability?
+
+\speccode{GD4.} Does the institution's business continuity plan include a tested continuity measure for infrastructure-layer failure (e.g., secondary data centre, failover region)?
+
+\speccode{GD16.} Does the contract for this capability provide for exit at the infrastructure layer: a transition period (\ac{DORA} Art.~30(3)(f), for a critical or important function) and the return of the institution's data (Art.~30(2)(d))?
+
+\medskip\noindent\textbf{Section 2: Service / model layer}
+
+\speccode{GD5.} Does the institution's third-party risk register identify the \textit{model provider} for this capability as a distinct dependency, separately from the infrastructure provider?
+
+\speccode{GD6.} Does the institution hold a contractual bound on model-layer change (a committed availability window for the model version this capability runs on, notice of its successor, or a testing period before forced migration), as distinct from a service-level or availability commitment, which constrains delivery of the service rather than the behaviour of the model?
+
+\speccode{GD7.} Does the institution's business continuity plan include a continuity measure for \textit{model-layer} disruption: specifically, for the scenario in which the model provider deprecates, restricts access to, or materially alters the model that this capability depends on, or a government measure blocks or restricts access to it?
+
+\speccode{GD8.} Has the institution measured the proportion of the capability's current performance that would be lost if the model were replaced with the best available functional equivalent, by re-running its own evaluation set on that alternative without rework? Where no evaluation set is held, answer Uncertain.
+
+GD12--GD16 were added in version 2.0 (GD16 in Section~1, GD12--GD15 here) and are numbered after GD11 so that the version 1.0 numbers stay stable.
+
+\speccode{GD12.} Does the institution's contract for this capability let it terminate where a change to the model would alter the performance of the function: a retirement or a material behaviour change (\ac{DORA} Art.~28(7)(b))?
+
+\speccode{GD13.} Does the institution's register of information (\ac{DORA} Art.~28(3)) record the chain behind this capability: the host, the model provider behind it, and any reseller or integrator between them?
+
+\speccode{GD14.} Do the terms the institution is bound by for this capability, the host's or the model provider's, state where prompts and outputs are processed and stored, and whether they are retained or used for training?
+
+\speccode{GD15.} Has the institution documented how it would exit this capability's model dependency: the alternative, the data and assets it would take with it, and the time it would need?
+
+\needspace{6\baselineskip}\medskip\noindent\textbf{Section 3: Gap identification}
+
+\begin{samepage}
+\speccode{GD9.} Is the infrastructure provider the same legal entity as the model provider for this capability?
+
+\nopagebreak\noindent\hangindent=\speclabelwidth\hangafter=0\textbf{Definition.} The infrastructure provider is the party that hosts and operates the model as a service, often called the platform operator, and sets its access terms and lifecycle, including when model versions are retired. The model provider is the party that develops and controls the model itself: its weights, alignment and versions.
+\begin{itemize}[label={},leftmargin=\speclabelwidth,labelsep=0pt,itemsep=3pt]
+  \item \textbf{If yes:} No infrastructure--service gap exists on this dimension. Proceed to Step~4.
+  \item \textbf{If no:} Proceed to GD10.
+\end{itemize}
+\end{samepage}
+
+\begin{samepage}
+\speccode{GD10.} Has the institution's governance function distinguished between the infrastructure provider and the model provider in its third-party risk assessment for this capability?
+\begin{itemize}[label={},leftmargin=\speclabelwidth,labelsep=0pt,itemsep=3pt]
+  \item \textbf{If no:} \textbf{Infrastructure--service gap confirmed.} Record gap as present. Note: the institution's \ac{DORA} compliance activities at the infrastructure layer do not address the service-layer dependency. Proceed to Step~4 with this gap flagged.
+  \item \textbf{If yes:} Proceed to GD11.
+\end{itemize}
+\end{samepage}
+
+\Needspace{6\baselineskip}
+\speccode{GD11.} Does the institution's third-party risk assessment for the \textit{model provider} (separate from the infrastructure provider) include:
+\begin{itemize}[label={},leftmargin=\speclabelwidth,labelsep=0pt,itemsep=3pt]
+  \item \textbf{(a)} Provider concentration assessment applying the \ac{DORA} Art.~29 preliminary assessment on a standing basis?
+  \item \textbf{(b)} Exit strategy and switching cost estimate, covering the failure of the model provider itself, not only of the host, and assessed separately from the host's?
+  \item \textbf{(c)} Assessment of the discretion of whoever controls the model's lifecycle and behaviour, the model provider or the infrastructure provider, to alter capability behaviour without contractual constraint?
+  \item \textbf{(d)} A continuity measure for model-layer disruption (deprecation, access restriction, or material behavioural alteration), whether it comes from the model provider, the infrastructure provider or a government measure?
+  \item \textbf{If any of (a)–(d) is absent:} \textbf{Partial infrastructure--service gap confirmed.} Record which elements are missing.
+\end{itemize}
+
+\textbf{Role of Sections 1–2.} GD1–GD4 and GD16 establish the infrastructure-layer governance baseline; they cannot by themselves establish the absence of a gap, because infrastructure-layer compliance does not govern the model-layer entity. GD5–GD8 and GD12–GD15 are the evidence base on which GD10 and GD11 are answered (GD5 and GD13 inform GD10; GD6 informs GD11(c); GD7 informs GD11(d); GD8, GD12 and GD15 inform GD11(b)); GD14 records the data terms that bind the institution for the capability, which RC's functional-equivalence test also reads.
+
+\subsubsection{Gap Diagnostic Interpretation}
+
+\textbf{No gap / Gap not confirmed (GD9 Yes; or GD9 No, GD10 Yes, and GD11 (a)–(d) all present):}
+Where GD9 is Yes, one entity provides both layers, so there is no separation for governance to miss. Where GD9 is No, GD10 Yes and GD11 (a)–(d) all present, the institution's governance separates infrastructure and service-layer risk assessment, and the model-layer entity is governed by the same mechanism set as the infrastructure-layer entity. Proceed to Step~4.
+
+\textbf{Full gap confirmed (GD9 No + GD10 No):}
+The institution's third-party risk governance conflates infrastructure governance with model governance. The \ac{DORA} register, business continuity plan, \ac{ICT} map (Art.~8) and concentration assessment are addressing the wrong entity. This is the infrastructure--service gap as this instrument operationalises it, the governance side of the provider control in the paradox. The assessor should note: any finding from Steps 1–5 that identifies governance adequacy at the infrastructure level does not transfer to the model~level.
+
+\textbf{Partial gap confirmed (GD9 No + GD10 Yes + GD11 partial):}
+The institution has recognised the gap in principle but has not completed the service-layer governance requirements. Record which specific elements (concentration assessment, exit strategy, discretion assessment, or model-layer continuity measure) are missing.
+
+\par Both determinations satisfy the cascade's gap condition. The full and the partial finding differ in what they diagnose and in what the record must name, but the Intervention Decision Logic's ``infrastructure--service gap confirmed'' conditions read either as confirmed; the distinction between the two findings is preserved in the assessment record, not in the trigger.
+
+The gap diagnostic is a binary classifier, not a scored dimension. It does not alter the \ac{VUCA} scores or the project-tier axis scores directly. Its function is to flag whether the institution's existing governance activities are directed at the correct risk entity. The baseline is the institution's own reading of \ac{DORA}: readings differ between institutions, and the gap is measured against the reading this institution applies.
+
+\subsection{Step 4: Project-Tier Matrix Placement}\label{app:spec_step4}
+
+The matrix is the selective sourcing matrix with its axes re-specified (\secref{sct:4.1.1}, \secref{sct:4.1.2}). Axis 1 and Axis 2 scores are carried forward from Step 2; do not re-score independently.
+
+\subsubsection{Axis 1: Resource Criticality}\label{app:spec_axis1}
+
+Confirm using the following prompts. Where a prompt's floor or cap differs from the Step~2 score, the score is corrected at Step~2 and the index and the cascade are recomputed.
+
+\speccode{PT-RC1.} Identify the downstream outputs of this capability. Which of the following apply?
+\begin{itemize}[label={},leftmargin=\speclabelwidth,labelsep=0pt,itemsep=3pt]
+  \item \textbf{(a)} The output is the operative basis of a statutory or regulatory obligation: the filing, decision, or notifiable function rests on the model output (e.g., a statutory filing, a credit or claims decision where the model output determines the outcome, a function the institution must report as critical or important under \ac{DORA} Art.~28(3)) $\rightarrow$ contributes to score $\ge$4. Advisory input to a human decision-maker with a tested manual fallback does not by itself meet (a); such capabilities are governed by (c)
+  \item \textbf{(b)} The output is used as the evidentiary basis for a regulatory filing (e.g., a suspicious transaction report or a supervisory disclosure) $\rightarrow$ score = 5, unless a manual substitute meets (c)'s test, available within 5 business days with no material service degradation, in which case the capability is governed by (c); a substitute that fails (c)'s test does not lift this score
+  \item \textbf{(c)} A manual process substitute exists that could replace this capability within 5 business days with no material service degradation $\rightarrow$ constrains score to $\le$3
+  \item \textbf{(d)} The capability could fail without the failure meeting the major \ac{ICT}-related incident classification criteria (\ac{DORA} Art.~18(1) and Delegated Regulation (EU) 2024/1772;~\cite{europeancommissionCommissionDelegatedRegulation2024}) $\rightarrow$ constrains score to $\le$3
+\end{itemize}
+
+\textbf{Precedence within PT-RC1.} (a) and (b) each defer explicitly to (c), within their own scopes: (a) where the output is advisory input to a human decision-maker with a tested manual fallback, and (b) wherever a manual substitute meets (c)'s five-business-day, no-material-degradation test; a substitute that fails that test does not lift (b)'s score. Where no deferral is stated, as for (d) against (a) or (b), or PT-RC1 against PT-RC2 and PT-RC3, the scoring-semantics stringency principle applies and the more dependency-acknowledging constraint prevails. In consequence, the $\le$3 caps of (c) and (d) bind only where no floor from (a), (b), PT-RC2 or PT-RC3 fires; where a floor fires, the floor decides.
+
+\speccode{PT-RC2.} What is the cost of incapacity?
+\begin{itemize}
+  \item No material operational consequence $\rightarrow$ score $\le$2
+  \item Measurable service quality degradation but no regulatory consequence $\rightarrow$ score $\le$3
+  \item Regulatory non-compliance risk $\rightarrow$ score $\ge$4
+  \item Business continuity threat or systemic exposure $\rightarrow$ score = 5
+\end{itemize}
+
+\speccode{PT-RC3.} Is the capability classified as supporting a critical or important function under the institution's policy on the use of \ac{ICT} services supporting critical or important functions (\ac{DORA} Art.~28(2))?
+\begin{itemize}
+  \item Yes $\rightarrow$ score $\ge$4
+  \item No $\rightarrow$ score $\le$3
+  \item Not yet assessed $\rightarrow$ classify against \ac{DORA} Art.~3(22) now and record the classification as provisional
+\end{itemize}
+
+The institution's availability rating (the A of its confidentiality--integrity--availability classification) or its business-impact-analysis tier is a cross-check on the answer, not a replacement for it: a capability at the highest availability tier that is classified as not supporting a critical or important function is re-examined before the score is set.
+
+\begin{table}[tbp]
+  \centering
+  \caption{Project-Tier Sourcing Mode Matrix and Decision Outputs}\label{tab:spec_project_matrix}
+  \footnotesize % at \small the matrix is taller than the page
+  \begin{tabularx}{\textwidth}{@{}K{3.1cm} Y Y Y@{}}
+    \toprule
+    & \textbf{Provider Power Low (1–2)} & \textbf{Provider Power Moderate (3)} & \textbf{Provider Power High (4–5)} \\
+    \midrule
+    \textbf{Resource Criticality High (4–5)} & \textbf{Keep the provider's power low and the capability portable}: high criticality combined with accessible alternatives warrants investment in independence: an enforceable bound, a pinned copy or an in-house build, whichever keeps the provider's discretion over the model low and the capability portable & \textbf{Reduce exposure and keep a second route}: moderate provider power still warrants reducing exposure for critical capabilities: a portable fine-tune or an enforceable bound, and a tested secondary provider & \textbf{Redesign the dependency}: the \ac{AIDE}'s ``danger quadrant'' (Resource Criticality and Provider Power both High, 4--5): a funded migration below the quadrant$^{a}$, with escalation to the programme tier for barbell structuring$^{b}$; where a Veto trigger fires, no new commitment is made \\
+    \textbf{Resource Criticality Moderate (3)} & \textbf{\ac{API} dependency with monitoring}: moderate criticality and low provider power; acceptable dependency with active lifecycle monitoring & \textbf{Selective fine-tune or multi-provider}: consider fine-tuning only where the tuned model remains portable (an exportable or open-weight base), so that it reduces prompt-specific lock-in without deepening provider lock-in; maintain secondary provider option & \textbf{Proceed with caution; multi-provider hedge required}: moderate criticality does not justify high-risk dependency without structural mitigation \\
+    \textbf{Resource Criticality Low (1–2)} & \textbf{\ac{API} dependency standard}: commodity capability; full outsourcing appropriate & \textbf{\ac{API} dependency with standard due diligence}: acceptable; treat as normal \ac{ICT} outsourcing & \textbf{\ac{API} dependency, hedged}: provider power is high, but low criticality bounds what can be lost; take the reversible High-Resilience safeguards rather than avoid the capability, and re-evaluate if its criticality rises \\
+    \bottomrule
+  \end{tabularx}
+  \par\smallskip{\footnotesize\raggedright\textit{\notelabel.} Resource Criticality is RI; Provider Power is the higher of provider discretion and resource concentration, max(PD, RC); scores run from 1 to 5; \acs{AI} = artificial intelligence; \acs{AIDE} = AI Dependency Evaluation; \acs{API} = application programming interface; \acs{ICT} = information and communication technology. $^{a}$~Through routes open to an institution of any size: terms that bound model-layer change, a public or sector clause set, a built and tested alternative, a non-\acs{AI} fallback, or collective action through an industry association or the competent authority. $^{b}$~Critical capabilities on models the provider cannot change at will; frontier proprietary models only in contained, non-critical uses.\par}
+\end{table}
+
+\subsubsection{Axis 2: Provider Power, max(PD, RC) From Step 2}
+
+Matrix Axis 2 is not re-scored here. It is the higher of the PD score and the RC score from Step 2 Conditions 2 and 3, so that neither condition can be offset by the other in the matrix placement.
+
+Record both underlying scores and the divergence (if any) in the assessment record. A PD/RC divergence of $\ge$2 should be noted and its governance implication described.
+
+\subsubsection{Matrix Placement and Sourcing-Mode Output}\label{app:spec_matrix}
+
+Axis bands: Low = 1–2, Moderate = 3, High = 4–5 on each axis. The \textbf{danger quadrant} is Resource Criticality High (4–5) combined with Provider Power High (4–5).
+
+Under Elevated or High \ac{VUCA} governance intensity, the placement is subject to the additions and reviews stated for that intensity in Table~\ref{tab:spec_vuca_intensity}.
+
+\textbf{Sourcing mode and intervention.} The sourcing mode is the arrangement the matrix indicates for this criticality and provider power; the intervention is a second output, read from all the inputs together, that says what must be added to that arrangement or whether it must change.
+
+Place the capability in the matrix (Table~\ref{tab:spec_project_matrix}) and record the indicated sourcing mode.
+
+\textbf{Documentation and independent review.} The matrix is a bounded decision aid, not an algorithm. The assessor documents the evidence base for each axis score, and the assessment is independently reviewed as \appref{app:spec_evidence} sets out.
+
+\subsection{Step 5: Programme and Portfolio Tier Scoring}\label{app:spec_step5}
+
+The programme and portfolio tiers are specified and untested (\secref{sct:4.1.4}); where their rules leave a case open or a term undefined, the test \secref{sct:6.3} names is meant to show it.
+
+\textbf{Cadence.} Programme tier: run on any new project-tier decision and quarterly. Portfolio tier: run annually and upon any material change in systemic exposure. Posture designations (\appref{app:spec_portfolio}; \appref{app:spec_tiers}) are escalated to board level for approval.
+
+\subsubsection{Programme Tier: Aggregate Dependency Concentration, 1--5}
+
+\speccode{PR-DC1.} Count the institution's \ac{AI} capabilities scored 4–5 on Resource Criticality at Step 2. What proportion are dependent on a single foundation model provider, or on multiple providers sharing a common base architecture?
+\begin{itemize}
+  \item Use the \ac{DORA} Art.~3(22) definition of critical or important functions as the critical-functions boundary: the critical functions DC-1 to DC-5 count are the capabilities PR-DC1 counts, those scored 4–5 on Resource Criticality.
+  \item Count Microsoft Foundry / Azure OpenAI Service and the direct OpenAI \ac{API} as the same provider for concentration purposes.
+  \item Count any two fine-tunes of the same base model family as single-provider exposure.
+  \item Data source: the register of information for the provider, and GD5's record of the model provider for each capability; count by model provider where GD5 records it.
+  \item A capability whose base model cannot be identified is recorded as Uncertain and counted with the largest group, as GD9 and GD10 treat Uncertain; the number of Uncertain capabilities is reported with the score.
+  \item Count twice and report both. By model lineage: the two rules above (Foundry / Azure OpenAI with the direct OpenAI \ac{API}; fine-tunes of one base family); this count sets the concentration score. By corporate group: providers with a common ultimate parent (the register's ultimate-parent field; this instrument's reading of the closely connected providers of \ac{DORA} Art.~29(1)(b), which the Regulation does not define) are one exposure; this count is reported with the score, for the concentration assessment of \ac{DORA} Art.~29.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+Map the resulting proportion to the concentration score:
+
+\speccode{DC-1} No more than 20\% of \ac{AI}-enabled critical functions dependent on any single foundation model provider.
+
+\speccode{DC-2} More than 20\% and up to 35\% of critical functions single-provider dependent.
+
+\speccode{DC-3} More than 35\% and up to 50\% of critical functions single-provider dependent.
+
+\speccode{DC-4} More than 50\% and up to 70\% of critical functions single-provider dependent.
+
+\speccode{DC-5} >70\% of critical functions dependent on a single provider or on a cluster of providers sharing a common base architecture (e.g., multiple fine-tunes of the same model family).
+
+\Needspace{5\baselineskip}
+\subsubsection{Programme Tier: Programme Substitutability, 1--5}
+
+\speccode{PR-PS1.} For each critical \ac{AI} capability (Resource Criticality $\ge$4), assess the time and cost required to replace the current model provider with a tested functional alternative. Record the result as: $\le$3 months / >3–6 months / >6–12 months / >12–24 months / >24 months or no credible substitute. Aggregate the per-capability results across the critical capabilities and map to the substitutability score:
+
+\speccode{PS-1} All critical \ac{AI} capabilities have a tested, functionally equivalent alternative deployable within 12 months.
+
+\speccode{PS-2} More than 75\% (but not all) of critical capabilities substitutable within 12 months.
+
+\speccode{PS-3} More than 50\% and up to 75\% of critical capabilities substitutable within 12 months.
+
+\speccode{PS-4} Up to 50\% of critical capabilities substitutable within 12 months.
+
+\nopagebreak\speccode{PS-5} \textit{Override:} one or more critical capabilities have no credible substitute within 24 months; this score applies regardless of the proportion substitutable elsewhere in the programme.
+
+The tier's decision outputs are in Table~\ref{tab:spec_programme_matrix}.
+
+\begin{table}[tbp]
+  \centering
+  \caption{Programme Tier: Programme Dependency Matrix and Design Outputs}\label{tab:spec_programme_matrix}
+  \small
+  \begin{tabularx}{\textwidth}{@{}K{3.1cm} Y Y Y@{}}
+    \toprule
+    & \textbf{Substitutability High (1–2)} & \textbf{Substitutability Moderate (3)} & \textbf{Substitutability Low (4–5)} \\
+    \midrule
+    \textbf{Concentration High (4–5)} & \textbf{Diversify}: concentration is high but exit is feasible; execute diversification plan within 12 months & \textbf{Hedge}: concentration and switching costs both elevated; implement barbell structure immediately & \textbf{Antifragile barbell, mandatory}: critical condition; high concentration with low substitutability is \ac{BANI}-brittle; barbell restructuring required \\
+    \textbf{Concentration Moderate (3)} & \textbf{Monitor; maintain optionality}: current posture acceptable; preserve substitutability & \textbf{Selective hedging}: partial barbell warranted for highest-criticality capabilities & \textbf{Partial barbell; substitutability investment required} \\
+    \textbf{Concentration Low (1–2)} & \textbf{Current posture sound}: maintain and document & \textbf{Standard monitoring}: no immediate action; \ac{VUCA} pre-diagnostic review quarterly & \textbf{Investigate low substitutability}: understand root cause; isolated capability or emerging concentration? \\
+    \bottomrule
+  \end{tabularx}
+  \par\smallskip{\footnotesize\raggedright\textit{\notelabel.} Scores run from 1 to 5, and for substitutability 1 is the most; \acs{BANI} = Brittle, Anxious, Nonlinear, and Incomprehensible; \acs{VUCA} = Volatility, Uncertainty, Complexity, and Ambiguity.\par}
+\end{table}
+
+\subsubsection{Antifragile Barbell Implementation Specification}\label{app:spec_barbell}
+
+When the barbell is indicated, the following structural requirements apply, derived from \posscite{talebAntifragileThingsThat2012} asymmetric design principle and adapted for \ac{AI} sourcing:
+
+\textbf{Safe end}, deployed for \ac{AI} capabilities scored 4–5 on Resource Criticality:
+\begin{itemize}
+  \item Provider Discretion $\le$2 for every capability on the safe end: an enforceable bound or a pinned copy (Step~2), whatever the hosting mode
+  \item The model is adequate for the capability, including in the languages it must work in (the functional-equivalence test of RC)
+  \item \ac{DORA}-compliant contractual documentation must be in place for any remaining third-party dependency
+  \item Regular revalidation against functional equivalents to prevent inadvertent drift toward proprietary lock-in
+\end{itemize}
+
+\textbf{Barbell feasibility gap.} Where no adequate safe-end model exists for a capability (none reaches PD $\le$2 while passing the functional-equivalence test, for example in a language no such model covers), the institution records a barbell feasibility gap. The capability stays on its project-tier output and meets the safe-end requirements it can; the gap is reported to the programme tier and the board, and re-examined at each quarterly review. A feasibility gap is a fact about the market, not the institution's architecture failing to permit the barbell, and it does not trigger Veto.
+
+\textbf{Risk end}, deployed for \ac{AI} capabilities scored 1–2 on Resource Criticality:
+\begin{itemize}
+  \item Frontier proprietary models may be deployed without a provider-discretion limit
+  \item No minimum substitutability requirement, because failure at the risk end does not threaten operational continuity
+  \item Managed as an innovation and learning function; deprecation events are treated as bounded experiments rather than operational crises
+  \item Contained, as RI-1 requires (Step~2): a sandbox or a limited user group whose failure reaches no customer and no regulated process
+\end{itemize}
+
+\textbf{Intermediate criticality (score 3)}: capabilities scoring 3 on Resource Criticality have no automatic barbell end. They are allocated by programme-tier judgement, informed by the capability's \ac{VUCA} profile and substitutability assessment: where the capability touches regulated outputs, where its Dependency Index band is High or above, or where its Hold-up Exposure Flag is raised, it is governed under the safe end's requirements; otherwise it may remain on its project-tier sourcing mode subject to quarterly review. The allocation and its rationale are documented in the barbell implementation plan.
+
+\textbf{Structural discipline}: the barbell's value is destroyed if safe-end capabilities migrate to frontier proprietary models over time:
+\begin{itemize}
+  \item A quarterly governance review must verify that all safe-end capabilities remain at Provider Discretion $\le$2 on an adequate model
+  \item Any proposal to migrate a safe-end capability to a high-discretion provider requires programme-tier approval with documented justification and a \ac{DORA} concentration risk assessment
+\end{itemize}
+
+\Needspace{10\baselineskip}
+\subsubsection{Portfolio Tier: Systemic Exposure, 1--5}
+
+\speccode{PF-SE1.} Has the institution assessed whether its foundation model provider(s) are systemically concentrated at the financial sector level, informed by the \ac{FSB}'s concentration-risk analyses of the \ac{AI} supply chain and its indicators for the criticality, concentration, and substitutability of third-party \ac{AI} services \parencite{FinancialStabilityBond, FinancialStabilityBondb}? This is the institution's own assessment; external designation of a provider is addressed in PF-SE2.
+
+\speccode{PF-SE2.} Has the institution applied the \ac{DORA} Art.~29 preliminary concentration-risk assessment (pre-contractual in the Regulation, applied here on a standing basis) to each of its critical \ac{AI} capability providers, including whether any provider is, or may become, subject to critical \ac{ICT} third-party service provider designation by the \ac{ESAs} under Art.~31?
+
+Score systemic exposure from the aggregated programme-tier data:
+
+\speccode{SE-1} No critical function dependent on a systemically concentrated \ac{AI} provider; no cross-institution herding risk from shared model deployment.
+
+\speccode{SE-2} Minor exposure to a systemically concentrated provider; not a material source of procyclical risk.
+
+\speccode{SE-3} Moderate exposure; shared with a significant proportion of peer institutions; potential for correlated failures under provider disruption.
+
+\speccode{SE-4} Heavy exposure to one or two dominant providers shared across the financial sector; potential systemic amplification under simultaneous disruption.
+
+\speccode{SE-5} Critical function dependent on the most systemically concentrated \ac{AI} provider; institution's failure mode is correlated with industry-wide model disruption; \ac{DORA} Art.~29 concentration assessment likely to flag.
+
+\subsubsection{Portfolio Tier: Strategic Optionality, 1--5}\label{app:spec_portfolio}
+
+\speccode{PF-SO1.} Has the institution exercised exit on the model generation the capability now runs on, within the past 24 months: an executed migration of a capability from one provider to another, or a documented dry run of it, with the capability degradation measured and documented?
+\begin{itemize}
+  \item An executed or dry-run exit that meets \ac{DORA}'s standard for a sufficiently tested exit plan (Art.~28(8)): supports a score of 2
+  \item An executed exit from at least two providers without capability loss: required for a score of 1 (SO-1)
+  \item Neither: cannot claim a score of 2 or below on the basis of theoretical availability of alternatives alone
+\end{itemize}
+
+PF-SO1 operationalises the boundary between scores 2 and 3 below. Score strategic optionality:
+
+\speccode{SO-1} Institution has exercised exit options from at least two major \ac{AI} providers without capability loss, so optionality is demonstrated.
+
+\speccode{SO-2} Substitutes identified and tested for all critical capabilities; exit plans documented and reviewed within 12 months.
+
+\speccode{SO-3} Substitutes theoretically available; exit plans documented but not tested; some prompt-engineering or fine-tuning investment at risk.
+
+\speccode{SO-4} Exit plans exist on paper; not tested; material capability loss expected on exit; sunk investment forfeiture would deter exercising options.
+
+\speccode{SO-5} No credible exit plans; institution locked in at multiple dependency layers; absorptive capacity for alternatives has atrophied.
+
+The tier's decision outputs are in Table~\ref{tab:spec_portfolio_matrix}.
+
+\textbf{Target state: Resource Independence.} Resource Independence is a portfolio property, not the per-capability score coded RI in Step~2. The low-systemic-exposure (1–2), high-strategic-optionality (1–2) cell is the position the posture outputs are designed to move the institution toward: Resource Independence, the \ac{AIDE}'s \ac{RDT}-derived target state, in which no single external provider can exercise discretionary power over the institution's critical processes \parencite{pfefferExternalControlOrganizations1978a}. The postures assigned to the other cells specify the path toward it: optionality improvement plans, restraint on new high-discretion \ac{AI} sourcing, and, at high systemic exposure, supervisory engagement.
+
+\textbf{Volatility gate on the Aggressive posture.} An Aggressive posture is withheld (downgraded to Selective) where the \ac{VUCA} pre-diagnostic records Volatility $\ge$2 or Uncertainty $\ge$2 for any of the institution's critical capabilities (Resource Criticality $\ge$4): the highest Volatility or Uncertainty score among them is the gate's input. 
+
+\begin{table}[tbp]
+  \centering
+  \caption{Portfolio Tier: Governance Posture Matrix and Assessment Outputs}\label{tab:spec_portfolio_matrix}
+  \small
+  \begin{tabularx}{\textwidth}{@{}K{3.1cm} Y Y Y@{}}
+    \toprule
+    & \textbf{Strategic Optionality High (1–2)} & \textbf{Strategic Optionality Moderate (3)} & \textbf{Strategic Optionality Low (4–5)} \\
+    \midrule
+    \textbf{Systemic Exposure High (4–5)} & \textbf{Selective posture}: institutional resilience is high but systemic contribution to \ac{AI} homogenisation risk warrants restraint in frontier model concentration & \textbf{Selective posture with external escalation}: refresh the institution's \ac{DORA} Art.~29 concentration-risk assessment and prepare the Art.~28(3) information the competent authority receives; initiate optionality improvement plan & \textbf{Conservative posture, mandatory}: institution represents systemic risk; board-level disclosure and management-body review, informed by \ac{FSB} systemic-concentration analysis; no new high-discretion \ac{AI} sourcing until the strategic optionality score improves to $\le$3 \\
+    \textbf{Systemic Exposure Moderate (3)} & \textbf{Aggressive posture permissible}: optionality is high; institution can accept frontier model dependency for competitive capabilities & \textbf{Selective posture}: standard governance; quarterly portfolio review & \textbf{Conservative posture}: optionality deficit warrants restraint regardless of systemic exposure level \\
+    \textbf{Systemic Exposure Low (1–2)} & \textbf{Aggressive posture}: institution is a low systemic risk and maintains strong optionality; full programme and project tier flexibility & \textbf{Selective posture}: preserve optionality; avoid drift & \textbf{Selective-to-conservative}: optionality deficit requires remediation before Aggressive posture is permissible \\
+    \bottomrule
+  \end{tabularx}
+  \par\smallskip{\footnotesize\raggedright\textit{\notelabel.} An Aggressive result is downgraded to Selective where Volatility or Uncertainty is 2 or more for any critical capability (the volatility gate, above); scores run from 1 to 5, and for strategic optionality 1 is the most; \acs{AI} = artificial intelligence; \acs{DORA} = Digital Operational Resilience Act; \acs{FSB} = Financial Stability Board.\par}
+\end{table}
+
+\subsubsection{Ongoing Lifecycle Monitoring}\label{app:spec_lifecycle}
+
+All active \ac{AI} dependencies remain subject to the lifecycle monitoring that \ac{DORA} Arts.~28–30 specify for \ac{ICT} third-party service providers, supplemented by the \ac{AIDE}-specific~\mbox{obligations}:
+\begin{itemize}
+  \item Quarterly re-administration of the \ac{VUCA} pre-diagnostic for all capabilities scored 4–5 on Resource Criticality
+  \item Quarterly verification that safe-end barbell capabilities remain at Provider Discretion $\le$2 on an adequate model
+  \item Annual full re-execution of Steps 1–5 for all active capabilities
+  \item Reassessment on an event, between the scheduled runs: a model retirement or successor notice, a material behaviour change, a change to the provider's terms, a new use of the capability, or a change in its Resource Criticality
+  \item An outcome review at each re-execution: whether the intervention assigned last time has lowered the exposure it was assigned for, and if not, why
+\end{itemize}
+
+Each capability's assessment has a named owner with the mandate to run it and to escalate its output.
+
+\subsection{Intervention Decision Logic}\label{app:spec_logic}
+
+The following conditions produce determinate intervention outputs; the body describes the cascade (\secref{sct:4.1.2}) and its verification (\secref{sct:4.1.5}). They form an ordered cascade (evaluate Veto first, then Architectural Redesign, then High-Resilience Implementation, then Standard Adoption) so that where conditions overlap the more stringent intervention applies, and every reachable capability profile receives exactly one output: Hold at a pre-contract assessment scored A-3, otherwise one of the four interventions (jointly exhaustive via the Standard Adoption default).
+
+\textbf{Hold: classification unresolved.} At a pre-contract assessment where Ambiguity is scored A-3 (the framework that governs the capability cannot be identified), the decision is held: no sourcing commitment is made until the classification is resolved, and the assessment is run again then. For a capability already in production, A-3 is not a hold; it enters the \ac{VUCA} total. The Hold gate precedes the cascade.
+
+Figure~\ref{fig:spec_tree} gives the Hold gate and the cascade as a decision tree, generated from the reference implementation used in the logic verification (\secref{sct:3.3.2}) and checked against it over every profile; the note under it names the one trigger it leaves out. Table~\ref{tab:spec_routes} sets the same triggers out by the main input each reads.
+
+\begin{figure}[tbp]
+  \centering
+  \begin{altfigure}{Decision tree of the version 2.0 intervention cascade, read from the top. A pre-contract assessment with Ambiguity scored A-3 gives Hold. Otherwise the output is Veto where the VUCA total is 12 with the lower of provider discretion and resource concentration at 4 or more, or resource criticality and provider discretion are both 5. Otherwise it is Architectural Redesign where the VUCA total is 9 or more with that lower score at 3 or more, the Dependency Index is 10 or more with resource criticality 3 or more, resource criticality and the higher of provider discretion and resource concentration are both 4 or more, or a confirmed gap meets resource criticality 4 or more. Otherwise it is High-Resilience Implementation where the VUCA total is 5 or more, the Dependency Index is 7 to 9 with resource criticality 3 or more, resource criticality is 3 or less with the higher of provider discretion and resource concentration 4 or more, or a confirmed gap meets resource criticality 3 or more. Otherwise it is Standard Adoption. The criticality cap then applies to every output except Hold: where resource criticality is 2 or less, any output above High-Resilience Implementation, Veto included, returns to High-Resilience Implementation.}
+  \begin{tikzpicture}[rufig,
+    node distance=5mm and 10mm,
+    test/.style={figcard, align=left, font=\sffamily\scriptsize, text width=8.4cm},
+    tier/.style={figdark, text width=3.3cm, minimum height=0.95cm},
+    mod/.style={figcard, dash pattern=on 3pt off 2pt, align=left, font=\sffamily\scriptsize, text width=8.4cm},
+    yes/.style={figflow},
+    no/.style={figflowsmall}
+  ]
+    \node[test] (hold) {\textbf{Hold?}\\ a pre-contract assessment with Ambiguity scored 3 (A-3)};
+    \node[tier, right=of hold] (thold) {Hold};
+    \node[test, below=of hold] (veto) {\textbf{Veto?} any of:\\ VUCA total = 12 and min(PD, RC) $\ge$ 4\\ RI = 5 and PD = 5};
+    \node[tier, right=of veto] (tveto) {Veto};
+    \node[test, below=of veto] (ar) {\textbf{Architectural Redesign?} any of:\\ VUCA total $\ge$ 9 and min(PD, RC) $\ge$ 3\\ DI $\ge$ 10 and RI $\ge$ 3\\ RI $\ge$ 4 and max(PD, RC) $\ge$ 4 (the danger quadrant)\\ gap confirmed and RI $\ge$ 4};
+    \node[tier, right=of ar] (tar) {Architectural Redesign};
+    \node[test, below=of ar] (hr) {\textbf{High-Resilience Implementation?} any of:\\ VUCA total $\ge$ 5\\ DI 7--9 and RI $\ge$ 3\\ RI $\le$ 3 and max(PD, RC) $\ge$ 4\\ gap confirmed and RI $\ge$ 3};
+    \node[tier, right=of hr] (thr) {High-Resilience Implementation};
+    \node[tier, below=of hr] (tsa) {Standard Adoption\\(residual)};
+    \node[mod, text width=12.95cm, anchor=north west] (mods) at ([yshift=-6mm]hr.west |- tsa.south) {\textbf{Then, for every output except Hold:}\\ the \textit{criticality cap}: where RI $\le$ 2, any output above High-Resilience Implementation, Veto included, returns to High-Resilience Implementation};
+    \draw[yes] (hold) -- node[fignote, above] {yes} (thold);
+    \draw[no] (hold) -- node[fignote, right] {no} (veto);
+    \draw[yes] (veto) -- node[fignote, above] {yes} (tveto);
+    \draw[no] (veto) -- node[fignote, right] {no} (ar);
+    \draw[yes] (ar) -- node[fignote, above] {yes} (tar);
+    \draw[no] (ar) -- node[fignote, right] {no} (hr);
+    \draw[yes] (hr) -- node[fignote, above] {yes} (thr);
+    \draw[no] (hr) -- node[fignote, right] {no} (tsa);
+    \begin{pgfonlayer}{figpanel}
+      \node[figpanel, fit=(hold)(thold)(thr)(mods)] {};
+    \end{pgfonlayer}
+  \end{tikzpicture}
+  \end{altfigure}
+  \caption{The v2.0 Intervention Cascade as a Decision Tree}\label{fig:spec_tree}
+  \figurenote{The tests are evaluated from the top, and the first that fires decides the output; the criticality cap then applies. The tree leaves out one Veto trigger, because it is an assessor's judgement on programme-tier inputs rather than part of the profile: where the programme tier makes the barbell mandatory and the current architectural path does not permit it (a barbell feasibility gap recorded at Step~5 does not count), the output is Veto. RI = resource criticality; PD = provider discretion; RC = resource concentration; DI = Dependency Index; the \acs{VUCA} total is the sum of the four turbulence scores, each 0 to 3.}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{The Routes to Each Intervention Level (v2.0)}\label{tab:spec_routes}
+  \small
+  \begin{tabularx}{\textwidth}{@{}K{2.5cm} Y Y Y Y@{}}
+    \toprule
+    \textbf{Intervention} & \textbf{Turbulence} & \textbf{Dependency Index} & \textbf{Criticality with discretion or concentration} & \textbf{Gap diagnostic} \\
+    \midrule
+    Veto & \ac{VUCA} total~=~12 and \mbox{min(PD, RC)}~$\ge$~4 & --- & RI~=~5 and PD~=~5 & --- \\
+    Architectural Redesign & \ac{VUCA} total~$\ge$~9 and \mbox{min(PD, RC)}~$\ge$~3 & DI~$\ge$~10 and RI~$\ge$~3 & RI~$\ge$~4 and max(PD, RC)~$\ge$~4 (the danger \mbox{quadrant}) & Gap confirmed and RI~$\ge$~4 \\
+    High-Resilience Implementation & \ac{VUCA} total~$\ge$~5 & DI~7--9 and RI~$\ge$~3 & RI~$\le$~3 and max(PD, RC)~$\ge$~4 & Gap confirmed and RI~$\ge$~3 \\
+    \bottomrule
+  \end{tabularx}
+  \par\smallskip{\footnotesize\raggedright\textit{\notelabel.} The triggers of Figure~\ref{fig:spec_tree}, set out by the main input each reads. Any one trigger in a row returns that level, and the rows are tested from the top. Not shown: the Hold gate; the Veto trigger that rests on an assessor's judgement of programme-tier inputs; Standard Adoption, the residual; and the criticality cap, which returns any output above High-Resilience Implementation to it where RI is 2 or less. RI = resource criticality; PD = provider discretion; RC = resource concentration; DI = Dependency Index; \acs{VUCA} = Volatility, Uncertainty, Complexity, and Ambiguity, whose total is the sum of the four turbulence scores, each 0 to 3.\par}
+\end{table}
+
+\textbf{Standard Adoption.} The cascade's residual: it applies when no higher trigger fires. The typical profile satisfies the following:
+\begin{itemize}
+  \item \ac{VUCA} total $\le$4 (Standard intensity)
+  \item Resource Criticality $\le$2 \textbf{AND} max(PD, RC) $\le$3 (neither Provider Discretion nor Resource Concentration above moderate, so the high-provider-power High-Resilience trigger does not fire)
+  \item No infrastructure--service gap, or gap present but consequence is low (criticality $\le$2)
+  \item Programme tier: Concentration $\le$2 \textbf{or} substitutability score $\le$2 for this capability class (i.e., tested alternatives available)
+\end{itemize}
+
+\textbf{High-Resilience Implementation.} \textbf{Any one} of the following:
+\begin{itemize}
+  \item \ac{VUCA} total 5 or more (Elevated intensity or above; the higher bands escalate further only where the provider-power floors below are met), \textbf{OR}
+  \item Dependency Index 7–9 (Moderate) \textbf{AND} RI $\ge$3, \textbf{OR}
+  \item RI $\le$3 \textbf{AND} max(PD, RC) $\ge$4 (high provider power even for a moderate-criticality use case), \textbf{OR}
+  \item Infrastructure--service gap confirmed \textbf{AND} RI $\ge$3
+\end{itemize}
+
+Required additions to the sourcing mode indicated by the project-tier matrix: (a) multi-provider hedge (a secondary model provider, tested and maintained); (b) documented exit plan with switching cost estimate; (c) quarterly \ac{VUCA} pre-diagnostic reassessment; (d) the independent review of the axis scores (\appref{app:spec_evidence}).
+
+\textbf{Boundary note.} The index-band trigger is gated on \textbf{RI $\ge$3}, so a Moderate DI at RI $\le$ 2 does not by itself trigger High-Resilience Implementation (minimal-criticality capabilities with mid-range provider scores are governed under Standard Adoption and its monitoring requirements where the \ac{VUCA} total is 4 or less), while high provider power at low criticality remains separately caught by the max(PD, RC) $\ge$ 4 condition~above.
+
+\textbf{Architectural Redesign.} \textbf{Any one} of the following:
+\begin{itemize}
+  \item \ac{VUCA} total 9 or more \textbf{AND} min(PD, RC) $\ge$3; Veto taking precedence at a total of 12 with min(PD, RC) $\ge$4, \textbf{OR}
+  \item Dependency Index $\ge$10 (High) \textbf{AND} RI $\ge$3 (criticality gate; see the theoretical note, \appref{app:spec_di}), \textbf{OR}
+  \item RI $\ge$4 \textbf{AND} max(PD, RC) $\ge$4 (danger quadrant), \textbf{OR}
+  \item Infrastructure--service gap confirmed \textbf{AND} RI $\ge$4
+\end{itemize}
+
+Required: (a) full barbell assessment at programme tier (the barbell keeps critical capabilities on models the provider cannot change at will, and confines frontier proprietary models to contained, non-critical uses); (b) migration plan to take the capability, within 12–24 months, out of each condition that set this tier: the danger quadrant (Resource Criticality and Provider Power both High, 4--5; Provider Power is the higher of Provider Discretion and Resource Concentration), a Dependency Index of 10 or more with Resource Criticality 3 or more, a confirmed infrastructure--service gap with Resource Criticality 4 or more, or a \ac{VUCA} total of 9 or more with min(PD, RC) 3 or more; (c) external governance assessment (\appref{app:spec_evidence}); (d) preparation of the information to the competent authority under \ac{DORA} Art.~28(3) (notice of a planned arrangement on \ac{ICT} services supporting a critical or important function and, for a capability already in production, notice where the function it supports has become critical or important), drawing on the \ac{ICT} concentration-risk assessment of Arts.~28(4)(c) and 29, which the Regulation requires before an arrangement is concluded and which is applied here on a standing basis.
+
+\textbf{Veto.} \textbf{Any one} of the following:
+\begin{itemize}
+  \item \ac{VUCA} total = 12 (Critical intensity) \textbf{AND} min(PD, RC) $\ge$4, \textbf{OR}
+  \item RI = 5 \textbf{AND} PD = 5 (no contractual protection, mission-critical function, provider exercises full discretion), \textbf{OR}
+  \item Programme tier produces mandatory barbell \textbf{AND} current architectural path does not permit barbell implementation (a barbell feasibility gap recorded at Step~5 does not count)
+\end{itemize}
+
+Required: Full stop on new sourcing commitment. Where the capability is not yet in production, adoption does not proceed. Where it is already in production, one of: re-scoping, so the vetoed dependency is no longer load-bearing; re-sourcing to an alternative of lower provider discretion or lower concentration \textit{that the capability is not already using}; or discontinuation. Where a major \ac{ICT}-related incident has occurred, report under \ac{DORA} Art.~19; a significant cyber threat may additionally be notified voluntarily under Art.~19(2).
+
+\textbf{Where none of those is executable.} A capability may discharge a statutory duty, have no operable fallback at the institution's transaction volume, and admit no substitute that can be stood up before the exposure would materialise. The Veto is then not satisfied, and it is not silently downgraded to the tier below. It is recorded as a risk accepted at board level, with a named accountable executive, a time-bound remediation plan carrying interim milestones, and compensating controls that are stated and tested rather than asserted; and it remains on the register as an open Veto until the remediation plan closes it. Where the arrangement supports a critical or important function the institution should be able to evidence that position to the competent authority, but \ac{DORA} creates no notification trigger at this point (Art.~28(3) is engaged by a planned arrangement or by a function becoming critical or important, neither of which a Veto is), so this is governance practice and not a statutory duty.
+
+\textbf{Criticality cap.} A capability scored Resource Criticality $\le$2 is not assigned Architectural Redesign or Veto: where the cascade above would otherwise indicate either (including via the \ac{VUCA}-High or \ac{VUCA}-Critical intensity path), the per-capability intervention is capped at High-Resilience Implementation.
+
+\textbf{Worked instance.} The cap fires in neither Scenario~A nor Scenario~C (\secref{sct:4.3.2}), so a worked pair shows it operating. Take a capability in production with Volatility 3, Uncertainty 3, Complexity 2, and Ambiguity 1 (a \ac{VUCA} total of 9, High intensity), provider discretion 3, resource concentration 3, and no confirmed gap. At resource criticality 3 the High-intensity path gives Architectural Redesign; at resource criticality 2, with every other input the same, the cap returns the output to High-Resilience Implementation. Both are outputs of the reference implementation.
+
+The crisis protocol of the \ac{VUCA}-Critical band (total = 12), which defers framework evaluation and halts new sourcing across the institution, is a separate environmental circuit-breaker that operates regardless of an individual capability's criticality or provider power, and is not a per-capability dependence intervention. The provider-power floors on the two upper \ac{VUCA} paths bind only the per-capability tier, on the same reasoning as the criticality cap: environmental intensity is not itself dependence, which \textcite{pfefferExternalControlOrganizations1978a} define conjunctively, so an intense environment does not by itself warrant a severe intervention against a capability no provider has discretion over. A profile held back by either floor retains the intensity floor below it and is not returned to Standard Adoption. Accordingly the criticality cap applies to the \ac{VUCA}-Critical path as to the others: a minimal-criticality (RI $\le$2) capability assessed during a \ac{VUCA}-Critical episode receives a per-capability tier of High-Resilience Implementation, while the institution-wide circuit-breaker fires regardless.
+

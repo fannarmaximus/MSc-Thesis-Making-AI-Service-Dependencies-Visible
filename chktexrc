@@ -1,0 +1,54 @@
+# =============================================================================
+# chktexrc — chktex settings for `make lint` (scripts/check_lint.py)
+# =============================================================================
+# Read with `chktex -l chktexrc`, on top of chktex's own defaults, which stay in
+# force. Named without a leading dot so Overleaf keeps it, like latexmkrc.
+#
+# Checks switched off for the whole project, each because one of the template's
+# own conventions makes it wrong:
+#   18  "Use `` or '' instead of a straight quote": the class sets
+#       \MakeOuterQuote{"} (csquotes), so a straight "..." in the text prints as
+#       curly quotes, and the writing guidance tells students to type it that way.
+#   12  "Interword spacing should perhaps be used" (THIS THESIS): chktex reads a full
+#       stop followed by a lowercase letter as an abbreviation, and a sentence that
+#       starts with \ac{...}, \secref{...} or \textcite{...} begins with one. Every
+#       report in the thesis was such a sentence end (checked 7 Nov 2026: no
+#       abbreviation is followed by a plain space).
+CmdLine
+{
+    -n18 -n12
+}
+
+# En dashes between words (THIS THESIS): APA 7 (6.6) joins terms of equal weight with
+# an en dash (infrastructure--service, project--programme--portfolio). chktex's
+# default allows only a hyphen or an em dash between letters; its number-range check
+# (a hyphen between digits) stays on.
+HyphDash = { 1 2 3 }
+
+# chktex's default lists \textcite without its optional page arguments, so
+# \textcite[4]{key} read as a stray "]" (THIS THESIS; \parencite is listed correctly).
+WipeArg
+{
+    \textcite:*[][]{}
+}
+
+# Silent: commands that may be followed by a space or a line end. chktex's
+# default list holds the standard declarations (\centering, \textwidth, \if ...);
+# these are the template's equivalents. Text macros such as \thesisAuthor are NOT
+# listed: in running text "\thesisAuthor wrote" loses its space, so chktex keeps
+# flagging them, and they are written \thesisAuthor{} or end a line with \par.
+Silent
+{
+    # declarations, like \centering and \textwidth in chktex's own list
+    \singlespacing \justifying \acresetall \linewidth
+    # the template's own pages and \mainmatter, like \maketitle and \frontmatter in
+    # chktex's own list
+    \RUtitlepage \RUcopyrightpage \RUsignaturepage \RUlibrarypermissionpage \RUmainmatter
+    # longtable and xltabular row markers, which end a line (THIS THESIS)
+    \endfirsthead \endhead \endfoot \endlastfoot
+}[
+    # the template's conditionals (\ifRUicelandic ...) and switch setters
+    # (\RUcoifalse, \RUblankversotrue ...): code that never prints text
+    \\ifRU[A-Za-z]*
+    \\RU[A-Za-z]*(true|false)
+]

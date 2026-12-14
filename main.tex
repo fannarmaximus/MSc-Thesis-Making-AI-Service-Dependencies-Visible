@@ -1,0 +1,118 @@
+% =============================================================================
+% main.tex — Master Document
+% RU APA7 Thesis Template · Reykjavik University
+% Compiler: LuaLaTeX + Biber   (build: `make`, or `latexmk`; Overleaf: set the
+%           compiler to LuaLaTeX under Menu)
+% -----------------------------------------------------------------------------
+% ABOUT THIS TEMPLATE. Created in 2026 by Fannar Örn Maximus Hermannsson while
+% writing an MSc thesis in Project Management at Reykjavik University, and shared
+% for other students. It is NOT official Reykjavik University
+% material: check your department's current submission rules. Based on the
+% official RU thesis template (MIT, Joseph T. Foley, Björn Þór Jónsson, Marcel
+% Kyas; RU logo in TikZ by Johannes Berger Gunnarson) and the apa7 class by
+% Daniel A. Weiss. Full credits and licence: LICENSE.
+% =============================================================================
+% Template switches (language, document type, paper, optional pages) are read
+% BEFORE the class so they can set its options. Edit preamble/config.tex, not
+% this line. Names, titles and dates: preamble/metadata.tex.
+\input{preamble/config}       % your switches, read before the class
+\documentclass{ruthesis}      % apa7 and everything the template adds (ruthesis.cls)
+
+% ---------------------------------------------------------------------------
+% Preamble: your settings (the template's own are in ruthesis.cls)
+% ---------------------------------------------------------------------------
+\input{preamble/metadata}     % names, titles, dates; label overrides
+\input{preamble/packages}     % your packages, fonts and bibliography files
+\input{preamble/macros}       % your own commands
+
+% =============================================================================
+\begin{document}
+% =============================================================================
+
+% ---------------------------------------------------------------------------
+% FRONT MATTER
+% ---------------------------------------------------------------------------
+% Which pages appear is decided in preamble/config.tex. The RU front pages are set
+% by the class. \RUfrontpage reads one of your pages in a group and starts the next
+% part on a right-hand page; \RUlistpage does the same single-spaced; the optional
+% argument is a PDF-outline entry for a page with no heading of its own.
+
+% The order follows RU's official LaTeX thesis template: RU's front pages, the
+% contents and the lists, the abstracts, then the prose pages (preface,
+% acknowledgments, declarations). The contents page lists every front-matter page
+% that has a heading, as APA does.
+
+% RU's printed cover if given (config.tex), the RU title page (or apa7's), and on
+% its back page 2 of RU's front pages
+\RUtitlepage
+\RUcopyrightpage
+
+% Signature and library-permission pages, for a bound library copy
+\ifRUsignaturepages
+  \RUsignaturepage
+  \RUlibrarypermissionpage
+\fi
+
+
+% Contents and lists
+\RUlistpage{\pdfbookmark[1]{\RUstrContents}{bm:contents}\tableofcontents}
+\RUlistpage{\RUaddtotoc{\listfigurename}\listoffigures}
+\RUlistpage{\RUaddtotoc{\listtablename}\listoftables}
+% List of Abbreviations (also defines the acronyms used via \ac throughout)
+\RUlistpage{\input{frontmatter/abbreviations}}
+% Glossary (restored 14 Dec 2026 after the defence, at the examiner's request)
+\ifRUglossary \RUlistpage{\input{frontmatter/glossary}}\fi
+
+% Abstracts: the document language first, then the other language
+\RUfrontpage{\RUabstractfirst}
+\ifRUsecondabstract
+  \RUfrontpage{\RUabstractsecond}
+\fi
+
+\ifRUacknowledgments \RUfrontpage{frontmatter/acknowledgments}\fi
+\ifRUaidisclosure    \RUfrontpage{frontmatter/ai_disclosure}\fi
+\ifRUtodolist        \RUlistpage{\listoftodos}\fi
+
+% ---------------------------------------------------------------------------
+% Main Body — Arabic numeral page numbering
+% ---------------------------------------------------------------------------
+\RUmainmatter   % arabic page numbers from 1; chapters start on new pages (config.tex)
+
+% Every acronym is spelled out at its first use in the body. Anything the front
+% matter (glossary, lists) expanded is forgotten here, so Chapter 1 defines it
+% again. Keep \ac out of headings and captions, or give them a plain short form:
+% the Table of Contents and the lists would otherwise consume the first use.
+\acresetall
+
+% Chapters are \input: the class decides where a chapter starts (\RUchapterbreaks,
+% config.tex), which \include would override with page breaks of its own.
+\input{chapters/01_introduction}
+\input{chapters/02_literature}
+\input{chapters/03_methods}
+\input{chapters/04_results}
+\input{chapters/05_discussion}
+\input{chapters/06_conclusion}
+
+% ---------------------------------------------------------------------------
+% References
+% ---------------------------------------------------------------------------
+\newpage
+\printbibliography[heading=bibintoc]
+
+% ---------------------------------------------------------------------------
+% Appendices
+% ---------------------------------------------------------------------------
+% apa7 letters the appendices; ruthesis.cls fixes their subsection
+% numbers, link targets and contents-page entries. APA 7 letters appendices in
+% the order they are first mentioned in the text: reference them with
+% \appref{app:...} so the letters follow a reorder.
+\newpage
+\appendix
+\input{appendices/appendix_spec}
+\input{appendices/appendix_plan}
+\input{appendices/appendix_scenarios}
+\input{appendices/appendix_cvr}
+
+% =============================================================================
+\end{document}
+% =============================================================================

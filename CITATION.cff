@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you cite this thesis, please cite it as below."
+title: "Making AI Service Dependencies Visible: Design and Formative Evaluation of a Project–Programme–Portfolio Governance Framework for Financial Institutions"
+authors:
+  - family-names: "Hermannsson"
+    given-names: "Fannar Örn Maximus"
+    orcid: "https://orcid.org/0009-0004-7061-2819"
+date-released: 2026-12-14
+keywords:
+  - "AI service dependency"
+  - "AIDE"
+  - "DORA"
+  - "EU AI Act"
+  - "financial institutions"
+  - "governance framework"
+  - "project governance"
+  - "Resource Dependence Theory"
+preferred-citation:
+  type: thesis
+  thesis-type: "Master's thesis"
+  title: "Making AI Service Dependencies Visible: Design and Formative Evaluation of a Project–Programme–Portfolio Governance Framework for Financial Institutions"
+  authors:
+    - family-names: "Hermannsson"
+      given-names: "Fannar Örn Maximus"
+      orcid: "https://orcid.org/0009-0004-7061-2819"
+  institution:
+    name: "Reykjavik University"
+  department: "Department of Engineering"
+  year: 2026
+  month: 12

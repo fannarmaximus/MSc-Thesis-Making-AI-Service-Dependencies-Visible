@@ -1,0 +1,24 @@
+AIDE logic verification — mode: AIDE v2.0 (no CP; pre-contract Hold at A = 3)
+Exhaustively enumerated 128,000 decision profiles.
+
+  Standard Adoption: 5,120
+  High-Resilience Implementation: 59,292
+  Architectural Redesign: 43,088
+  Veto: 4,500
+  Hold — classification unresolved (pre-contract): 16,000
+
+  [PASS] exhaustive (one output per profile)
+  [PASS] Hold only at pre-contract A = 3
+  [PASS] running profiles equal v1.0 at CP = 0
+  [PASS] criticality cap (RI <= 2 never above HRI)
+  [PASS] DI range 3-15
+
+Worked examples (v2.0 scenarios, engine outputs):
+  A: Architectural Redesign
+  B: Standard Adoption
+  C: High-Resilience Implementation
+  D: Veto
+
+RESULT: ALL PROPERTIES HOLD
+Outputs the hold-up escalation would change (of 128,000): 0
+Outputs the two removed triggers would change (of 128,000): 0

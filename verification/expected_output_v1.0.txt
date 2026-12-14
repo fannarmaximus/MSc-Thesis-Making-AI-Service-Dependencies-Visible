@@ -1,0 +1,18 @@
+AIDE logic verification — mode: AIDE v1.0 (BANI advisory)
+Exhaustively enumerated 192,000 decision profiles.
+
+  [PASS] P1 exactly-one-output
+  [PASS] P2 no rule disagreement
+  [PASS] P3 monotonicity
+  [PASS] P4 reachability
+  [WARN] P5 boundary sensitivity (advisory)  — 24 single-increment >1-tier jumps
+  [PASS] P7 avoid-cell agreement (advisory)
+  [PASS] P6 worked-example conformance
+
+Worked examples (engine outputs):
+  A — AML narrative analysis: Architectural Redesign
+  B — customer-service chatbot: Standard Adoption
+  C — AI-assisted credit decision (borderline): High-Resilience Implementation
+  D — real-time payment-fraud / sanctions screening (sole-source): Veto
+
+RESULT: ALL PROPERTIES HOLD

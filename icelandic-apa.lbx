@@ -1,0 +1,147 @@
+\ProvidesFile{icelandic-apa.lbx}[2026/11/01 v1.0 Icelandic strings for biblatex-apa (RU APA7 thesis template)]
+% biblatex-apa appends "-apa" to every loaded language's localisation file and
+% ships none for Icelandic. This file inherits biblatex's own icelandic.lbx and
+% adds the APA-specific strings biblatex-apa asks for. Translations by a student
+% (see LICENSE); correct them here if your department prefers other wording.
+% Strings not listed fall back to biblatex's Icelandic defaults.
+\InheritBibliographyExtras{icelandic}
+% biblatex-apa's extra string keys must be declared before they are defined
+\NewBibliographyString{retrieved}
+\NewBibliographyString{from}
+\NewBibliographyString{available}
+\NewBibliographyString{on}
+\NewBibliographyString{with}
+\NewBibliographyString{revisededition}
+\NewBibliographyString{supplement}
+\NewBibliographyString{maninprep}
+\NewBibliographyString{mansub}
+\NewBibliographyString{manunpub}
+\NewBibliographyString{reprintfrom}
+\NewBibliographyString{reprintas}
+\NewBibliographyString{lecturenotes}
+\NewBibliographyString{podcast}
+\NewBibliographyString{video}
+\NewBibliographyString{map}
+\NewBibliographyString{photograph}
+\NewBibliographyString{interview}
+\NewBibliographyString{speech}
+\NewBibliographyString{report}
+\DeclareBibliographyStrings{%
+  inherit         = {icelandic},
+  retrieved       = {{sótt}{sótt}},
+  from            = {{af}{af}},
+  available       = {{aðgengilegt}{aðgengilegt}},
+  on              = {{á}{á}},
+  with            = {{með}{með}},
+  revisededition  = {{endurskoðuð útgáfa}{endursk\adddot\ útg\adddot}},
+  reprintfrom     = {{endurprentað úr}{endurprentað úr}},
+  reprintas       = {{endurprentað sem}{endurprentað sem}},
+  maninprep       = {{handrit í vinnslu}{handrit í vinnslu}},
+  mansub          = {{handrit sent til birtingar}{handrit sent til birtingar}},
+  manunpub        = {{óbirt handrit}{óbirt handrit}},
+  mathesis        = {{meistararitgerð}{meistararitgerð}},
+  phdthesis       = {{doktorsritgerð}{doktorsritgerð}},
+  supplement      = {{viðbót}{viðb\adddot}},
+  paragraph       = {{málsgrein}{mgr\adddot}},
+  paragraphs      = {{málsgreinar}{mgr\adddot}},
+  section         = {{kafli}{kafli}},
+  lecturenotes    = {{fyrirlestrarglósur}{fyrirlestrarglósur}},
+  podcast         = {{hlaðvarp}{hlaðvarp}},
+  video           = {{myndband}{myndband}},
+  map             = {{kort}{kort}},
+  photograph      = {{ljósmynd}{ljósmynd}},
+  interview       = {{viðtal}{viðtal}},
+  speech          = {{ræða}{ræða}},
+  report          = {{skýrsla}{skýrsla}},
+}
+
+% The date and locator formatting hooks every *-apa.lbx must provide. Copied
+% unchanged from biblatex-apa's american-apa.lbx (Philip Kime, LPPL), as the
+% other language files in biblatex-apa do; month names come from icelandic.lbx.
+\DeclareBibliographyExtras{%
+  \def\urldatecomma{\addcomma\addspace}%
+  \protected\def\mkbibdateapalong#1#2#3#4{%
+    % As per 10.1, Articles only have year
+    \ifboolexpr{ (test {\ifentrytype{article}}
+                  or (test {\ifentrytype{inbook}} and not test {\ifnameundef{editor}}))
+                 and not test {\iffieldequalstr{entrysubtype}{nonacademic}} }
+      {\clearfield{labelmonth}%
+       \clearfield{labelday}}
+      {}%
+    \iffieldundef{#1}% YEAR
+      {}%
+      {\iffieldbibstring{#1}{\bibncpstring{\thefield{#1}}}{\thefield{#1}}}%
+    \iffieldundef{#2}% YEARDIVISION
+      {}%
+      {\iffieldundef{#1}%
+        {}%
+        {\addcomma\addspace}%
+       \iffieldbibstring{#2}{\bibcplstring{\thefield{#2}}}{\thefield{#2}}}%
+    \iffieldundef{#3}% MONTH
+      {}%
+      {\iffieldundef{#1}%
+        {}%
+        {\addcomma\addspace}%
+       \mkbibmonth{\thefield{#3}}}%
+    \iffieldundef{#4}% DAY
+      {}%
+      {\iffieldundef{#3}%
+        {}%
+        {\addspace}%
+       \stripzeros{\thefield{#4}}}}%
+  \protected\def\mkbibdateapalongextra#1#2#3#4{%
+    % As per 10.1, Articles only have year
+    \ifboolexpr{ (test {\ifentrytype{article}}
+                  or (test {\ifentrytype{inbook}} and not test {\ifnameundef{editor}}))
+                 and not test {\iffieldequalstr{entrysubtype}{nonacademic}} }
+      {\clearfield{labelmonth}%
+       \clearfield{labelday}}
+      {}%
+    \iffieldundef{#1}% YEAR
+      {}%
+      {\iffieldbibstring{#1}{\bibncpstring{\thefield{#1}}}{\thefield{#1}}\printfield{extradate}}%
+    \iffieldundef{#2}% YEARDIVISION
+      {}%
+      {\iffieldundef{#1}%
+        {}%
+        {\addcomma\addspace}%
+       \iffieldbibstring{#2}{\bibcplstring{\thefield{#2}}}{\thefield{#2}}}%
+    % Icelandic, as RU library's APA guide: "(2020, 15. október)" (day. month)
+    \iffieldundef{#3}% MONTH
+      {}%
+      {\iffieldundef{#1}%
+        {}%
+        {\addcomma\addspace}%
+       \iffieldundef{#4}% DAY
+         {}%
+         {\stripzeros{\thefield{#4}}\adddot\addspace}%
+       \mkbibmonth{\thefield{#3}}}%
+    }%
+  % Icelandic, as RU library's APA guide: retrieval dates "Sótt 12. ágúst 2020, af"
+  % (day. month year), not APA's American "March 29, 2026".
+  \protected\def\mkbibdateapalongmdy#1#2#3#4{%
+    % As per 10.1, Articles only have year
+    \ifboolexpr{ (test {\ifentrytype{article}}
+                  or (test {\ifentrytype{inbook}} and not test {\ifnameundef{editor}}))
+                 and not test {\iffieldequalstr{entrysubtype}{nonacademic}} }
+      {\clearfield{labelmonth}%
+       \clearfield{labelday}}
+      {}%
+    \iffieldundef{#4}% DAY
+      {}%
+      {\stripzeros{\thefield{#4}}\adddot\addspace}%
+    \iffieldundef{#3}% MONTH
+      {}%
+      {\mkbibmonth{\thefield{#3}}%
+       \iffieldundef{#1}{}{\addspace}}%
+    \iffieldundef{#2}% YEARDIVISION
+      {}%
+      {\iffieldbibstring{#2}{\bibcplstring{\thefield{#2}}}{\thefield{#2}}%
+       \iffieldundef{#1}{}{\addspace}}%
+    \iffieldundef{#1}% YEAR
+      {}%
+      {\iffieldbibstring{#1}{\bibncpstring{\thefield{#1}}}{\thefield{#1}}}}
+}
+
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

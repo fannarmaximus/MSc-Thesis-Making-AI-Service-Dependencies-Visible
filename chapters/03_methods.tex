@@ -1,0 +1,132 @@
+% chapters/03_methods.tex — Methods.
+\section{Methods}\label{sct:3}
+
+This chapter states how the research was done: the design science approach (\secref{sct:3.1}), the selection of the theories the design draws on (\secref{sct:3.2}), and the verification and evaluation of the framework (\secref{sct:3.3}). The framework itself is reported as the first result, in \secref{sct:4.1}. Each evaluation cycle followed the analysis plan, whose decision and coding rules are in \appref{app:plan}.
+
+\subsection{Design Science Research}\label{sct:3.1}
+
+The thesis uses \ac{DSR}, the paradigm in information systems research that produces knowledge by creating and evaluating purposeful artifacts \parencite{Hevner2004}. The research problem is a question about what should be done. Provider control and behavioural switching costs are evidenced in the literature, and the closest methods leave the sourcing decision under-supported (\secref{sct:2.5}). The gap is therefore a design gap, and \ac{DSR} is the methodology oriented toward that kind of contribution \parencite{peffersDesignScienceResearch2007}.
+
+In \ac{DSR} terms, the \ac{AIDE} is a \textit{method}, a scored decision procedure that ends in a deterministic cascade (\secref{sct:4.1.2}), with its own \textit{constructs} and two \textit{instantiations}: the reference implementation of the logic verification and the study tool of R2 \parencite{Hevner2004}.
+
+The process model is that of \textcite{peffersDesignScienceResearch2007}, whose six activities structure the thesis (Figure~\ref{fig:dsr}). \textcite{Hevner2004} required rigour in construction and evaluation, and a demonstration of utility. The theory selection addresses rigour in construction; the logic verification and the two-cycle evaluation were designed to address rigour in evaluation and the demonstration of utility.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{altfigure}{Flowchart of the six-activity Design Science Research process used in the thesis, mapped to thesis sections: problem identification and motivation, objectives of a solution, design and development of AIDE version 1.0, demonstration, evaluation, and communication. Solid arrows connect the activities in sequence; inside the evaluation activity, R1 with its content validity ratios, version 2.0, and R2 appear as three steps in sequence, with the logic verification noted as verification rather than an evaluation episode. A dashed feedback arrow runs from evaluation back to design and development, marking the version 1.0 to version 2.0 revision after the R1 expert review and before the R2 practitioner evaluation.}
+  \begin{tikzpicture}[rufig, activity/.style={figcard, minimum width=4.4cm, minimum height=1.45cm}]
+    \node[activity] (p1) at (0,0) {\figstep{1}{Problem identification}\\\textbf{\& motivation}\\[1pt]\figsub{\secref{sct:1}, \secref{sct:2.1}--\secref{sct:2.3}}};
+    \node[activity] (p2) at (5.15,0) {\figstep{2}{Objectives of}\\\textbf{a solution}\\[1pt]\figsub{\secref{sct:2.4}--\secref{sct:2.5}}};
+    \node[activity] (p3) at (10.3,0) {\figstep{3}{Design \&}\\\textbf{development}\\[1pt]\figsub{\ac{AIDE} v1.0, \secref{sct:3.2}, \secref{sct:4.1};}\\\figsub{logic verification, \secref{sct:3.3.2}}};
+    \node[activity] (p4) at (10.3,-2.95) {\figstep{4}{Demonstration}\\[1pt]\figsub{scenarios (A, C: \appref{app:scenarios})}};
+    \node (p5t) at (4.55,-2.25) {\figstep{5}{Evaluation}};
+    \node[figinner, minimum width=1.55cm] (r1) at (2.55,-2.87) {R1 (CVR)};
+    \node[figinner, minimum width=1.25cm] (v2) at (4.55,-2.87) {v2.0};
+    \node[figinner, minimum width=1.25cm] (r2) at (6.45,-2.87) {R2};
+    \node[fignote] (p5s) at (4.55,-3.6) {\hypersetup{linkcolor=figMuted}R1, v2.0, R2: \secref{sct:4.2}--\secref{sct:4.3}};
+    \begin{scope}[on background layer]
+      \node[figcard, fit=(p5t)(r1)(r2)(p5s), inner sep=5pt] (p5) {};
+    \end{scope}
+    \draw[figflowsmall] (r1) -- (v2);
+    \draw[figflowsmall] (v2) -- (r2);
+    \node[activity, minimum width=3.2cm] (p6) at (-0.6,-2.95) {\figstep{6}{Communication}\\[1pt]\figsub{thesis, \secref{sct:5}--\secref{sct:6}}};
+    \draw[figflow] (p1) -- (p2);
+    \draw[figflow] (p2) -- (p3);
+    \draw[figflow] (p3) -- (p4);
+    \draw[figflow] (p4) -- (p5);
+    \draw[figflow] (p5) -- (p6);
+    \draw[figback] (v2 |- p5.north) -- ++(0,0.62) -| ([xshift=0.9cm]p3.south west)
+      node[figbacknote, pos=0.25, above] {v1.0 $\rightarrow$ v2.0 revision};
+    \begin{pgfonlayer}{figpanel}
+      \node[figpanel, fit=(p1)(p3)(p4)(p5)(p6)] {};
+    \end{pgfonlayer}
+  \end{tikzpicture}
+  \end{altfigure}
+  \caption{Design Science Research Process Model and Evaluation Cycles}\label{fig:dsr}
+  \figurenote{The six activities of the process model mapped to the sections of this thesis; the evaluation activity holds R1 (the expert review), version 2.0, and R2 (the practitioner evaluation), and the dashed arrow marks the revision from version 1.0 to 2.0. \acsu{CVR} = content validity ratio (\secref{sct:3.3.3}). Adapted from ``A Design Science Research Methodology for Information Systems Research,'' by K.~Peffers, T.~Tuunanen, M.~A. Rothenberger, and S.~Chatterjee, 2007, \textit{Journal of Management Information Systems}, \textit{24}(3), p.~54 (\url{https://doi.org/10.2753/MIS0742-1222240302}). Copyright 2008 by M.E. Sharpe, Inc.} % chktex 8 chktex 36 chktex 38 (an APA source credit: a quoted title, a journal issue, a DOI)
+\end{figure}
+
+\subsection{Kernel Theory Selection}\label{sct:3.2}
+
+\ac{DSR} artifacts rest on kernel theories, the justificatory knowledge that ``provides an explanation of why an artifact is constructed as it is and why it works'' \parencite[328]{GregorJones2007}; here the term covers earlier artifacts as well as theories. The criterion applied is stricter than its source. A source counts as a kernel of the evaluated design, the project tier and the \ac{VUCA} pre-diagnostic, only on two conditions. It must contribute a construct instantiated there, such as an axis, a decision output, a diagnostic mechanism, or a structural logic; and no other selected source may contribute an equivalent one. The criterion makes each kernel necessary to a named element of the artifact.
+
+Four sources meet it: \ac{RDT}, \ac{TCE}, the selective sourcing matrix, and the \ac{VUCA} Meter (Table~\ref{tab:kernel_roles}; \secref{sct:4.1.1}). \appref{app:spec_rationale} gives the supporting sources of the parts no evaluation rated, among them the programme and portfolio tiers. \ac{BANI}, which accompanies the \ac{VUCA} Meter, is a practitioner framework, and the design uses it as a derived vocabulary for failure modes, not a measurement.
+
+\subsection{Evaluation Design}\label{sct:3.3}
+
+\subsubsection{Evaluation Strategy}\label{sct:3.3.1}
+
+The study set out to evaluate all three tiers on four constructed scenarios, one per intervention level; as the simple decision aid first intended grew into a complex instrument, the evaluation centred on the project tier. Three things were tested, by logic verification and a two-cycle evaluation \parencite{peffersDesignScienceResearch2007, Hevner2004, Venable2016}. The first is whether the project tier's decision logic is internally consistent. The second is whether domain experts judge its anchor descriptions content-adequate. The third is whether practitioners surface with it what their current assessment practice missed.
+
+The strategy follows the \acf{FEDS} of \textcite{Venable2016}, which classifies evaluation as formative or summative, and as naturalistic or artificial. Where evaluation with real users in the real setting would be prohibitively expensive, \ac{FEDS} indicates the Technical Risk and Efficacy strategy: artificial formative evaluation early, progressing toward summative artificial episodes \parencite[82]{Venable2016}. R1, a review by financial governance experts, was formative and artificial, and produced version 2.0. R2, an evaluation of version 2.0 by Icelandic practitioners on constructed scenarios, was designed as a summative, artificial episode, and its results are put to formative use, as \ac{FEDS} allows of an episode designed as summative \parencite[80]{Venable2016}.
+
+Together the two cycles form one iteration of design and formative evaluation, after which design science allows a return to the design or the communication of the artifact \parencite[56]{peffersDesignScienceResearch2007}; this thesis communicates it, and the iteration's results feed the next.
+
+\subsubsection{Logic Verification}\label{sct:3.3.2}
+
+Before R1, the project tier's decision logic was verified for internal consistency by exhaustive enumeration, the \ac{DSR} \textit{simulation} method \parencite{Hevner2004}. Every input the tier scores is discrete and bounded, so the decision space is finite: 192{,}000 input combinations (profiles) in version 1.0. The space was enumerated in full rather than sampled. Outside that space lie the programme and portfolio tiers and the one cascade rule that rests on an assessor's judgement: a trigger for Veto, the most stringent intervention, read from programme-tier inputs (Figure~\ref{fig:cascade}).
+
+The tier's parts are described in \secref{sct:4.1.2}, and the turbulence scores in \secref{sct:4.1.3}. A matrix places a capability by its criticality and its provider's power, and a cascade of rules returns one of four interventions, in rising order Standard Adoption, High-Resilience Implementation, Architectural Redesign, and Veto. The danger quadrant is the matrix cell where criticality and provider power are both high.
+
+A reference implementation, a program that encodes the rules, checked seven properties, six of them over every profile. First, each profile returns a single output. Second, no danger-quadrant placement returns Standard Adoption. Third, the danger-quadrant cell, which in version 1.0 prescribed avoidance, is never paired with an intervention below Architectural Redesign. The second and third properties are the two forms of the agreement between the matrix and the cascade. Fourth, every intervention can be reached. Fifth, raising any turbulence score or dependency condition never lowers the intervention (monotonicity). Sixth, no single-step change of a turbulence score or dependency condition moves the intervention by more than one level (boundary sensitivity). The seventh was checked on the scenarios alone: each scenario's anticipated output equals the reference implementation's. The outcome is reported with the artifact (\secref{sct:4.1.5}).
+
+The verification ran again on version 2.0's 128{,}000 profiles before R2, because anchor and threshold revisions can reintroduce inconsistencies, and again after R2, once three rules that changed no output had been removed (\appref{app:spec}). A descriptive count over the same version 2.0 space shows how the rules distribute their outputs (\secref{sct:4.2.6}).
+
+\subsubsection{R1: Expert Review}\label{sct:3.3.3}
+
+R1 sought ratings of the content validity of the \ac{AIDE}'s scoring anchors, judgements of the stringency of its stipulated rules, and answers to two written questions (\appref{app:r1_questions}). It targeted seven to eight experts, with a minimum of five, the smallest panel for which \textcite{Lawshe1975} gives a critical value, the content-validity cut-off. The target sat above that minimum because at five or six experts only a unanimous essential rating passes the corrected critical values \parencite{WilsonPan2012}. At the minimum, more anchors were therefore expected to fall short and be revised, as a formative outcome. Experts qualified on two criteria: a current or recent role in \ac{AI} governance, model risk, \ac{ICT} third-party risk, or regulatory compliance at a financial institution, or in advising such institutions; and working familiarity with \ac{DORA}'s third-party risk requirements (Articles~28--30). Icelandic in-house governance leads were reserved for R2, and no R1 expert took part in R2.
+
+The panel rated the 34 anchor descriptions of the project tier and the \ac{VUCA} pre-diagnostic: 16 for the \ac{VUCA} dimensions; 15 for criticality, provider discretion, and resource concentration; and 3 for countervailing power, the institution's own leverage over the provider. The scales are described with the artifact in \secref{sct:4.1}. Each anchor was rated on its text, after the expert had read the four constructed scenarios, each a capability already in production, among them Scenarios~A and~C, which R2 used to test the instrument (\appref{app:scenarios}).
+
+The panel also judged the stringency of 11 stipulated decision rules of the \ac{VUCA} pre-diagnostic and the project tier, on a 3-point scale. A rule was to change only where most responding experts judged it one way, too stringent or not stringent enough (Table~\ref{tab:plan_rules}). Those judgements are reported in \secref{sct:4.2.3}, and \appref{app:cvr} gives the written and stringency questions. The programme and portfolio tiers were not rated: the experts judged only whether their rules looked plausible.
+
+Assessing content adequacy through rater judgement before an instrument is administered is an established early step in measure development \parencite{Hinkin1998, MacKenzie2011}. Each anchor describes one ordered level of a single scored dimension, not an item of a reflective scale, so no coefficient alpha or factor structure applies.
+
+Each expert rated each anchor \textit{essential}, \textit{useful but not essential}, or \textit{not necessary}, with \textit{cannot judge} available. The ratings were made in writing, on a sheet that also carried the debrief session's questions for written notes, before a debrief session where one was held. The \acf{CVR} of each anchor is
+\[
+  \mathrm{CVR} = \frac{n_E - N/2}{N/2},
+\]
+where $n_E$ is the number of experts rating the anchor essential and $N$ the panel size \parencite{Lawshe1975}, here the number of experts who gave the anchor a substantive rating. An anchor rated by fewer than five experts is reported as unrated. An anchor passes at or above the corrected critical value for its $N$, \numnolead{0.736} for five experts at $\alpha = \numnolead{0.05}$ one-tailed \parencite{WilsonPan2012}. Anchors below the critical value were revised or rejected for version 2.0, and each written comment was checked against the specification and any source it cited (\secref{sct:4.2.5}); Table~\ref{tab:cvr} gives what prompted each change.
+
+\subsubsection{R2: Practitioner Evaluation}\label{sct:3.3.4}
+
+R2 was designed for six to nine Icelandic financial-institution practitioners, with a minimum of six, which rests on consensus theory: a few informants of high domain competence give accurate information \parencite[Romney et al., 1986, as cited in][]{Guest2006}. The selection criterion was the decision-making function at programme or portfolio governance level, which takes or advises on a project's sourcing decision, not job title or \ac{AI} expertise. Iceland was the site because three systemically important banks hold about 95\% of banking assets under one prudential authority \parencite{InternationalMonetar2023}, so practitioners share a regulatory baseline. \ac{DORA} has had the force of law in Iceland since 1~January 2026 \parencite[Arts.~1, 13]{althingiLogUmStafraenan2025}. The \ac{EU} \ac{AI} Act remained under European Economic Area scrutiny as of October 2026 \parencite{eftaEEALexAIAct2026}, so the baseline treats the Act as the incoming framework.
+
+R2 was first designed as facilitated sessions with a discussion of the instrument's outputs. When the first approaches, to institutions and then to individuals (\secref{sct:4.3.1}), drew too few acceptances, it was redesigned in October 2026 as a self-administered online study. A practitioner could complete it alone, in any number of sittings, with the tools they use at work, which lowered what taking part asked of them. Practitioners were told to expect about four hours of work, an estimate that assumed no assistance and drew on the R1 panel's doubt that one assessor could complete the assessment in about 90 minutes (\secref{sct:4.2.5}).
+
+Each practitioner assessed the same two constructed scenarios twice in the study tool (Figure~\ref{fig:r2_design}): once as at work (Phase~1) and once with the \ac{AIDE} (Phase~2). The within-subjects design controls for baseline capability instead of spreading it across groups. It is also the design that tests the claim most directly: that the framework surfaces what the same assessor's current practice misses on the same scenario \parencite{Charness2012}. The phases cannot be counterbalanced, because the baseline must be assessed before the instrument is seen. The standard concerns with a within-subjects design are carryover and demand effects \parencite{Charness2012}. With the order fixed, carryover could favour Phase~2 or work against it, and demand effects could inflate an apparent gain; their net direction and extent cannot be determined from this design.
+
+The scenarios are constructed, realistic vignettes \parencite{Aguinis2014}: a fictional institution with invented internal facts and real provider names (\appref{app:scenarios}). R2 used two of the four scenarios, to limit the time asked of a practitioner: Scenario~A, a high-criticality regulated-function profile, and Scenario~C, a deliberately borderline case. H1--H3 draw on both, and Scenario~C alone supplies the evidence on H4.
+
+The study ran in three phases (Figure~\ref{fig:r2_design}; \appref{app:scenarios} gives every question). After consent and three familiarity self-ratings, Phase~1 was current practice: six baseline questions per scenario, five printing the \ac{DORA} or \ac{AI} Act provision they derive from, and the interventions the practitioner would recommend.
+
+In Phases~1 and~2, practitioners could use any tool they use at work, \ac{AI} assistants and web search included, and each declared what they used. The instrument has to add to the assessment practitioners would make without it, so the design does not prescribe how they work. Finishing Phase~1 locked it, and the study tool served the instrument only after the lock.
+
+In Phase~2 the practitioner assigned every input for both scenarios without seeing any computed output, and the inputs were then locked together; any input could be skipped, which left that scenario without a result. Of the 16 gap-diagnostic questions the tool asked at most the three that decide whether a gap is confirmed. The other 13, an infrastructure baseline and the evidence behind those three, change no project-tier output and were shown only in the Phase~3 checklist, to keep the scoring task short. The tool then revealed the outputs one scenario at a time, each with its sensitivity to each input (the intervention every value of that input would return, the others held as entered). The practitioner rated each output's direction and realism and stated the interventions they would now recommend. This two-step order is meant to limit reactivity: an instrument that displayed an intervention while inputs were being assigned could bias them toward it \parencite{tverskyJudgmentUncertaintyHeuristics1974} and signal the expected answer \parencite{orneSocialPsychologyPsychological1962}.
+
+Phase~3 was a written debrief. The practitioner marked each of the 16 arrangements the gap diagnostic asks about (\appref{app:spec_step3}) as raised in Phase~1 or not, which served as a check on the coding, and rated its importance. The practitioner then said whether the infrastructure--service distinction had been present in Phase~1 and answered open questions on the instrument.
+
+\subsubsection{Analysis}\label{sct:3.3.5}
+
+The H1 counts were coded by directed content analysis \parencite{hsiehThreeApproachesQualitative2005}. A characteristic is one distinct governance-relevant claim about one exposure (\appref{app:plan_coding}). Each included Phase~2 characteristic was coded against Phase~1 as novel (absent from Phase~1), sharpened (a new point on an exposure Phase~1 already addressed), corrected (reversing a Phase~1 claim), or carried (already made). Inclusion used the same two criteria in both phases (\appref{app:plan_coding}). The practitioner's Phase~1 intervention, mapped onto the instrument's levels by what it would do, was compared with the computed level as the same, an adjacent, or a non-adjacent level (H3). H4 compares the share of practitioners at the modal Scenario~C output in each phase, where Phase~1 agreement is below two thirds (Table~\ref{tab:plan_rules}). The written debrief answers were analysed by thematic analysis \parencite{Braun2006}, with a hybrid deductive--inductive scheme. Both coding schemes were fixed in the analysis plan (\appref{app:plan}) before any R2 data existed.
+
+The plan's quantitative comparisons, among them a paired Wilcoxon signed-rank test of the per-phase characteristic counts, were specified for six to nine practitioners. With three completed records, the plan's case-study route for a round below its minimum applied: three cases, reported without inference (\secref{sct:4.3.1}; \appref{app:plan_route}). Where every part of a hypothesis's test passes, the thesis says its conditions were met on the cases. Where the cases do not bear a hypothesis out, it says not supported, not falsified. Either statement describes the three cases and nothing beyond them.
+
+\subsubsection{Hypotheses and Evidence}\label{sct:3.3.6}
+
+\begin{figure}[!b]
+  \centering
+  \input{figures/r2_design}
+  \caption{The R2 Procedure and the Hypothesis Limbs Each Phase Feeds}\label{fig:r2_design}
+  \figurenote{A limb is a part of a hypothesis's test, with its own measure and rule (Table~\ref{tab:plan_rules}); H2(b) is tested in R1, from the experts' two written questions. The distinction is the infrastructure--service distinction of H2. The 16-item list holds the 16 arrangements the gap diagnostic asks about (\appref{app:spec_step3}). H1--H4 = the hypotheses (\secref{sct:2.5.3}).}
+\end{figure}
+
+The evaluation tested each hypothesis in parts, which the plan calls limbs (Figure~\ref{fig:r2_design}). Each limb is a part of the test with its own measure and decision rule (Table~\ref{tab:plan_rules}), fixed before the data it governs, apart from how H2(b)'s two questions combine, which the plan left open (\appref{app:plan_rules}). A limb's outcome is reported in its rule's words; a hypothesis is reported as \secref{sct:3.3.5} states, or as not tested where its test could not run.
+
+In short, H1 fails if Phase~2 surfaces no characteristic absent from Phase~1 for the median practitioner, or no more characteristics than Phase~1 for a majority, or if the practitioners do not rate the novel ones governance-relevant. H2 fails if the experts reject the two written questions (\appref{app:r1_questions}) at least as often as they affirm them, the practitioners judge the distinction trivial, or their Phase~1 assessments already contain it. H3 fails if fewer than half of the comparable pairs diverge or the practitioners rate the direction of the results inappropriate. H4 fails if Phase~1 assessments of the borderline scenario diverge and Phase~2 reproduces or increases that dispersion.\looseness=-1
+
+\subsubsection{Ethics and the Researcher's Position}\label{sct:3.3.7}
+
+Both cycles involved professionals in their professional capacity, with informed consent from every participant. Records are pseudonymised, and R2 results are reported for the group, as counts, codes, and ratings, with no name, role, or quotation. The supervising faculty confirmed that formal ethics committee review was not required.
+
+The author designed the \ac{AIDE}; authored the scenarios and their answer key, the designer's own scoring and output for each; and recruited the panels. Several controls constrain the risk of investigator bias in that dual role of designer and evaluator. The scenarios and the answer key were fixed before any practitioner took part, and the study tool locked each phase. The author is employed by a supplier of software to financial institutions. One risk is that the artifact's treatment of provider discretion, switching cost, and substitution encodes a vendor's assumptions. The derivation constrains that risk: each of those constructs is traced to \ac{RDT}, \ac{TCE}, or the regulatory instruments reviewed in \secref{sct:2.4.3}, and the project-tier cut-points were declared as stipulations and put to the R1 panel. R1, which had no baseline to distort, admitted referral from professional, academic, and employer networks; R2 excluded referral through a client relationship of the employer, since awareness of the author's supplier-side employment could distort a Phase~1 baseline. Both supervisors of this thesis are authors of the \ac{VUCA} Meter that the pre-diagnostic adapts \parencite{fridgeirssonVUCAlityProjectsNew2021}, and the examiner co-authored with them the case study of the Meter cited in \secref{sct:2.2.4} \parencite{fridgeirssonCanVUCAMeter2021}. Table~\ref{tab:vuca_adaptation} shows what the adaptation takes from the Meter and where it departs.

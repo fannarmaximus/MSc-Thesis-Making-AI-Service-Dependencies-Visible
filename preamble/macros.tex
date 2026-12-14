@@ -1,0 +1,25 @@
+% =============================================================================
+% preamble/macros.tex — Your own commands
+% =============================================================================
+% The template's commands (\secref, \appref, \fitwidth, altfigure, \todo, the
+% statistics notation such as \pvalue and \Ftest, the TikZ styles rufig, figcard
+% and the rest) are defined in ruthesis.cls; change one here with \renewcommand.
+% Define your own here, never in a chapter file, for example:
+% \newcommand{\model}{\textsc{Agile Scratching}\xspace}
+
+% --- Appendices A and C: the AIDE v2.0 specification and the R2 scenarios --------------
+% A scored level (anchor) or coded prompt: its code in a fixed bold column and the text
+% hanging beside it, as in the specification the R1 and R2 participants used, so every
+% anchor is set in one format. An anchor is kept whole on a page where it fits.
+\newlength{\speclabelwidth}\setlength{\speclabelwidth}{2.0cm}
+\newcommand{\speccode}[1]{\par\Needspace{3\baselineskip}\vspace{3pt}\noindent
+  \hangindent=\speclabelwidth\hangafter=1\makebox[\speclabelwidth][l]{\textbf{#1}}\ignorespaces}
+\newcommand{\specanchor}[2]{\speccode{#1}\textbf{#2.}\ }
+% A labelled block of a scenario (Technical configuration, Regulatory status, ...).
+\newcommand{\scenariohead}[1]{\par\Needspace{4\baselineskip}\vspace{6pt}\noindent\textbf{#1}\par\nopagebreak\relax}% \relax: a [bracket] that follows is text, not an option
+% The regulatory source printed under a Phase 1 baseline question.
+\newcommand{\srcnote}[1]{\par{\footnotesize\itshape Source: #1\par}} % chktex 6 (no italic correction before \par)
+% The row labels of the specification's decision matrices: no hyphenation in the label column.
+\newcolumntype{K}[1]{>{\RaggedRight\hyphenpenalty=10000\exhyphenpenalty=10000\arraybackslash}p{#1}}
+% A possessive narrative citation, "Taleb's (2012)", as the specification writes them.
+\newcommand{\posscite}[1]{\citeauthor{#1}'s (\citeyear{#1})}

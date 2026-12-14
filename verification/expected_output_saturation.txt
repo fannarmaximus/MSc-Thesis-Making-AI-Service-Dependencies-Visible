@@ -1,0 +1,15 @@
+AIDE v2.0 saturation — pre-contract profiles that return an intervention
+48,000 profiles (Ambiguity 0-2; Ambiguity 3 returns Hold)
+
+  Criticality 1: Standard Adoption 1,116, High-Resilience Implementation 8,484
+  Criticality 2: Standard Adoption 1,116, High-Resilience Implementation 8,484
+  Criticality 3: Standard Adoption 186, High-Resilience Implementation 5,544, Architectural Redesign 3,870
+  Criticality 4: Standard Adoption 62, High-Resilience Implementation 1,474, Architectural Redesign 8,064
+  Criticality 5: High-Resilience Implementation 1,152, Architectural Redesign 6,528, Veto 1,920
+
+Criticality 4 or 5 and provider discretion 3 or more: 11,520 profiles
+  High-Resilience Implementation 576 (5%), Architectural Redesign 9,024 (78%), Veto 1,920 (17%)
+  Architectural Redesign or Veto: 95%
+
+The same combinations in production: 15,360 profiles
+  High-Resilience Implementation 768 (5%), Architectural Redesign 12,020 (78%), Veto 2,572 (17%)

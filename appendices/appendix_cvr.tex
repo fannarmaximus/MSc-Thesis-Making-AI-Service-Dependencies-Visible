@@ -1,0 +1,45 @@
+% appendices/appendix_cvr.tex — R1 content validity ratios and the v2.0 disposition of each anchor.
+% chktex-file 36 (function notation such as max(PD, RC) and article numbers such as 28(4)(d), not parentheticals)
+\section{R1 Content Validity Ratios and Questions}\label{app:cvr}
+
+This appendix gives what the experts rated and answered in R1, the expert review of the \ac{AIDE}'s version 1.0 (\secref{sct:3.3.3}): the content validity ratio of each anchor and what version 2.0 did with it (\appref{app:cvr_ratios}), the two written questions (\appref{app:r1_questions}), and the stringency judgements (\appref{app:r1_other}).
+
+\subsection{Content Validity Ratios}\label{app:cvr_ratios}
+
+Table~\ref{tab:cvr} gives each version 1.0 anchor's ratings, its content validity ratio (\secref{sct:3.3.3}), the R1 result under the analysis plan (\appref{app:plan_rules}), and what version 2.0 did with it (\secref{sct:4.2.2}). The anchors for resource criticality levels 4 and 5 (RI-4 and RI-5), the two that passed, keep their wording in version 2.0, which adds a note on reading RI-4's Art.~3(22) test in full; the others were reworded, except the three countervailing power anchors. An anchor below the critical value is revised or rejected with a documented rationale (\appref{app:plan_rules}). Those three were rejected, with the modifier they scored, for four reasons: six of the seven \textit{not necessary} ratings fell on them; the modifier was near-constant at zero; it counted again the contractual protections that provider discretion already reads at PD-2; and it had no basis for the size of its reduction. Removing it changes no output where it scored zero. Two of the entries in the last column belong to the author's own architectural review, made before any practitioner took part (\secref{sct:4.2.5}): a design concern of the author's, and a check of the R2 materials, a walk through the scoring screens that found anchors naming an output or pointing to text not on the screen. \appref{app:spec} gives the version 2.0 wording, edited for the thesis as its opening lists.
+
+\input{appendices/generated/cvr_table}
+
+
+\subsection{The Two Written Questions}\label{app:r1_questions}
+
+Besides rating the anchors, the experts were asked two written questions, each with a comment field; \secref{sct:4.2.4} reports the answers. Their labels, 3d and O-5, are their numbers on the rating sheet, the form on which the experts rated and answered. The mechanism question states the paradox as the experts saw it. The definition in \secref{sct:2.2.3} adds the second of its two bounds after R1: an institution that runs its own pinned copy of a model under a licence the maker cannot withdraw holds the model's versions itself, which removes the second of the paradox's three parts for that case. The experts did not rate that addition.
+
+\textbf{The blind-spot question (3d).} In your experience with \ac{EU}/\ac{DORA} regulatory practice: does the infrastructure--service distinction surface a governance blind spot that \ac{DORA}-compliant institutions would genuinely be likely to miss, i.e., does Azure compliance fail to constitute OpenAI governance? (Tick one.)
+\begin{itemize}[label={}, leftmargin=1.5em, itemsep=0pt]
+  \item Yes: a genuine blind spot under current \ac{DORA} practice.
+  \item Partially: \ac{DORA} addresses this under some provisions but inconsistently.
+  \item No: a \ac{DORA}-compliant third-party risk assessment would already capture this.
+\end{itemize}
+
+\textbf{The mechanism question (O-5).} The \enquote{AI Service Dependency Paradox} names this mechanism: moving \ac{AI} capability in-house deepens strategic dependency on the provider; provider control over model weights, training data, and deprecation decisions remains unchanged regardless of where the infrastructure is hosted, while the internalisation investment itself raises provider-specific switching costs and erodes the institution's internal capacity to evaluate alternatives. Two questions, one tick each, from your regulatory and governance experience:
+\begin{enumerate}[label=(\alph*), itemsep=2pt] % chktex 36 (an enumerate label, not a parenthetical)
+  \item Does this mechanism exist in \ac{EU}/\ac{DORA}-regulated financial institutions?
+    \begin{itemize}[label={}, leftmargin=1.5em, itemsep=0pt]
+      \item Yes: it exists.
+      \item No: the mechanism as described does not exist.
+      \item Cannot judge.
+    \end{itemize}
+  \Needspace{5\baselineskip}\item Is it governance-relevant beyond what \ac{DORA} and the \ac{EU} \ac{AI} Act already require?
+    \begin{itemize}[label={}, leftmargin=1.5em, itemsep=0pt]
+      \item Yes: governance-relevant beyond existing frameworks.
+      \item No: existing frameworks already reach it in practice, or it is not governance-relevant.
+      \item Cannot judge.
+    \end{itemize}
+\end{enumerate}
+
+\subsection{The Stringency Judgements}\label{app:r1_other}
+
+The experts also judged 11 stipulated rules of version 1.0 for stringency; \secref{sct:4.2.3} reports the judgements, and Figure~\ref{fig:stringency} shows each one. \appref{app:spec} gives the rules in their version 2.0 form, edited for the thesis as its opening lists: the test that confirms a criticality score of 4 or 5 (\appref{app:spec_axis1}), the index bands and weights (\appref{app:spec_di}), the \acs{VUCA} bands (\appref{app:spec_vuca_summary}), the hold-up flag (\appref{app:spec_holdup}), and the provider-power floors, the criticality cap, and the danger quadrant (\appref{app:spec_logic}). The question, as asked of each rule set out in full:
+
+Judge whether the rule is pitched correctly: too stringent, about right, or not stringent enough, or cannot judge (one tick), with a comment on which part of the rule, and why. For the two rules that restrain escalation, the provider-power floors and the criticality cap, \enquote{too stringent} means the rule restrains escalation more than it should, so that the instrument ends up too lenient, and \enquote{not stringent enough} the reverse. For the equal weights, \enquote{too stringent} means the index escalates too readily on a sum of moderate scores, and \enquote{not stringent enough} the reverse. Where a rule carries a design question beside its cut-point, the tick judges the cut-point and the design question goes in the comment.

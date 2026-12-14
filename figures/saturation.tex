@@ -1,0 +1,96 @@
+% Figure: the intervention the v2.0 rules return before a commitment (Section 4.2.6), over the combinations that
+% return one (Ambiguity 0 to 2; Ambiguity 3 returns Hold and is described in the note). Panel (a): 48,000 by
+% criticality; panel (b): the 11,520 with criticality 4 or 5 and provider discretion 3 or more. Counts from
+% the reference implementation of the logic verification (version 2.0 rules, pre-contract stage); reproduce
+% them with `python3 verification/verify_aide_logic.py --saturation`. Drawn by hand from those counts.
+\begin{altfigure}{Two panels of stacked horizontal bars on one zero to one hundred percent axis, showing the intervention the version 2.0 rules return for an assessment before a commitment, over the combinations that return an intervention. Panel a covers 48,000 input combinations, 9,600 at each criticality score. Criticality 1 and 2: Standard Adoption 1,116, High-Resilience Implementation 8,484. Criticality 3: Standard Adoption 186, High-Resilience Implementation 5,544, Architectural Redesign 3,870. Criticality 4: Standard Adoption 62, High-Resilience Implementation 1,474, Architectural Redesign 8,064. Criticality 5: High-Resilience Implementation 1,152, Architectural Redesign 6,528, Veto 1,920. Over all 48,000: Standard Adoption 2,480 (5 percent), High-Resilience Implementation 25,138 (52 percent), Architectural Redesign 18,462 (38 percent), Veto 1,920 (4 percent). Panel b covers the 11,520 of them with criticality 4 or 5 and provider discretion 3 or more, 3,840 at each provider discretion score. At provider discretion 3: High-Resilience Implementation 576, Architectural Redesign 3,264. At 4: Architectural Redesign 3,840. At 5: Architectural Redesign 1,920, Veto 1,920. Over all 11,520: High-Resilience Implementation 576 (5 percent), Architectural Redesign 9,024 (78 percent), Veto 1,920 (17 percent), Standard Adoption none.}
+  \begin{tikzpicture}[rufig, x=1cm, y=1cm]
+    \path[draw=figMuted, line width=.3pt, fill=white, rounded corners=1pt] (1.500,1.500) rectangle (1.780,1.740);
+    \node[anchor=west, font=\sffamily\scriptsize, text=figInk] at (1.840,1.62) {Standard Adoption};
+    \path[fill=figMuted!25, rounded corners=1pt] (4.600,1.500) rectangle (4.880,1.740);
+    \node[anchor=west, font=\sffamily\scriptsize, text=figInk] at (4.940,1.62) {High-Resilience Implementation};
+    \path[fill=figMuted!60, rounded corners=1pt] (9.350,1.500) rectangle (9.630,1.740);
+    \node[anchor=west, font=\sffamily\scriptsize, text=figInk] at (9.690,1.62) {Architectural Redesign};
+    \path[fill=figInk, rounded corners=1pt] (13.000,1.500) rectangle (13.280,1.740);
+    \node[anchor=west, font=\sffamily\scriptsize, text=figInk] at (13.340,1.62) {Veto};
+    \node[anchor=west, font=\sffamily\scriptsize\bfseries, text=figInk] at (1.500,1.000) {(a) The 48{,}000 input combinations that return an intervention, by criticality (9{,}600 at each score)};
+    \draw[figRule, line width=.3pt] (4.600,0.750) -- (4.600,-2.820);
+    \draw[figRule, line width=.3pt] (6.700,0.750) -- (6.700,-2.820);
+    \draw[figRule, line width=.3pt] (8.800,0.750) -- (8.800,-2.820);
+    \draw[figRule, line width=.3pt] (10.900,0.750) -- (10.900,-2.820);
+    \draw[figRule, line width=.3pt] (13.000,0.750) -- (13.000,-2.820);
+    \node[anchor=east, font=\sffamily\scriptsize, text=figInk] at (4.450,0.450) {Criticality 1};
+    \path[draw=figMuted, line width=.3pt, fill=white] (4.600,0.240) rectangle (5.576,0.660);
+    \node[font=\sffamily\scriptsize, text=figInk] at (5.088,0.450) {1{,}116};
+    \path[fill=figMuted!25] (5.576,0.240) rectangle (13.000,0.660);
+    \node[font=\sffamily\scriptsize, text=figInk] at (9.288,0.450) {8{,}484};
+    \node[anchor=east, font=\sffamily\scriptsize, text=figInk] at (4.450,-0.120) {Criticality 2};
+    \path[draw=figMuted, line width=.3pt, fill=white] (4.600,-0.330) rectangle (5.576,0.090);
+    \node[font=\sffamily\scriptsize, text=figInk] at (5.088,-0.120) {1{,}116};
+    \path[fill=figMuted!25] (5.576,-0.330) rectangle (13.000,0.090);
+    \node[font=\sffamily\scriptsize, text=figInk] at (9.288,-0.120) {8{,}484};
+    \node[anchor=east, font=\sffamily\scriptsize, text=figInk] at (4.450,-0.690) {Criticality 3};
+    \path[draw=figMuted, line width=.3pt, fill=white] (4.600,-0.900) rectangle (4.763,-0.480);
+    \path[fill=figMuted!25] (4.763,-0.900) rectangle (9.614,-0.480);
+    \node[font=\sffamily\scriptsize, text=figInk] at (7.188,-0.690) {5{,}544};
+    \path[fill=figMuted!60] (9.614,-0.900) rectangle (13.000,-0.480);
+    \node[font=\sffamily\scriptsize, text=figInk] at (11.307,-0.690) {3{,}870};
+    \node[anchor=east, font=\sffamily\scriptsize, text=figInk] at (4.450,-1.260) {Criticality 4};
+    \path[draw=figMuted, line width=.3pt, fill=white] (4.600,-1.470) rectangle (4.654,-1.050);
+    \path[fill=figMuted!25] (4.654,-1.470) rectangle (5.944,-1.050);
+    \node[font=\sffamily\scriptsize, text=figInk] at (5.299,-1.260) {1{,}474};
+    \path[fill=figMuted!60] (5.944,-1.470) rectangle (13.000,-1.050);
+    \node[font=\sffamily\scriptsize, text=figInk] at (9.472,-1.260) {8{,}064};
+    \node[anchor=east, font=\sffamily\scriptsize, text=figInk] at (4.450,-1.830) {Criticality 5};
+    \path[fill=figMuted!25] (4.600,-2.040) rectangle (5.608,-1.620);
+    \node[font=\sffamily\scriptsize, text=figInk] at (5.104,-1.830) {1{,}152};
+    \path[fill=figMuted!60] (5.608,-2.040) rectangle (11.320,-1.620);
+    \node[font=\sffamily\scriptsize, text=figInk] at (8.464,-1.830) {6{,}528};
+    \path[fill=figInk] (11.320,-2.040) rectangle (13.000,-1.620);
+    \node[font=\sffamily\scriptsize, text=white] at (12.160,-1.830) {1{,}920};
+    \draw[figRule, line width=.4pt] (1.500,-2.160) -- (13.000,-2.160);
+    \node[anchor=east, font=\sffamily\scriptsize\bfseries, text=figInk] at (4.450,-2.520) {All 48{,}000};
+    \path[draw=figMuted, line width=.3pt, fill=white] (4.600,-2.730) rectangle (5.034,-2.310);
+    \path[fill=figMuted!25] (5.034,-2.730) rectangle (9.433,-2.310);
+    \node[font=\sffamily\scriptsize\bfseries, text=figInk] at (7.234,-2.520) {25{,}138 (52\%)};
+    \path[fill=figMuted!60] (9.433,-2.730) rectangle (12.664,-2.310);
+    \node[font=\sffamily\scriptsize\bfseries, text=figInk] at (11.049,-2.520) {18{,}462 (38\%)};
+    \path[fill=figInk] (12.664,-2.730) rectangle (13.000,-2.310);
+    \node[fignote, anchor=north west, align=left] at (4.600,-2.820) {Standard Adoption: 1{,}116 at criticality 1 and at 2, 186 at 3, 62 at 4, none at 5; 2{,}480 (5\%) of all.\\Veto: 1{,}920 (4\%) of all.};
+    \node[anchor=west, font=\sffamily\scriptsize\bfseries, text=figInk] at (1.500,-4.170) {(b) The 11{,}520 of them with criticality 4 or 5 and provider discretion 3 or more (3{,}840 at each score)};
+    \draw[figRule, line width=.3pt] (4.600,-4.420) -- (4.600,-6.850);
+    \draw[figRule, line width=.3pt] (6.700,-4.420) -- (6.700,-6.850);
+    \draw[figRule, line width=.3pt] (8.800,-4.420) -- (8.800,-6.850);
+    \draw[figRule, line width=.3pt] (10.900,-4.420) -- (10.900,-6.850);
+    \draw[figRule, line width=.3pt] (13.000,-4.420) -- (13.000,-6.850);
+    \node[anchor=east, font=\sffamily\scriptsize, text=figInk] at (4.450,-4.720) {Provider discretion 3};
+    \path[fill=figMuted!25] (4.600,-4.930) rectangle (5.860,-4.510);
+    \node[font=\sffamily\scriptsize, text=figInk] at (5.230,-4.720) {576};
+    \path[fill=figMuted!60] (5.860,-4.930) rectangle (13.000,-4.510);
+    \node[font=\sffamily\scriptsize, text=figInk] at (9.430,-4.720) {3{,}264};
+    \node[anchor=east, font=\sffamily\scriptsize, text=figInk] at (4.450,-5.290) {Provider discretion 4};
+    \path[fill=figMuted!60] (4.600,-5.500) rectangle (13.000,-5.080);
+    \node[font=\sffamily\scriptsize, text=figInk] at (8.800,-5.290) {3{,}840};
+    \node[anchor=east, font=\sffamily\scriptsize, text=figInk] at (4.450,-5.860) {Provider discretion 5};
+    \path[fill=figMuted!60] (4.600,-6.070) rectangle (8.800,-5.650);
+    \node[font=\sffamily\scriptsize, text=figInk] at (6.700,-5.860) {1{,}920};
+    \path[fill=figInk] (8.800,-6.070) rectangle (13.000,-5.650);
+    \node[font=\sffamily\scriptsize, text=white] at (10.900,-5.860) {1{,}920};
+    \draw[figRule, line width=.4pt] (1.500,-6.190) -- (13.000,-6.190);
+    \node[anchor=east, font=\sffamily\scriptsize\bfseries, text=figInk] at (4.450,-6.550) {All 11{,}520};
+    \path[fill=figMuted!25] (4.600,-6.760) rectangle (5.020,-6.340);
+    \path[fill=figMuted!60] (5.020,-6.760) rectangle (11.600,-6.340);
+    \node[font=\sffamily\scriptsize\bfseries, text=figInk] at (8.310,-6.550) {9{,}024 (78\%)};
+    \path[fill=figInk] (11.600,-6.760) rectangle (13.000,-6.340);
+    \node[font=\sffamily\scriptsize\bfseries, text=white] at (12.300,-6.550) {17\%};
+    \draw[figInk, line width=.7pt] (5.020,-6.890) -- (5.020,-7.010) -- (13.000,-7.010) -- (13.000,-6.890);
+    \node[anchor=north, font=\sffamily\scriptsize\bfseries, text=figInk] at (9.010,-7.050) {95\% return Architectural Redesign or Veto};
+    \node[fignote, anchor=north] at (4.600,-7.600) {0\%};
+    \node[fignote, anchor=north] at (6.700,-7.600) {25\%};
+    \node[fignote, anchor=north] at (8.800,-7.600) {50\%};
+    \node[fignote, anchor=north] at (10.900,-7.600) {75\%};
+    \node[fignote, anchor=north] at (13.000,-7.600) {100\%};
+    \node[anchor=north, font=\sffamily\scriptsize\bfseries, text=figMuted] at (8.800,-7.960) {share of the input combinations in each row};
+    \node[fignote, anchor=north] at (8.800,-8.340) {In panel (b) the other 576 (5\%) return High-Resilience Implementation; Standard Adoption is never returned.};
+  \end{tikzpicture}
+\end{altfigure}

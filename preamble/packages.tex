@@ -1,0 +1,101 @@
+% =============================================================================
+% preamble/packages.tex — Your packages and settings
+% =============================================================================
+% The template's own packages and settings are in ruthesis.cls; this file is for
+% yours. It is read after the class and after preamble/metadata.tex.
+
+% --- Bibliography files ------------------------------------------------------
+% One \addbibresource line per .bib file.
+\addbibresource{references/references.bib}
+% APA 7 (9.16) gives a retrieval date only for content designed to change: a report is a fixed
+% document, so its retrieval date is not printed (Zotero keeps it). A preprint is dated by its year
+% (APA 7, 10.8), so an arXiv posting's month and day are not printed. (8 Nov 2026)
+\AtEveryBibitem{%
+  \ifentrytype{report}{\clearfield{urlyear}\clearfield{urlmonth}\clearfield{urlday}}{}%
+  \iffieldequalstr{eprinttype}{arXiv}{\clearfield{month}\clearfield{day}\clearfield{labelmonth}\clearfield{labelday}}{}}
+
+% --- Fonts -------------------------------------------------------------------
+% The template sets TeX Gyre Termes (a free Times New Roman equivalent), the
+% matching TeX Gyre Termes Math, TeX Gyre Heros and TeX Gyre Cursor. If Times New Roman is installed
+% on your system, uncomment (Termes Math still matches it):
+% \setmainfont{Times New Roman}
+
+% --- Characters the font lacks ----------------------------------------------
+% If `make` reports a missing character, map it to something the font has, e.g.
+% \newunicodechar{⊕}{\ensuremath{\oplus}}
+
+% --- Cross-reference names (cleveref) ------------------------------------------
+% cleveref is loaded at the end of the preamble, after your packages, so settings
+% for it go in this hook, for example:
+% \AddToHook{package/cleveref/after}{\crefname{figure}{Fig.}{Figs.}}
+
+% --- Your packages -----------------------------------------------------------
+% apa7 and ruthesis.cls already load many packages (see the class); check there
+% before adding one here.
+% Appendix A: an anchor kept whole on its page (\Needspace) and the v2.0 decision tree,
+% which is drawn from the specification's generated forest code.
+\usepackage{needspace}
+\usepackage{forest}\useforestlibrary{edges}
+
+% --- This thesis's own settings ------------------------------------------------
+% Headings as the department's theses set them (thesislayout.sty, beside the class).
+\usepackage{thesislayout}
+% Floats stay in their own section: a barrier before every heading, so a figure or
+% table referenced in one subsection cannot drift into the next (author, 7 Nov 2026).
+\preto\section{\FloatBarrier}
+% (no barrier at the second level either: Figure 3.1 left Chapter 3's opening page a third empty, 8 Nov 2026)
+% (no barrier at the third level: it forced half-empty pages when a full-page table was waiting, 8 Nov 2026)
+% Float fractions: let a tall table or figure share its page with text instead of
+% taking a page of its own (apa7's defaults are .7/.7, which turn a 70%-high float into
+% a float page with a blank foot); the values are apa7's own in its manuscript mode.
+\renewcommand{\topfraction}{.85}
+\renewcommand{\bottomfraction}{.6}
+\renewcommand{\floatpagefraction}{.8}
+\setcounter{topnumber}{3}
+% Figure notes flush left, as APA 7 sets them: apa7's \figurenote inherits the
+% figure's \centering, which centred every note under its image.
+\patchcmd{\figurenote}{\small}{\small\raggedright}{}{\GenericWarning{}{Could not set figure notes flush left}}
+% "Table" is never split at a line end ("Ta-ble A5" in a note, 7 Nov 2026).
+\hyphenation{Table}
+
+% --- The department's APA layout (the author's decision, 8 Nov 2026) ------------
+% APA references inside the layout of RU Department of Engineering theses: indented
+% paragraphs (the template's), chapters on new pages (config.tex), the chapter's
+% number and title in the page header, captions below the figure or table.
+
+% Page header from the body on: the chapter's number and title on the left, the page
+% number on the right; a chapter's opening page shows the page number only.
+\fancypagestyle{thesisbody}{%
+  \fancyhf{}%
+  \fancyhead[L]{\small\itshape\leftmark}%
+  \fancyhead[R]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}}
+\renewcommand{\sectionmark}[1]{\markboth{\MakeUppercase{\thesection\quad #1}}{}\thispagestyle{plain}}
+\AddToHook{cmd/RUmainmatter/after}{\pagestyle{thesisbody}}
+% The references name themselves in the header too (the appendices in thesislayout.sty);
+% \phantomsection gives the unnumbered heading a link target for its contents line.
+\defbibheading{bibintoc}[\refname]{%
+  \section*{#1}\phantomsection\addcontentsline{toc}{section}{#1}\markboth{\MakeUppercase{#1}}{}\thispagestyle{plain}}
+
+% Captions numbered by chapter ("Figure 2.1: Title"), as the department's theses set
+% them: a figure's caption below the figure, a table's above the table (the APA theses
+% and 51 of 68 measured table captions on the official template); a note follows.
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\captionsetup[figure]{position=below, labelformat=simple, labelsep=colon, labelfont=bf,
+  textformat=simple, textfont=normalfont, justification=justified, singlelinecheck=true, skip=6pt}
+\captionsetup[table]{position=above, labelformat=simple, labelsep=colon, labelfont=bf,
+  textformat=simple, textfont=normalfont, justification=justified, singlelinecheck=true, skip=6pt}
+
+% Hyphenation for readability: no word that begins with a capital is split at a line end
+% (names, acronyms, the instrument's named outputs such as Architectural Redesign), and
+% no break leaves fewer than three letters on either side (be-cause, ex-amine). The
+% Icelandic abstract keeps its own rules.
+\uchyph=0
+\babelhyphenmins[american]{3}{3}
+% Table rows: one rule for every table. Each row's minimum height is raised by a quarter, so a
+% row of several lines is set off from the next while the lines inside a cell keep their
+% spacing (booktabs advises space between multi-line rows; the department's tables with
+% multi-line rows separate them, at a median of about 1.4 times the line spacing).
+\renewcommand{\arraystretch}{1.25}
+

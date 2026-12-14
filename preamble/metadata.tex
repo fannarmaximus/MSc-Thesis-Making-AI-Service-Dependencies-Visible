@@ -1,0 +1,114 @@
+% =============================================================================
+% preamble/metadata.tex — Names, titles and dates (the shape of the document is
+% chosen in preamble/config.tex)
+% =============================================================================
+% Every front-matter page reads from these commands; never type a name or a
+% title into a page file. Replace the placeholders with your information.
+%
+
+% --- Title, author, dates --------------------------------------------------
+\newcommand{\thesisTitle}{%
+    Making AI Service Dependencies Visible: Design and Formative Evaluation of a Project--Programme--Portfolio Governance Framework for Financial Institutions%
+}
+\newcommand{\thesisTitleIS}{%
+    Að gera hæði við gervigreindarþjónustu sýnilegt: hönnun og mótandi mat á umgjörð stjórnarhátta fyrir verkefni, verkefnastofna og verkefnaskrár í fjármálafyrirtækjum%
+}
+\newcommand{\thesisSubtitle}{}                                % optional second title line (RU front page)
+\newcommand{\thesisShortTitle}{Making AI Service Dependencies Visible}   % running head (APA: at most 50 characters)
+\newcommand{\thesisAuthor}{Fannar~Örn~Maximus~Hermannsson}
+\newcommand{\thesisDate}{December 2026}                         % graduation month and year
+\newcommand{\thesisYear}{2026}                         % year on the copyright page: "© YYYY Name", "Place, YYYY"
+\newcommand{\thesisPlace}{Reykjavík}                         % "Place, Year" on the copyright page
+\newcommand{\thesisDateIS}{desember 2026}
+\newcommand{\thesisKeywords}{%
+    AI service dependency, AIDE, DORA, EU AI Act, financial institutions, governance framework, project governance, Resource Dependence Theory%
+}
+\newcommand{\thesisKeywordsIS}{%
+    AIDE, DORA, fjármálafyrirtæki, gervigreindarreglugerð ESB, hæði við gervigreindar\-þjónustu, Resource Dependence Theory, stjórnarhættir verkefna, umgjörð stjórnarhátta%
+}
+\newcommand{\thesisORCID}{}
+\newcommand{\thesisORCIDiD}{0009-0004-7061-2819} % chktex 8 (ORCID iD: its hyphens are part of the identifier)
+\newcommand{\thesisEmail}{fannarm25@ru.is}
+
+% --- Degree, program, department -----------------------------------------
+% Typical values:  B.Sc. / Bachelor of Science / 12 ECTS (final project)
+%                  M.Sc. / Master of Science   / 30 or 60 ECTS
+%                  Ph.D. / Doctor of Philosophy / leave ECTS empty
+% Icelandic (\RUlanguage icelandic): RU's official front page reads
+% "Þessi 30 ECTS eininga lokaritgerð við tölvunarfræðideild í Háskólanum í
+%  Reykjavík uppfyllir hluta af kröfum til MSc-gráðu í gervigreind og máltækni."
+% so give \thesisDepartment as it follows "við" (tölvunarfræðideild) and
+% \thesisProgram as it follows "í" (gervigreind og máltækni); the degree is the
+% abbreviation (MSc, BSc). \thesisDegreeLong is not printed on those pages.
+\newcommand{\thesisProgram}{Project Management}
+% Defaults follow \RUdocumentType in config.tex (thesis: M.Sc., 30 ECTS;
+% dissertation: Ph.D., no ECTS; report: B.Sc., 12 ECTS). Replace them with yours.
+\ifRUdissertation
+  \newcommand{\thesisDegreeAbbrv}{Ph.D.}
+  \newcommand{\thesisDegreeLong}{Doctor of Philosophy}
+  \newcommand{\thesisECTS}{}
+\else\ifRUreport
+  \newcommand{\thesisDegreeAbbrv}{B.Sc.}
+  \newcommand{\thesisDegreeLong}{Bachelor of Science}
+  \newcommand{\thesisECTS}{12}
+\else
+  \newcommand{\thesisDegreeAbbrv}{M.Sc.}
+  \newcommand{\thesisDegreeLong}{Master of Science}
+  \newcommand{\thesisECTS}{30}
+\fi\fi
+\newcommand{\thesisDepartment}{Department of Engineering}
+\newcommand{\thesisSchool}{\thesisDepartment}                % the unit named on the title page
+\newcommand{\thesisUniversity}{Reykjavik University}
+% Icelandic dative used in the official sentence "... við <deild> í Háskólanum í
+% Reykjavík ...". Only read when \RUlanguage is icelandic.
+\newcommand{\thesisUniversityDative}{Háskólanum í Reykjavík}
+\newcommand{\thesisAddress}{Menntavegur~1, 102~Reykjavík, Iceland}
+
+% --- Supervisors, examiner, committee --------------------------------------
+% Each person is one \RUperson{Name}{Role}{Affiliation}. The title page and the
+% signature page render the same lists, so edit them here only.
+\newcommand{\thesisSupervisor}{Helgi Þór~Ingason, Ph.D.}          % also used in acknowledgments/preface
+\newcommand{\thesisCoSupervisor}{Þórður Víkingur~Friðgeirsson, Ph.D.}     % leave {} if there is none
+\newcommand{\thesisExaminer}{Svana Helen~Björnsdóttir, Ph.D.}
+
+\newcommand{\thesisSupervisorList}{%
+    \RUperson{\thesisSupervisor}{Supervisor}{Professor, Reykjavik University, Iceland}%
+    \RUperson{\thesisCoSupervisor}{Supervisor}{Professor, Reykjavik University, Iceland}%
+}
+\newcommand{\thesisExaminerList}{%
+    \RUperson{\thesisExaminer}{Examiner}{Reykjavik University, Iceland}%
+}
+% Dissertations (\RUdocumentType = dissertation) print ONE list under
+% "Thesis Committee" instead; the examiner is a member of the committee.
+\newcommand{\thesisCommitteeList}{%
+    \RUperson{\thesisSupervisor}{Supervisor}{Professor, Reykjavik University, Iceland}%
+    \RUperson{\thesisCoSupervisor}{Supervisor}{Professor, Reykjavik University, Iceland}%
+    \RUperson{\thesisExaminer}{Examiner}{Reykjavik University, Iceland}%
+}
+
+% --- Dissertation registration (printed on the copyright page when non-empty) -
+\newcommand{\thesisISBN}{}       % e.g. 978-9935-9XXX-X-X (print) / 978-9935-9XXX-X-X (electronic)
+\newcommand{\thesisISSN}{}       % e.g. 1670-XXXX
+\newcommand{\thesisPrinter}{}    % e.g. Printing: Háskólaprent
+
+% --- Heading labels (override the language default if needed) ---------------
+% \renewcommand{\RUstrSupervisors}{Advisors:}
+
+% --- APA7 title-page commands (used when \RUapatitlepagetrue in config.tex) ---
+\title{\thesisTitle}
+\shorttitle{\thesisShortTitle}
+\author{\thesisAuthor}
+\authorsaffiliations{\thesisDepartment, \thesisUniversity}
+\authornote{%
+    \ifdefempty{\thesisORCIDiD}{\thesisAuthor}{\addORCIDlink{\thesisAuthor}{\thesisORCIDiD}}
+
+    This \MakeLowercase{\RUstrDocTypeEN} is submitted for the degree of
+    \thesisDegreeLong{} in \thesisProgram{} at \thesisUniversity.
+
+    Supervisor: \thesisSupervisor. \ifdefempty{\thesisCoSupervisor}{}{Co-supervisor: \thesisCoSupervisor.}
+
+    Correspondence concerning this work should be addressed to
+    \thesisAuthor, \thesisDepartment, \thesisUniversity, \thesisAddress.
+    E-mail: \href{mailto:\thesisEmail}{\thesisEmail}
+}
+\keywords{\thesisKeywords}

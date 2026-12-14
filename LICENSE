@@ -1,0 +1,86 @@
+This repository holds an MSc thesis and the LaTeX template it is typeset with.
+The two are licensed differently.
+
+===========================================================================
+1. The thesis: all rights reserved
+===========================================================================
+
+The thesis "Making AI Service Dependencies Visible: Design and Formative
+Evaluation of a Project–Programme–Portfolio Governance Framework for Financial
+Institutions" (Reykjavik University, 2026) is
+
+    Copyright (c) 2026 Fannar Örn Maximus Hermannsson. All rights reserved.
+
+This covers the thesis's text, figures, tables and appendices, wherever they are
+written: the PDF (Hermannsson_MSc_Making-AI-Service-Dependencies-Visible.pdf)
+and the files in chapters/, appendices/, figures/ and frontmatter/, and the
+thesis's own details in preamble/metadata.tex. You may read the thesis and cite
+it. Any other use, including copying or adapting its content, needs the author's
+written permission. The bibliography in references/ lists the works the thesis draws on;
+those works belong to their own authors.
+
+===========================================================================
+2. The template and build tools: MIT License
+===========================================================================
+
+The template and build files are released under the MIT License below: the
+class and style files (ruthesis.cls, thesislayout.sty, rulogo.sty,
+icelandic-apa.lbx), the structure of main.tex and of the remaining files in
+preamble/, and the Makefile, latexmkrc, chktexrc, scripts/, tests/ and verification/.
+
+MIT License
+
+Copyright (c) 2026 Fannar Örn Maximus Hermannsson
+Copyright (c) 2020 Joseph Timothy Foley
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---------------------------------------------------------------------------
+Third-party components and attribution
+---------------------------------------------------------------------------
+
+The template was created by Fannar Örn Maximus Hermannsson in 2026 while an
+MSc student in Project Management at Reykjavik University. It is NOT official
+Reykjavik University material and is not endorsed by the university; it is a
+student's reworking of the official template to the APA 7 manuscript format.
+
+It builds on:
+
+* The Reykjavik University Thesis and Project Report Template ("ru-thesis"),
+  MIT License, Copyright (c) 2020 Joseph Timothy Foley; original author
+  Björn Þór Jónsson; cover-page package by Marcel Kyas; maintained at
+  latex@ru.is and published on Overleaf as "Reykjavik University Project Report
+  and Thesis Template". From it this template takes the layout of the title,
+  copyright, signature and library-permission pages and the file rulogo.sty.
+  Its copyright notice is the second one above, under the same MIT terms.
+* rulogo.sty: TikZ drawing of the RU logo by Johannes Berger Gunnarson (2022),
+  after the logo designed by Alli Metal and Annetta Scheving (2009), as
+  published in ru-thesis. The Reykjavik University name and logo remain the
+  property of Reykjavik University and are not covered by this licence.
+* The apa7 document class by Daniel A. Weiss (CTAN, LaTeX Project Public
+  License) and biblatex-apa by Philip Kime (LPPL). Both are installed with
+  TeX Live and Overleaf and are not included here, except that
+  icelandic-apa.lbx copies its date and locator formatting hooks unchanged from
+  biblatex-apa's american-apa.lbx; those parts remain under the LPPL, in a file
+  with its own name, as the LPPL asks of a derived file.
+* The wording of the first two pages (degree line, supervisor and examiner
+  labels, submission sentence, copyright line) follows Reykjavik University
+  Library's official front pages for theses (2025), published at
+  https://bokasafn.ru.is/verkfraedi/lokaverkefni; the library's Overleaf
+  cover-page template is CC BY 4.0.

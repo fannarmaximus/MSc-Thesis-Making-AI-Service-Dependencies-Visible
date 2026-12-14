@@ -1,0 +1,105 @@
+% appendices/r2_questions.tex — the questions of the practitioner evaluation besides the six baseline
+% questions, in the order the practitioners met them. Wording as asked (em dashes replaced by other
+% punctuation); the screen context of a question is given in square brackets.
+
+\subsection{The Other R2 Questions}\label{app:r2_questions}
+
+These are the questions the practitioners answered besides the six baseline questions, in the order they met them. Square brackets describe what the practitioner saw with a question.
+
+\scenariohead{Background, before the scenarios}
+How familiar are you with each of the following? (1~=~not familiar; 2~=~heard of it; 3~=~working knowledge; 4~=~I apply it in my work; 5~=~I lead or advise on it.)
+\begin{itemize}[label={}, leftmargin=1.5em, itemsep=0pt]
+  \item \ac{DORA}, the \ac{EU} Digital Operational Resilience Act.
+  \item The \ac{EU} \ac{AI} Act.
+  \item How \ac{AI} model providers change, retire or reprice their models, and what their terms allow them to do.
+\end{itemize}
+
+\scenariohead{Phase 1, for each scenario, after the six baseline questions}
+What interventions, if any, would you recommend for this deployment? Be as specific as you would be in a real governance committee.
+
+\scenariohead{Phase 1, about both scenarios}
+\begin{enumerate}[itemsep=2pt]
+  \item How would you assess these deployments in your role today: is there anything the six questions did not cover? What governance-relevant dependency characteristics do you see?
+  \item Under current \ac{DORA} third-party risk practice as you know it in the sector, what would a typical register entry for this capability look like: for Scenario~A, and for Scenario~C\@?
+\end{enumerate}
+
+\scenariohead{Phase 1, at the end}
+In round 1, what did you use besides the case briefs and your own judgement? Tick all that apply. The answer is used only to report the results by how the assessment was done.
+\begin{itemize}[label={}, leftmargin=1.5em, itemsep=0pt]
+  \item An \ac{AI} assistant (for example ChatGPT or Copilot).
+  \item Web search.
+  \item Friends or colleagues.
+  \item Internal documents.
+  \item The Regulatory Reference Pack. [The \ac{DORA} and \ac{EU} \ac{AI} Act provisions the study's questions cite, with the definitions and application dates they depend on.]
+  \item Nothing else.
+  \item Prefer not to say.
+\end{itemize}
+What did you use them for? (optional)
+
+\scenariohead{Phase 2, the introduction}
+[Four short pages before scoring. They named the inputs; said that each screen shows every level's wording, that an item can be skipped, that how the inputs combine is shown only after scoring, and that the result also names failure modes, which are advisory; and gave the rule for the gap questions:] For the gap checklist, as in your scenario pack: if the brief does not mention an arrangement, the answer is No. Choose Uncertain only where the brief says something that leaves the answer open, or where the question itself says so; that is itself a finding, and it is not a mark against you.
+
+\scenariohead{Phase 2, the scoring screens}
+[For each scenario, one screen per input, each with the definition and the full wording of every level: the four \ac{VUCA} dimensions, scored 0 to 3 (\appref{app:spec_step1}); resource criticality, provider discretion and resource concentration, scored 1 to 5 (\appref{app:spec_step2}), with the confirmation prompts PT-RC1 to PT-RC3 on the criticality screen (\appref{app:spec_axis1}); then the gap questions GD9 to GD11, answered Yes, No, or Uncertain, a later question shown only where an earlier answer led to it (\appref{app:spec_step3}). Each screen had an optional note on what in the brief supported the answer. Any item could be skipped, which left that scenario without a result.]
+
+\scenariohead{Phase 2, after scoring both scenarios}
+While scoring the two cases, what did you use besides the case briefs, the scoring screens and your own judgement? Tick all that apply. As in round 1, the answer is used only to report the results by how the scoring was done. [The same options as in Phase~1.]
+
+\scenariohead{Phase 2, after each result}
+[The result, computed from the locked inputs: the intervention with its required actions (\appref{app:spec_logic}); the sourcing mode (\appref{app:spec_matrix}); the scores on their scales, with the \ac{VUCA} total and the Dependency Index in their bands, each scale marked with the intervention each value of that input would return, the other inputs held as entered; and the findings: hold-up exposure, the gap verdict, a divergence of two points or more between provider discretion and resource concentration where there was one, and the predicted failure modes. A note said that the practitioner had scored the project tier, and that the study did not ask them to assess a step the actions escalate to the programme or portfolio tier. Where a scenario returned no result, these questions were skipped.]
+\begin{enumerate}[itemsep=2pt]
+  \item For this scenario, is the result the instrument returned (the intervention, and the sourcing mode it places the capability in) the right direction for its dependency profile? (1~=~clearly inappropriate; 5~=~the direction is clearly appropriate to this dependency profile.) Why? (one line)
+  \item And is it operationally realistic for the bank in the case? (1~=~not realistic; 5~=~realistic for the bank in the case.) Why? (one line)
+  \item And would it be realistic for an institution of your size and type? (optional; about size and type only, not your own institution's arrangements)
+  \item Having seen this: what interventions would you now recommend for this deployment?
+\end{enumerate}
+
+\scenariohead{Phase 3, the gap checklist}
+[The practitioner's round-1 answers.] The instrument's gap checklist covers the sixteen arrangements below; while scoring you were asked only the last three of them, and only as far as your answers led. For each, say whether you had raised it in your round-1 answers, for either case, and how important it is for a bank's governance of an \ac{AI} service dependency like these. It is completely normal to have had some of them in mind without writing them down; answer Yes only if you raised it.
+
+For each arrangement, two questions: Had you raised it in round 1? (Yes, No, or Not sure.) How important is it for a bank's governance of this dependency? (1~=~not relevant to governing it; 5~=~clearly governance-relevant.) [The arrangements in the order the practitioners saw them, without codes; each code, added here, is the gap-diagnostic question the arrangement corresponds to (\appref{app:spec_step3}).]
+
+\speccode{GD1} Where data is processed and stored, as the contract specifies it (the regions or countries).
+
+\speccode{GD2} Whether the bank controls (owns or leases) the compute the capability runs on.
+
+\speccode{GD3} The infrastructure provider identified in the bank's third-party risk register.
+
+\speccode{GD4} A tested continuity measure for an infrastructure-layer failure, such as a secondary data centre or a failover region.
+
+\speccode{GD16} Exit at the infrastructure layer in the contract: a transition period and the return of the bank's data.
+
+\speccode{GD5} The model provider identified in the third-party risk register as a dependency of its own, separate from the infrastructure provider.
+
+\speccode{GD6} A contractual bound on model changes: how long the model version stays available, notice of its successor, or a testing period before a forced migration.
+
+\speccode{GD7} A continuity measure for the model provider retiring, restricting or materially changing the model, or a government measure blocking access to it.
+
+\speccode{GD8} A measurement of how much of the capability's performance would be lost by switching to the best available alternative model.
+
+\speccode{GD12} A contractual right to terminate where a change to the model would alter the performance of the function.
+
+\speccode{GD13} The register of information recording the chain behind the capability: the host, the model provider behind it, and any reseller or integrator between them.
+
+\speccode{GD14} The terms on where prompts and outputs are processed and stored, and whether they are retained or used for training.
+
+\speccode{GD15} A documented exit from the model dependency: the alternative, the data and assets the bank would take with it, and the time it would need.
+
+\speccode{GD9} Whether the infrastructure provider and the model provider are the same legal entity.
+
+\speccode{GD10} Whether the bank's third-party risk assessment distinguishes the infrastructure provider from the model provider.
+
+\speccode{GD11} A risk assessment of the model provider itself, separate from the infrastructure provider's.
+
+\scenariohead{Phase 3, the debrief}
+[The practitioner's results for both scenarios, with a description of each score level, intervention and failure mode, stayed available.]
+\begin{enumerate}[itemsep=2pt]
+  \item {}[The practitioner's round-1 answers.] The instrument separates \textit{where} the \ac{AI} runs from \textit{who} controls the model. Was that distinction present in your round-1 answers, beyond what the brief itself states?
+  \item {}[The practitioner's round-1 interventions and the interventions given after each result.] Which set would you actually take to your governance committee, and why?
+  \item In \ac{DORA} practice as you know it in Icelandic financial institutions, would a model provider like the one in Scenario~A be separately identified and governed today? Please answer about sector practice in general, not about your own institution; if you do not know the practice, say so.
+  \item In Icelandic financial institutions as you know them, can the distinction between where the \ac{AI} runs and who controls the model be acted on beyond a single deployment: across a group of related \ac{AI} deployments (programme level) or across all of the institution's \ac{AI} deployments (portfolio level)? Or is it an observation without a lever? If you do not know, say so.
+  \item {}[The failure modes the instrument predicted for each case; for a case it may predict none.] Does that prediction match how you would expect each deployment to fail in practice?
+  \item In governance work of the kind you do, do you use an \ac{AI} assistant or web search to research a dependency like this? If you used one in this study, did it surface the model-layer or provider issues? If you did not, do you think it would have?
+  \item What is missing from the instrument? What would you cut?
+  \item Could a governance team in an institution like yours use this instrument on its own, in its current form, without the researcher's help? What would it need?
+\end{enumerate}

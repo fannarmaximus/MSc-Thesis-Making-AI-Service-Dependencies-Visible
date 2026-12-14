@@ -1,0 +1,85 @@
+% The contents page lists the appendices to the second level (each step of the specification,
+% not each dimension or condition); the PDF bookmarks keep every level.
+\addtocontents{toc}{\protect\setcounter{tocdepth}{2}}
+\section{The AIDE v2.0 Specification}\label{app:spec}
+
+This appendix gives the specification of \ac{AIDE} v2.0, the version R2 evaluated (\secref{sct:3.3.4}, \secref{sct:4.3}), as edited for the thesis (below): the five steps, every scoring anchor, the diagnostic of the infrastructure--service gap (\secref{sct:2.2.2}), the programme- and portfolio-tier rules, which were specified, judged for plausibility only in R1, and not tested (\secref{sct:4.1.4}), and the intervention decision logic. The specification operationalises two of the paradox's three parts (\secref{sct:2.2.3}): provider control, through the gap diagnostic (\appref{app:spec_step3}), and asset specificity, through resource concentration and the hold-up flag (\appref{app:spec_rc}, \appref{app:spec_holdup}). The third, the erosion of evaluation capacity, enters it as the ground of the Step~2 independent review (\appref{app:spec_rationale}), not as a part it scores. The specification uses \enquote{tier} both for the three governance tiers and, as \enquote{intervention tier}, for the four intervention levels, which the body calls levels. As R2 administered it, the specification named its turbulence pre-diagnostic \enquote{the VUCA Meter}, after the diagnostic it is adapted from; here it is the \ac{VUCA} pre-diagnostic, as in the body, because the published Meter, its items and its profile were not administered (\secref{sct:4.1.3}).
+
+Throughout, RI, PD, and RC are the three dependency conditions, resource criticality (coded from the theory's term, resource importance; \secref{sct:4.1.2}), provider discretion, and resource concentration (\appref{app:spec_step2}); DI is the Dependency Index; and V, U, C, and A are the four turbulence dimensions (\appref{app:spec_step1}). Codes name items: anchors by condition and level (RI-4); the gap-diagnostic questions GD1 to GD16 (\appref{app:spec_step3}); the scoring prompts PT\nobreakdash-RC1 to PT\nobreakdash-RC3, which confirm resource criticality (\appref{app:spec_axis1}); and the programme- and portfolio-tier items, prefixed PR and PF, whose levels are coded DC (dependency concentration), PS (programme substitutability), SE (systemic exposure), and SO (strategic optionality) (\appref{app:spec_step5}).
+
+\textbf{Edits made for the thesis.} Where the version R2 administered contradicted itself or left a case open, it is corrected here, in eight places:
+\begin{enumerate}
+  \item PT\nobreakdash-RC1's precedence follows its scope clause~(a), and a confirmation prompt that differs from the Step~2 score corrects it (\appref{app:spec_axis1}).
+  \item The Dependency Index's band descriptions, which restated the cascade, are reduced to the band ranges (\appref{app:spec_di}).
+  \item The independent review is stated once (\appref{app:spec_evidence}).
+  \item The annual re-execution covers Steps~1 to~5 (\appref{app:spec_lifecycle}).
+  \item Under the PD-2 anchor, a floor the provider can withdraw scores PD-3, or PD-4 if it has not been kept (\appref{app:spec_step2}).
+  \item The barbell's risk end is bounded by containment, not provider discretion, and its review covers every safe-end capability (\appref{app:spec_barbell}).
+  \item The Uncertainty scoring note follows the anchors: non-disclosure alone does not score U\nobreakdash-2, and A\nobreakdash-2 is kept apart from A\nobreakdash-3 (\appref{app:spec_step1}).
+  \item Statements of law are narrowed to their sources, changing no rule.
+\end{enumerate}
+
+Three rules that changed no output of version 2.0 are removed: the \mbox{hold-up} flag's escalation (\appref{app:spec_holdup}), the Veto trigger at a Dependency Index of 15, and the High-Resilience trigger at criticality and provider power both 3 or more (\appref{app:spec_logic}). The practitioners in R2 scored on the wording as administered, before these edits (\appref{app:scenarios}). On the facts of the two scenarios the corrected wording gives the same scores as the wording administered, so these edits leave the answer key unchanged. \hyperref[sct:4.2.5]{Section~\ref*{sct:4.2.5}} states the principal changes from version 1.0, and \appref{app:cvr} gives the R1 result for each version~1.0~anchor.
+
+\subsection{Design Rationale for the Parts No Evaluation Rated}\label{app:spec_rationale}
+
+Beyond the four kernel sources (\secref{sct:3.2}, \secref{sct:4.1.1}), four supporting sources, three bodies of theory and antifragility, ground the parts of the design no evaluation rated: the programme and portfolio tiers (\appref{app:spec_step5}), the independent review at Step~2 (\appref{app:spec_evidence}), and the cascade's four intervention levels (\secref{sct:4.1.2}; \appref{app:spec_logic}). None contributes an anchor the R1 panel (\secref{sct:3.3.3}) rated, and the instrument's content-validity claims do not depend on any of them. \hyperref[sct:3.2]{Section~\ref*{sct:3.2}} gives the criterion that separates them from the kernels, and \secref{sct:6.3} the test that would evaluate the tiers they ground.
+
+\textbf{Real options theory} \parencite{dixitInvestmentUncertainty1994} grounds the portfolio tier's strategic-optionality axis and the cascade's reservation of irreversible interventions for high stakes. Under uncertainty and irreversibility the option to defer, redirect, or exit a commitment has value independent of whether it is exercised, and because option value rises with volatility, the conditions that make \ac{AI} dependency more dangerous are also those under which optionality is worth more. The axis takes the theory's structure, not its valuation (\appref{app:spec_numbers}): it scores the institution's demonstrated capacity to exit, renegotiate, or substitute (\appref{app:spec_step5}) and computes no option value. Valuing the exit an intervention keeps open is left to a later iteration.
+
+\textbf{Antifragility} \parencite{talebAntifragileThingsThat2012} contributes the programme tier's named output, the barbell, which Taleb defines as ``a combination of extremes kept separate, with avoidance of the middle'' \parencite[Chapter~11]{talebAntifragileThingsThat2012}. In a regulated setting the two ends are defined by regulatory and operational criticality rather than by capital share. The safe end holds the critical capabilities, those at resource criticality 4 or 5, on models the provider cannot change at will (provider discretion 2 or below); the risk end confines frontier models of high provider discretion to contained, non-critical uses, whose loss is bounded (\secref{sct:4.1.4}; \appref{app:spec_barbell}).
+
+\textbf{Absorptive capacity} \parencite{cohenAbsorptiveCapacityNew1990, ZahraGeorge2002} grounds the independent review at Step~2 (\appref{app:spec_evidence}) and the paradox's third part (\secref{sct:2.2.3}). Institutions that externalise \ac{AI} capability without maintaining internal evaluation expertise may progressively lose the capacity to assess alternatives and exercise exit, so the teams that have invested most deeply in a provider are, on this design assumption, the least placed to score its discretion, and the score is reviewed by a function that has made no such investment and has no commercial stake in the decision.
+
+\textbf{Normal accident theory} \parencite{Perrow1984, Sagan1993} grounds the choice of architectural separation over simple \ac{API} redundancy: single-provider concentration creates the tight coupling and interactive complexity Perrow identifies, terms the high-reliability literature shares \parencite{Weick2007}, and added redundancy can itself raise interactive complexity, because redundant parts can make a system more complex and more opaque \parencite[251, 274]{Sagan1993}. A second provider behind an automatic failover is such a part. The design applies this in the brittleness rule of the failure-mode prediction, under which redundancy does not help (\appref{app:spec_vuca_summary}), and in the barbell, whose two ends are kept separate (\appref{app:spec_barbell}).
+
+\subsection{The Programme and Portfolio Tiers, and a Constructed Estate}\label{app:spec_tiers}
+
+This section gives the design of the two tiers that \secref{sct:4.1.4} summarises, the decision matrices of all three tiers, and one constructed estate to which the three are applied together. \appref{app:spec_step5} gives their scoring anchors.
+
+A shared provider makes capabilities interdependent in the sense in which ISO 21503 characterises programme components \parencite[Clause~4.2.2]{ISO21503}, because one provider's decision reaches every capability it binds at once. The programme tier takes that interdependence from the standard but not the purpose it gives a programme, to realise benefits that cannot be realised when the components are managed individually \parencite[Clause~4.2.3]{ISO21503}; it is an instrument for the programme's governing body, not a programme itself.
+
+Rather than managing benefits, the programme tier identifies shared exposures that could keep the programmes its capabilities serve from realising their benefits. Its output informs the programme's governing body, which ISO 21505 charges with supporting the resolution of dependencies among programmes and projects \parencite[Clause~7.2]{ISO21505}, or, where the capabilities span programmes, governance at the institution and portfolio level.
+
+The programme tier extends the sourcing tradition, which evaluates each activity's sourcing on its own factors and does not model the concentration that accumulates when several converge on one provider \parencite{lacityValueSelectiveIT1996}. Its first axis is aggregate concentration: the share of critical capabilities, those at criticality 4 or 5, that depend on one foundation-model provider or lineage. Its second is programme substitutability (portfolio substitutability in version 1.0): the share that can be substituted with tested alternatives within 12 months. It is scored so that 5 is the least substitutable, and it is 5 outright where a critical capability has no credible substitute within 24 months. Its matrix's principal outputs are Monitor, Diversify, Hedge, and the antifragile barbell (Table~\ref{tab:spec_programme_matrix}; Figure~\ref{fig:tier_matrices}). Diversify is returned only where exit is already feasible, because \textcite[427]{siaStrategicManeuversOutsourcing2008} found multiple sourcing and interoperability unrelated to ease of exit across 171 arrangements. Where high concentration meets low substitutability, the output is the antifragile barbell, after \textcite{talebAntifragileThingsThat2012}. Critical capabilities move to provision at provider discretion 2 or below, and frontier proprietary models are confined to non-critical, contained uses, so that a frontier provider's change leaves the safe end running while the risk end takes up frontier advances at a~bounded~loss.
+
+\begin{figure}[t]
+  \centering
+  \input{figures/tier_matrices}\par\vspace{6pt}
+  \caption{The Decision Matrices of the Three Tiers (v2.0)}\label{fig:tier_matrices}
+  \figurenote{Each matrix places its object by two scores: a capability (project tier), the capabilities one shared dependency binds (programme tier), or the institution's whole estate (portfolio tier). Scores run from 1 to 5; for substitutability and strategic optionality, 1 is the most. The cells give each output's name only; Tables~\ref{tab:spec_project_matrix},~\ref{tab:spec_programme_matrix}, and~\ref{tab:spec_portfolio_matrix} give what each requires. The cell of highest exposure in each tier has a bold border.}
+\end{figure}
+
+The portfolio tier serves the portfolio's governing body, and its postures go to the board for approval. Its first axis is systemic exposure: concentration risk as the \textcite{FinancialStabilityBond} and \textcite{BISFSI2024} characterised it, extended into a standing assessment under \ac{DORA} Art.~29. Its second axis is strategic optionality: the institution's practical capacity to exit, renegotiate, or substitute, after the real-options logic of \textcite{dixitInvestmentUncertainty1994}. The axes map onto Conservative, Selective, and Aggressive postures that admit or withhold new sourcing commitments. A volatility gate withholds an Aggressive posture where Volatility or Uncertainty is 2 or above for any critical capability.
+
+\ifRUestate
+A constructed estate, a fictional bank's seven \ac{AI} capabilities in production, scored by the designer and including Scenarios~A and~C, shows the three tiers working together (Table~\ref{tab:estate}).
+
+\begin{table}[!htbp]
+  \centering
+  \caption[The Three Tiers Applied to a Constructed Estate of Seven Capabilities (v2.0)]{The Three Tiers Applied to a Constructed Estate of Seven Capabilities (v2.0)}\label{tab:estate}
+  \small
+  \begin{tabularx}{\textwidth}{Y *{3}{S[table-format=1.0]} L{5.2cm}}
+    \toprule
+    \textbf{Capability} & {\textbf{RI}} & {\textbf{PD}} & {\textbf{RC}} & \textbf{Project-tier intervention} \\
+    \midrule
+    Anti-money laundering narrative analysis (Scenario~A) & 5 & 4 & 4 & Architectural Redesign \\
+    Payment-fraud and sanctions screening$^{a}$ & 5 & 5 & 5 & Veto \\
+    Onboarding due-diligence screening$^{a}$ & 5 & 4 & 5 & Architectural Redesign (Veto at a \ac{VUCA} total of 12) \\
+    Trade-surveillance monitoring$^{a}$ & 4 & 4 & 3 & Architectural Redesign \\
+    Regulatory-reporting narratives$^{a}$ & 4 & 3 & 3 & Architectural Redesign \\
+    Credit decision support (Scenario~C) & 3 & 3 & 3 & High-Resilience Implementation \\
+    Customer-service chatbot & 2 & 3 & 2 & Standard Adoption \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textbf{Programme tier:} concentration 5, substitutability 5} & Antifragile barbell, mandatory \\
+    \multicolumn{4}{@{}l}{\textbf{Portfolio tier:} systemic exposure 4, strategic optionality 4} & Conservative posture, mandatory \\
+    \bottomrule
+  \end{tabularx}
+  \par\smallskip{\footnotesize\raggedright\textit{\notelabel.} \acs{RI} = resource criticality; \acs{PD} = provider discretion; \acs{RC} = resource concentration; \acs{VUCA} = Volatility, Uncertainty, Complexity, and Ambiguity. A fictional bank with designer-assigned scores, not empirical data (Scenario~A's resource concentration: \secref{sct:4.3.2}); interventions computed by the reference implementation under the version 2.0 rules (\secref{sct:4.2.5}), the scenario rows at their scenario's turbulence and the chatbot at a stipulated \ac{VUCA} total below 5 (at 5 or more, High-Resilience Implementation). $^{a}$~Profiled on the three conditions only; the intervention shown holds for every turbulence and gap input except where stated.\par}
+\end{table}
+
+The case stipulates that the five critical capabilities rest on one provider's model lineage, so concentration scores 5, and that two have no credible substitute within 24 months, so substitutability scores 5, which one such capability alone would be enough to set; the programme tier requires the barbell. The payment-fraud and sanctions screening capability, which returns Veto, has neither an adequate safe-end model nor an executable exit, so the tier records that the barbell cannot be built for it, and its Veto stands as an open risk for the board to accept (\appref{app:spec_logic}). At the portfolio tier, reliance shared with peers and untested exit plans set systemic exposure and strategic optionality both at 4 (1 is the most optionality), so the tier requires a Conservative posture, admitting no new high-discretion sourcing until optionality improves. The exercise shows how the rules combine across the three tiers, not that they are~valid.
+\fi
+
+\FloatBarrier{}
+\input{appendices/instrument_specification}

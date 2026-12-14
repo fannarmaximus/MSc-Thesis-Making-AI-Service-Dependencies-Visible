@@ -1,0 +1,55 @@
+% figures/aide_procedure.tex — the AIDE (v2.0) end to end: the five steps, what each scores and what each returns.
+% Every rule in it is the specification's (Appendix A.3 to A.9); change it there first.
+\begin{tikzpicture}[rufig,
+    stepbox/.style={figdark, text width=1.75cm, minimum width=1.95cm},
+    card/.style={figcard, align=left, text width=4.9cm, font=\sffamily\scriptsize},
+    outc/.style={figcard, align=left, text width=5.35cm, font=\sffamily\scriptsize, fill=figCard},
+    wide/.style={figcard, align=left, text width=13.2cm, font=\sffamily\scriptsize},
+    head/.style={font=\sffamily\scriptsize\bfseries, text=figMuted}
+  ]
+  % --- the start
+  \node[wide] (start) at (6.75,0) {\textbf{One AI capability and the provider arrangement behind it}\\ assessed before a commitment or while in production; evidence assembled by the capability's technical owner, reusing records the institution already holds};
+  % --- column heads
+  \node[head, anchor=west] (h1) at (2.2,-0.95) {WHAT IS SCORED};
+  \node[head, anchor=west] (h2) at (7.9,-0.95) {WHAT IT RETURNS};
+  % --- step 1
+  \node[card, anchor=north west, minimum height=2.2cm] (i1) at (2.2,-1.2) {\textbf{Turbulence around the capability}\\ Volatility, Uncertainty, Complexity, and Ambiguity, each 0 to 3 against written anchors};
+  \node[outc, anchor=north west, minimum height=2.2cm] (o1) at (7.9,-1.2) {\textbf{VUCA total, 0 to 12}\\ governance intensity: Standard (0--4), Elevated (5--8), High (9--11), Critical (12: new sourcing halted)\\ predicted failure modes (advisory, after Step~2)};
+  \node[stepbox, minimum height=2.2cm, anchor=north west] (s1) at (0,-1.2) {STEP 1\\[2pt]VUCA pre-diagnostic};
+  % --- step 2
+  \node[card, anchor=north west, minimum height=2.35cm] (i2) at (2.2,-3.7) {\textbf{The three conditions of dependence}\\ resource criticality (RI), provider discretion (PD) and resource concentration (RC), each 1 to 5 against written anchors, under independent review};
+  \node[outc, anchor=north west, minimum height=2.35cm] (o2) at (7.9,-3.7) {\textbf{Dependency Index, 3 to 15}\\ DI = RI + PD + RC\\ provider power = max(PD, RC)\\ hold-up flag where RC $\ge$ 4 and PD $\ge$ 3};
+  \node[stepbox, minimum height=2.35cm, anchor=north west] (s2) at (0,-3.7) {STEP 2\\[2pt]dependency assessment};
+  % --- step 3
+  \node[card, anchor=north west, minimum height=2.35cm] (i3) at (2.2,-6.35) {\textbf{Who is governed}\\ 16 questions answered yes, no, or uncertain; three decide: whether the model provider is a separate party, whether it is assessed separately, and whether that assessment is complete};
+  \node[outc, anchor=north west, minimum height=2.35cm] (o3) at (7.9,-6.35) {\textbf{Infrastructure--service gap}\\ confirmed (in full or in part) or not confirmed; an uncertain answer on any of the three is read as the gap-confirming answer};
+  \node[stepbox, minimum height=2.35cm, anchor=north west] (s3) at (0,-6.35) {STEP 3\\[2pt]gap diagnostic};
+  % --- step 4
+  \node[card, anchor=north west, minimum height=3.25cm] (i4) at (2.2,-9.0) {\textbf{Nothing new is scored}\\ the matrix places RI against provider power;\\[1pt] the cascade tests for the most stringent intervention first, on the VUCA total, the index, the scores and the gap; then a cap where RI~$\le$~2};
+  \node[outc, anchor=north west, minimum height=3.25cm] (o4) at (7.9,-9.0) {\textbf{Sourcing mode}, one of nine matrix cells\\[3pt] \textbf{Output}, exactly one: Hold (before a commitment, Ambiguity~3), or one of four interventions:\\ Standard Adoption\\ High-Resilience Implementation\\ Architectural Redesign\\ Veto};
+  \node[stepbox, minimum height=3.25cm, anchor=north west] (s4) at (0,-9.0) {STEP 4\\[2pt]matrix and cascade};
+  % --- the boundary between the per-capability steps and the tiers above the project
+  \draw[draw=figRule, line width=0.6pt, dash pattern=on 3pt off 2pt] (0,-12.8) -- (13.6,-12.8);
+  \node[fignote, anchor=south east] at (13.6,-12.8) {Steps 1 to 4 above, per capability};
+  \node[fignote, anchor=north east] at (13.6,-12.8) {programme and portfolio tiers below, on their own cycles};
+  % --- step 5
+  \node[card, anchor=north west, minimum height=2.3cm] (i5) at (2.2,-13.25) {\textbf{The capabilities taken together}\\ programme: concentration and substitutability across the critical capabilities one provider or model binds\\ portfolio: systemic exposure and strategic optionality of the institution};
+  \node[outc, anchor=north west, minimum height=2.3cm] (o5) at (7.9,-13.25) {\textbf{Programme design}, principally: Diversify, Hedge, Monitor, or the antifragile barbell\\[3pt] \textbf{Portfolio posture}: Conservative, Selective, or Aggressive, escalated to the board};
+  \node[stepbox, minimum height=2.3cm, anchor=north west] (s5) at (0,-13.25) {STEP 5\\[2pt]programme and portfolio};
+  % --- where the result goes, and reassessment
+  \node[wide] (use) at (6.75,-16.55) {\textbf{Where the project-tier result goes}\\ the sourcing mode and the intervention to the authorisation that initiates the project; the gap answers to each decision gate; the intervention's obligations to the project's scope and risk register};
+  \node[wide] (re) at (6.75,-17.85) {\textbf{Reassessment}\\ Steps 1 to 5 every year; Step 1 every quarter where RI $\ge$ 4; and on an event: a retirement or successor notice, a material change in behaviour, new provider terms, a new use, or a change in criticality};
+  % --- arrows: within a step, between steps, and the loop back
+  \foreach \k in {1,...,5} {\draw[figflowsmall] (i\k.east |- o\k.west) -- (o\k.west);}
+  \draw[figflow] (start.south -| s1.north) -- (s1.north);
+  \draw[figflow] (s1.south) -- (s2.north);
+  \draw[figflow] (s2.south) -- (s3.north);
+  \draw[figflow] (s3.south) -- (s4.north);
+  \draw[figflow] (s4.south) -- (s5.north);
+  \draw[figflow] (s5.south) -- (use.north -| s5.south);
+  \draw[figback] (re.west) -- ++(-0.55,0) |- (start.west);
+  \node[figbacknote, rotate=90, anchor=south] at (-0.62,-9.3) {the capability is assessed again};
+  \begin{pgfonlayer}{figpanel}
+    \node[figpanel, fit=(start)(s1)(o5)(re)] {};
+  \end{pgfonlayer}
+\end{tikzpicture}

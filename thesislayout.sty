@@ -1,0 +1,91 @@
+% =============================================================================
+% thesislayout.sty — the heading layout of RU Department of Engineering theses
+% =============================================================================
+% The author's decision (8 Nov 2026): APA references inside the layout the
+% department's theses use. Measured on Skemman (37 master's theses, Nov 2025 to
+% Oct 2026, the four APA ones and those on RU's official LaTeX template):
+%   - a chapter opens with "Chapter 1" and its title below, 24 pt bold, flush left;
+%     the contents page, the lists, the references and each appendix ("Appendix A")
+%     take the same style;
+%   - second-level headings 17 pt bold, third-level 14 pt bold, flush left.
+% Loaded by preamble/packages.tex. A candidate for ruthesis.cls, behind a switch.
+% =============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{thesislayout}[2026/11/08 Heading layout of RU Department of Engineering theses]
+% apa7 defines \subparagraph with an argument of its own, which titlesec cannot read
+% when it loads; the thesis has no fifth-level heading, so give it the standard form.
+\renewcommand{\subparagraph}{\@startsection{subparagraph}{5}{1em}{0pt}{-0.5em}{\normalfont\bfseries}}
+\RequirePackage{titlesec}
+
+\newcommand{\thesischaptername}{\ifRUicelandic Kafli\else Chapter\fi}
+\newcommand{\thesis@chapterfont}{\normalfont\bfseries\fontsize{24}{29}\selectfont\raggedright}
+
+% Level 1 (\section): a chapter, or an unnumbered part such as the references.
+\titleformat{name=\section}[display]{\thesis@chapterfont}{\thesischaptername~\thesection}{14pt}{}
+\titleformat{name=\section,numberless}[block]{\thesis@chapterfont}{}{0pt}{}
+% Without the star: the first paragraph after a chapter-level heading is indented, as
+% APA indents every paragraph and as the first paragraph after a section is.
+\titlespacing{\section}{0pt}{0pt}{30pt}
+% Level 2 and 3 through LaTeX's own \@startsection, not titlesec: hyperref then places
+% each heading's link target with the heading, where titlesec left it at the foot of
+% the previous page whenever the heading began a page. (A chapter always opens a page,
+% so titlesec is safe for level 1.)
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {3.25ex \@plus 1ex \@minus .2ex}{1.5ex \@plus .2ex}%
+  {\normalfont\bfseries\fontsize{17}{21}\selectfont\raggedright}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{\z@}%
+  {3.25ex \@plus 1ex \@minus .2ex}{1.5ex \@plus .2ex}%
+  {\normalfont\bfseries\fontsize{14}{17}\selectfont\raggedright}}
+
+% Every chapter-level heading starts at the same height: the front-matter pages (the
+% class's \frontmattersection adds 1.8 cm), the contents page and the two lists (none),
+% and the chapters, references and appendices (40 pt, below).
+\patchcmd{\frontmattersection}{\vspace*{1.8cm}}{\vspace*{40pt}}{}%
+  {\PackageWarningNoLine{thesislayout}{Could not align the front-matter headings}}
+\AddToHook{cmd/tableofcontents/before}{\vspace*{40pt}}
+\AddToHook{cmd/listoffigures/before}{\vspace*{40pt}}
+\AddToHook{cmd/listoftables/before}{\vspace*{40pt}}
+
+% titlesec gives an unnumbered heading no link target, so a front-matter page's
+% contents line would point at the page before; give it one.
+\patchcmd{\frontmattersection}{\addcontentsline}{\phantomsection\addcontentsline}{}%
+  {\PackageWarningNoLine{thesislayout}{Could not give front-matter headings a link target}}
+
+% Contents page: chapter lines (and the front pages listed beside them) carry dotted
+% leaders to their page numbers, as in the department's theses; LaTeX's article
+% class draws leaders only from the second level down.
+\patchcmd{\l@section}{#1\nobreak\hfil}%
+  {#1\nobreak\leaders\hbox{$\m@th\mkern\@dotsep mu\hbox{.}\mkern\@dotsep mu$}\hfill}{}%
+  {\PackageWarningNoLine{thesislayout}{Could not add leaders to the contents page's chapter lines}}
+
+% Abstract pages: the heading "Abstract" ("Útdráttur") set flush left, as in the
+% department's theses; the title, author and date above it stay centred.
+\expandafter\patchcmd\csname environment RUabstract code\endcsname
+  {{\centering\bfseries \ru@absheading\par}}{{\raggedright\bfseries \ru@absheading\par}}{}%
+  {\PackageWarningNoLine{thesislayout}{Could not set the abstract heading flush left}}
+
+% A chapter in the body opens a little way down its page, as in the department's
+% theses (the front-matter pages set their own space through \frontmattersection).
+\AddToHook{cmd/section/before}{\ifru@inbody\vspace*{40pt}\fi}
+
+% Appendices: apa7 sets "Appendix A" and the title centred in the text size. Here
+% they take the chapter style. The bookkeeping is apa7's own (counters reset, the
+% letter stepped, a second appendix recorded for \ifoneappendix).
+\newcommand{\thesis@appendixsection}[1]{%
+  \setcounter{figure}{0}\setcounter{table}{0}\setcounter{equation}{0}%
+  \refstepcounter{appendix}%
+  \ifnum\c@appendix>1\immediate\write\@auxout{\global\string\oneappendixfalse}\fi
+  \def\@currentlabelname{#1}%
+  \vspace*{40pt}%
+  {\thesis@chapterfont\appendixname\ifoneappendix\else~\theappendix\fi\par
+   \vspace{14pt}#1\par}%
+  \vspace{30pt}%
+  % the appendix names itself in the page header; its opening page shows the number only
+  \markboth{\MakeUppercase{\appendixname~\theappendix: #1}}{}%
+  \thispagestyle{plain}%
+  \@afterindenttrue\@afterheading}% the first paragraph is indented, as after every heading
+% "after" hooks run in reverse order of declaration, so this runs before the class's own
+% appendix setup, which then wraps this heading with its page break and contents line.
+\AddToHook{cmd/appendix/after}{\let\section\thesis@appendixsection}
+
+\endinput

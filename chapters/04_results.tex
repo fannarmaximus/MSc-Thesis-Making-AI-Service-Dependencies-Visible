@@ -1,0 +1,327 @@
+% chapters/04_results.tex — Results.
+\section{Results}\label{sct:4}
+
+This chapter reports the artifact the design produced and its two evaluation rounds. In the \ac{DSR} publication schema the artifact description stands between the method and the evaluation \parencite[349--350]{gregorPositioningPresentingDesign2013}. The chapter therefore reports \ac{AIDE} v1.0, the version R1 rated, in \secref{sct:4.1}, noting where version 2.0 differs; the expert review that led to version 2.0 in \secref{sct:4.2}; and the practitioner evaluation of version 2.0 in \secref{sct:4.3}. The full specification, version 2.0, is in \appref{app:spec}; this chapter describes the instrument only as far as the evaluation requires.
+
+\subsection{The Artifact: AIDE}\label{sct:4.1}
+
+\subsubsection{Tiers, Axes, and Outputs}\label{sct:4.1.1}
+
+The \ac{AIDE} has three decision tiers: project, programme, and portfolio (Figure~\ref{fig:architecture}). Each tier inherits the two-axis sourcing matrix of \textcite{lacityValueSelectiveIT1996}, with axes re-specified for how \ac{AI} service dependencies form and persist.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{altfigure}{Diagram of the AIDE three-tier governance architecture as three stacked boxes: the project tier deciding sourcing per capability, the programme tier governing the capabilities that a shared provider or model lineage binds, and the portfolio tier setting institutional posture at board level. Solid upward arrows show concentration aggregating from project to programme and exposure aggregating from programme to portfolio, dashed downward arrows show portfolio posture bounding the lower tiers, and a side box labelled the VUCA pre-diagnostic, adapted from the Meter, feeds a governance-intensity score into the project tier and a volatility gate into the portfolio tier, where it withholds an Aggressive posture when volatility or uncertainty is scored 2 or above.}
+  \begin{tikzpicture}[rufig,
+      tierlabel/.style={figdark, minimum width=2.2cm, minimum height=1.75cm},
+      tiercard/.style={figcard, align=left, text width=8.3cm, minimum height=1.75cm, anchor=west}
+    ]
+    % the poster's tier rows: a dark label box and a white card per tier, portfolio at the top
+    \node[tierlabel] (portl) at (4.75,0) {PORTFOLIO\\TIER};
+    \node[tiercard] (port) at ([xshift=0.12cm]portl.east) {\textbf{Institutional posture, board level}\\{\scriptsize Axes: systemic exposure $\times$ strategic optionality}\\{\scriptsize\textit{Output:} Conservative / Selective / Aggressive posture}};
+    \node[tierlabel] (progl) at (4.75,-2.45) {PROGRAMME\\TIER};
+    \node[tiercard] (prog) at ([xshift=0.12cm]progl.east) {\textbf{Capabilities a shared dependency binds}\\{\scriptsize Axes: aggregate concentration $\times$ portfolio substitutability}\\{\scriptsize\textit{Output:} Diversify / Hedge / Monitor / \textbf{antifragile barbell}}};
+    \node[tierlabel] (projl) at (4.75,-4.9) {PROJECT\\TIER};
+    \node[tiercard] (proj) at ([xshift=0.12cm]projl.east) {\textbf{Sourcing decision per capability}\\{\scriptsize Axes: RI $\times$ max(PD, RC) \;·\; DI = RI+PD+RC$-$CP}\\{\scriptsize\phantom{Axes: }hold-up flag \;·\; gap diagnostic}\\{\scriptsize\textit{Output:} a sourcing mode and an intervention}};
+    \node[figcard, text width=2.7cm, minimum height=2.5cm] (vuca) at (1.25,-2.45) {\textbf{\ac{VUCA} pre-}\\\textbf{diagnostic}\\[2pt]\figsub{adapted from}\\\figsub{the Meter}\\[2pt]\figsub{0--12 total $\rightarrow$}\\\figsub{governance intensity}\\[2pt]\figsub{\ac{BANI} failure-}\\\figsub{mode prediction}};
+    % aggregation runs up (solid); the posture bounds the lower tiers (dashed, against the main direction)
+    \draw[figflow] ([xshift=-3.6cm]proj.north) -- ([xshift=-3.6cm]prog.south) node[fignote, midway, right] {concentration aggregates};
+    \draw[figflow] ([xshift=-3.6cm]prog.north) -- ([xshift=-3.6cm]port.south) node[fignote, midway, right] {exposure aggregates};
+    \draw[figback] ([xshift=0.15cm]port.south) -- ([xshift=0.15cm]prog.north) node[figbacknote, midway, right] {posture bounds lower tiers};
+    \draw[figback] ([xshift=0.15cm]prog.south) -- ([xshift=0.15cm]proj.north);
+    % the VUCA Meter feeds the project tier and gates the portfolio tier
+    \draw[figflow] (vuca.north) |- (portl.west) node[fignote, pos=0.76, above] {volatility gate\\(V or U $\ge$ 2)};
+    \draw[figflow] (vuca.south) |- (projl.west) node[fignote, pos=0.76, below] {governance\\intensity};
+    \draw[figflow] (3.7,-6.35) -- (4.7,-6.35);
+    \node[fignote, anchor=west] (legA) at (4.8,-6.35) {feeds or aggregates upward};
+    \draw[figback] (9.3,-6.35) -- (10.3,-6.35);
+    \node[fignote, anchor=west] (legB) at (10.4,-6.35) {bounds the tier below};
+    \begin{pgfonlayer}{figpanel}
+      \node[figpanel, fit=(vuca)(portl)(port)(projl)(proj)] {};
+    \end{pgfonlayer}
+  \end{tikzpicture}
+  \end{altfigure}
+  \caption[The AIDE (v1.0): Three Linked Tiers and the VUCA Pre-Diagnostic]{The \ac{AIDE} (v1.0): Three Linked Tiers and the \ac{VUCA} Pre-Diagnostic}\label{fig:architecture}
+  \figurenote{The \ac{VUCA} pre-diagnostic, the three tiers' axes and outputs, and the links between them. Solid arrows show the \ac{VUCA} pre-diagnostic feeding the tiers it informs, and concentration and exposure aggregating upward; dashed arrows show the portfolio posture bounding the lower tiers. \acsu{RI} = resource criticality; \acsu{PD} = provider discretion; \acsu{RC} = resource concentration; \acsu{CP} = countervailing power; \acsu{DI} = Dependency Index; V, U = Volatility, Uncertainty; \acs{VUCA} = Volatility, Uncertainty, Complexity, and Ambiguity; \acs{BANI} = Brittle, Anxious, Nonlinear, and Incomprehensible.}
+\end{figure}
+
+The structure follows the project management discipline's own hierarchy. The ISO 21500 series sets out project \parencite{ISO21502}, programme \parencite{ISO21503}, and portfolio \parencite{ISO21504} management as distinct levels within a shared context \parencite{ISO21500}. ISO 21505 assigns a governing body to each level, responsible for the oversight of risk and the authorisation of the resources and capabilities the level requires, within the policies, risk and procurement among them, that the organisation's governing body sets \parencite[Clauses~5.4.6, 6.2, 7.2, 8.2]{ISO21505}. Governance ``authorizes, directs, empowers, provides oversight and limits the actions of management'' \parencite[Clause~4.3]{ISO21505}. The \ac{AIDE}'s tiers are instruments of that function, one for each level, each returning what a governing body at that level decides: an authorised sourcing mode and intervention, a required structure for a set of capabilities, or a posture that admits or withholds new commitments. These standards set the hierarchy and its governing bodies; the \ac{AIDE} supplies the analytical content for \ac{AI} dependency within it.
+
+One sourcing decision is a decision at all three tiers: one commitment adds a capability, may add to a shared dependency, and changes the institution's total exposure. The project tier's object is the capability. The programme tier's object is the set of capabilities that a shared dependency binds together: one provider, one corporate group, or one model lineage. One provider's decision reaches every capability it binds at once. The tier is an instrument for a governing body, not itself a programme in the sense of ISO 21503 \parencite{ISO21503} (\appref{app:spec_tiers}). The portfolio tier's object is the institution's whole estate of critical \ac{AI} dependencies, read as its stance toward the sector (\appref{app:spec_tiers}). The theoretical core is sector-agnostic. A regulatory overlay makes the \ac{AIDE} an instrument for financial institutions: the \ac{DORA} tests at the project tier (\secref{sct:4.1.2}) and, at the portfolio tier, a systemic exposure defined by \ac{FSB} concentration-risk doctrine and \ac{DORA}'s concentration-assessment provisions \parencite{FinancialStabilityBond, EuropeanParliamentCo2022a}. The instrument does not predict or prevent provider deprecation; it governs the exposure within the power asymmetry rather than resolving it.\looseness=-1
+
+\begin{table}[tbp]
+  \centering
+  \caption[The Kernel Sources and Their Roles in the AIDE (v1.0)]{The Kernel Sources and Their Roles in the \ac{AIDE} (v1.0)}\label{tab:kernel_roles}
+  \small
+  \begin{tabularx}{\textwidth}{L{3.3cm} L{1.9cm} Y Y}
+    \toprule
+    \textbf{Source} & \textbf{Role} & \textbf{Construct contributed} & \textbf{Instantiated in} \\
+    \midrule
+    \acs{RDT} & Structural & Dependency conditions: criticality, provider discretion, resource concentration; countervailing power (v1.0) & Project-tier scoring, the Dependency Index, and the matrix axes (\secref{sct:4.1.2}) \\
+    \acs{TCE} & Structural & Asset specificity; the hold-up condition & The Hold-up Exposure Flag and the resource-concentration anchors (\secref{sct:4.1.2}) \\
+    Selective sourcing matrix & Structural (artifact form) & Two-axis decision matrix; sourcing modes & The project-tier matrix and its outputs (\secref{sct:4.1.2}) \\
+    \acs{VUCA} Meter, with \acs{BANI} as failure-mode vocabulary & Calibrating & Four-dimension turbulence diagnostic & Governance intensity and the predicted failure modes (\secref{sct:4.1.3}) \\
+    \bottomrule
+  \end{tabularx}
+  \par\smallskip{\footnotesize\raggedright\textit{\notelabel.} The four kernel sources ground the project tier and the pre-diagnostic, which were evaluated; \appref{app:spec_rationale} gives the supporting sources of the parts no evaluation rated. \acs{RDT} = Resource Dependence Theory; \acs{TCE} = Transaction Cost Economics; \acs{VUCA} = Volatility, Uncertainty, Complexity, and Ambiguity; \acs{BANI} = Brittle, Anxious, Nonlinear, and Incomprehensible.\par}
+\end{table}
+
+Table~\ref{tab:kernel_roles} gives the roles of the evaluated design's four kernel sources. Applying the \ac{TCE} constructs of asset specificity, bounded rationality, and opportunism \parencite{Williamson1985} to \ac{AI} fine-tuning and embedded \ac{API} integration is this thesis's own step.
+
+\subsubsection{The Project Tier}\label{sct:4.1.2}
+
+The project tier decides the sourcing mode for one \ac{AI} capability from three dependency conditions. Resource criticality (\acs{RI}, coded from the theory's term, resource importance) operationalises the first \ac{RDT} condition, the importance of the resource to the organisation's goals \parencite{pfefferExternalControlOrganizations1978a}. It runs from experimental use (1) to mission-critical use whose failure threatens business continuity (5), with the regulated-function threshold at 4 \parencite[\ac{DORA} Art.~3(22);][]{EuropeanParliamentCo2022a}. Provider discretion (\acs{PD}) is the provider's capacity to alter, withhold, reprice, or deprecate access without the institution's consent. Resource concentration (\acs{RC}) is how few real alternatives the capability has: how many functional equivalents the institution can use, and how much of the capability (prompts, fine-tunes, evaluation set, data) it could take to one. It is the inverse of substitutability. What the institution could not take with it is asset-specific in the sense of \ac{TCE} (\secref{sct:2.2.1}). \acs{PD} and \acs{RC} are scored independently from 1 to 5. The matrix's second axis, provider power, is the higher of the two, so that neither can offset the other.
+
+The three scores sum to the Dependency Index (\acs{DI}), from 3 to 15 in four bands: Low, Moderate, High, and Critical (\appref{app:spec_di}). Version~1.0 let a countervailing power modifier (\acs{CP}), the institution's own leverage over the provider \parencite{pfefferExternalControlOrganizations1978a}, lower the index by up to 2, never below 3 (removed in version 2.0, \secref{sct:4.2.5}). No differential weighting is claimed: no outcome data exist to fix relative coefficients. A Hold-up Exposure Flag, the instrument's operationalisation of the hold-up hazard that \textcite{Williamson1985} derived from asset specificity under opportunism, is raised where \acs{RC} is 4 or more and \acs{PD} 3 or more. It raises the indicated intervention by one level, never above Architectural Redesign and subject to the criticality cap (below). The specification in \appref{app:spec} omits this escalation and two of the cascade's triggers, none of which changed a version 2.0 output (\appref{app:spec_holdup}, \appref{app:spec_logic}).
+
+Before matrix placement comes the infrastructure--service gap diagnostic, 11 questions in version 1.0. It asks whether the infrastructure provider and the model provider are the same legal entity, and whether the institution's \ac{DORA} third-party governance identifies and governs the model provider separately. The gap is confirmed where they are different entities and the institution's risk assessment does not distinguish them, or distinguishes them only in part.
+
+The matrix maps criticality against provider power, in nine cells, to four sourcing modes, the options of the make-or-buy decision ISO 21502 names (\secref{sct:2.4.2}): build in-house, fine-tune an open\nobreakdash-weight model, accept \ac{API} dependency, or avoid. Version 2.0 states the three high-criticality cells by outcome. The danger quadrant is the cell where criticality and provider power are both 4 or more; there a funded migration out of it replaces avoidance. At low provider power, the high-criticality cell requires that the provider's power be kept low and the capability portable. At moderate provider power, it requires reduced exposure and a second route (Table~\ref{tab:spec_project_matrix}).
+
+The intervention cascade (Figure~\ref{fig:cascade}) then returns one of four interventions, which the specification calls intervention tiers: Standard Adoption (normal due diligence and monitoring), High-Resilience Implementation (a tested second provider, a costed exit plan, quarterly reassessment, and an independent review of the axis scores), Architectural Redesign (a funded migration out of the triggering condition), or Veto (no new commitment; a live capability is re-scoped, re-sourced, or discontinued). A criticality cap then returns any Architectural Redesign or Veto to High-Resilience Implementation where \acs{RI} is 2 or less.
+
+\begin{figure}[!b]
+  \centering
+  \begin{altfigure}{Decision tree of the intervention cascade. A capability profile is tested top-down: first the Veto triggers (Dependency Index 15; resource criticality 5 with provider discretion 5; a VUCA total of 12 with the lower of provider discretion and resource concentration at 4 or more; a mandatory barbell, the programme tier's output, that the architecture cannot support), then the Architectural Redesign triggers (a VUCA total of 9 or more with that lower score at 3 or more; a Dependency Index of 10 or more with resource criticality 3 or more; the danger quadrant; a confirmed gap with resource criticality 4 or more), then the High-Resilience triggers (a VUCA total of 5 or more; a Moderate index with resource criticality 3 or more; resource criticality 3 or more with provider power 3 or more; provider power 4 or more; a confirmed gap with resource criticality 3 or more), and Standard Adoption is the residual. Two modifiers then apply in order: first the hold-up flag raises the intervention by one, capped at Architectural Redesign, where resource concentration is 4 or more and provider discretion 3 or more; then the criticality cap returns any Architectural Redesign or Veto to High-Resilience where resource criticality is 2 or less, including an intervention the hold-up flag has just raised.}
+  \begin{tikzpicture}[rufig,
+    node distance=5mm and 10mm,
+    test/.style={figcard, align=left, font=\sffamily\scriptsize, text width=8.4cm},
+    tier/.style={figdark, text width=3.3cm, minimum height=0.95cm},
+    mod/.style={figcard, dash pattern=on 3pt off 2pt, align=left, font=\sffamily\scriptsize, text width=8.4cm},
+    yes/.style={figflow},
+    no/.style={figflowsmall}
+  ]
+    \node[test] (veto) {\textbf{Veto?} any of:\\ DI = 15 \textcolor{HRred}{(removed)}\\ RI = 5 and PD = 5\\ VUCA total = 12 and min(PD, RC) $\ge$ 4\\ a mandatory barbell the architecture cannot support};
+    \node[tier, right=of veto] (tveto) {Veto};
+    \node[test, below=of veto] (ar) {\textbf{Architectural Redesign?} any of:\\ VUCA total $\ge$ 9 and min(PD, RC) $\ge$ 3\\ DI $\ge$ 10 and RI $\ge$ 3\\ RI $\ge$ 4 and max(PD, RC) $\ge$ 4 (the danger quadrant)\\ gap confirmed and RI $\ge$ 4};
+    \node[tier, right=of ar] (tar) {Architectural Redesign};
+    \node[test, below=of ar] (hr) {\textbf{High-Resilience Implementation?} any of:\\ VUCA total $\ge$ 5\\ DI 7--9 and RI $\ge$ 3\\ RI $\ge$ 3 and max(PD, RC) $\ge$ 3 \textcolor{HRred}{(removed)}\\ RI $\le$ 3 and max(PD, RC) $\ge$ 4\\ gap confirmed and RI $\ge$ 3};
+    \node[tier, right=of hr] (thr) {High-Resilience Implementation};
+    \node[tier, below=of hr, xshift=0pt] (tsa) {Standard Adoption\\(residual)};
+    \node[mod, text width=12.95cm, anchor=north west] (mods) at ([yshift=-6mm]hr.west |- tsa.south) {\textbf{Then, applied to whichever intervention fired, in order:}\\ the \textit{hold-up flag}: where RC $\ge$ 4 and PD $\ge$ 3, the intervention rises by one, capped at Architectural Redesign (a Veto is unaffected) \textcolor{HRred}{(removed)};\\ the \textit{criticality cap}: where RI $\le$ 2, Architectural Redesign or Veto becomes High-Resilience Implementation, including an intervention the hold-up flag has just raised};
+    \draw[yes] (veto) -- node[fignote, above] {yes} (tveto);
+    \draw[no] (veto) -- node[fignote, right] {no} (ar);
+    \draw[yes] (ar) -- node[fignote, above] {yes} (tar);
+    \draw[no] (ar) -- node[fignote, right] {no} (hr);
+    \draw[yes] (hr) -- node[fignote, above] {yes} (thr);
+    \draw[no] (hr) -- node[fignote, right] {no} (tsa);
+    \begin{pgfonlayer}{figpanel}
+      \node[figpanel, fit=(veto)(tveto)(thr)(mods)] {};
+    \end{pgfonlayer}
+  \end{tikzpicture}
+  \end{altfigure}
+  \caption{The v1.0 Intervention Cascade as a Decision Tree}\label{fig:cascade}
+  \figurenote{The triggers are evaluated from Veto downward, and the first that fires decides the intervention; the two modifiers then apply. The three rules marked \textit{removed} changed no version 2.0 output and were taken out after R2; they are absent from the specification in \appref{app:spec} (Figure~\ref{fig:spec_tree}). The fourth Veto trigger is an assessor's judgement on programme-tier inputs (the barbell is the programme tier's output; \secref{sct:4.1.4}); the logic verification enumerates every other rule (\secref{sct:3.3.2}). \acs{DI} = Dependency Index; \acs{RI} = resource criticality; \acs{PD} = provider discretion; \acs{RC} = resource concentration; min and max of \acs{PD} and \acs{RC} = the lower and the higher of the two; the \acs{VUCA} total is the sum of the four turbulence scores, each 0 to 3.}
+\end{figure}
+
+\Needspace{6\baselineskip}
+\subsubsection{The VUCA Pre-Diagnostic}\label{sct:4.1.3}
+
+The \ac{VUCA} pre-diagnostic comes first and sets the governance intensity. It is adapted from the diagnostic of \textcite{fridgeirssonVUCAlityProjectsNew2021}; Table~\ref{tab:vuca_adaptation} sets out what the adaptation borrows from the Meter, changes, and departs from (\appref{app:spec_step1}). Uncertainty is re-specified because the Meter defines it with cause and effect known, while for a provider-controlled model the question is whether those causes can be found out. Ambiguity is re-specified as whether the governance classification is stable, which the gap diagnostic and, from version 2.0, the Hold outcome act on (\secref{sct:4.2.5}).
+
+\begin{table}[htbp]
+  \centering
+  \caption[The VUCA Meter and the AIDE's Pre-Diagnostic: Borrowed, Changed, and Departed From]{The \ac{VUCA} Meter and the \ac{AIDE}'s Pre-Diagnostic: Borrowed, Changed, and Departed~From}\label{tab:vuca_adaptation}
+  \footnotesize % a full-page table: at \small it ran into the bottom margin
+  \begin{tabularx}{\textwidth}{L{2.0cm} Y Y L{3.0cm}}
+    \toprule
+    \textbf{Element} & \textbf{The Meter \parencite{fridgeirssonVUCAlityProjectsNew2021}} & \textbf{The adaptation} & \textbf{Status} \\
+    \midrule
+    Dimensions & Volatility, Uncertainty, Complexity, and Ambiguity & The same four names, each re-specified or narrowed below & Borrowed in name \\
+    Items & Five Likert statements per dimension & Four anchored levels (0--3) per dimension, read against stated evidence & Changed \\
+    Volatility & Unstable and unpredictable resource cost and availability & Changes to the model's behaviour, interface, terms, availability, or effective price that reach the capability, and their notice & Re-specified for the provider; keeps cost and availability \\
+    Uncertainty & Lack of knowledge and unclear impact of change, with cause and effect known & The institution's access to the causes of the model's behaviour & Re-specified; covers the Meter's Uncertainty and the cause-and-effect part of its Ambiguity \\
+    Ambiguity & Doubt about cause and effect; the basic rules of the game unknown & Whether the governance frameworks classify the capability stably & Re-specified; covers the Meter's rules of the game and the regulatory items under Complexity \\
+    Complexity & Many interconnected parts; regulatory and political environments & Interdependency only & Narrowed; its regulatory items read under Ambiguity \\
+    Object & A project & The provider environment of one capability & Changed \\
+    Respondents & One project manager per project, by questionnaire, without seeing the computed score; the result then discussed with each in an individual interview & One governance assessor, from evidence a technical owner assembles, with no interview or discussion; the independent review covers the dependency scores, not this step$^{a}$ & Changed \\
+    Role & Supporting the identification of a project's risks \parencite{fridgeirssonCanVUCAMeter2021} & Scaling governance intensity & Changed \\
+    Result & A profile across the four dimensions & A 0--12 total that sets the governance band; single dimensions still feed the failure-mode rules, the volatility gate, and Hold$^{a}$ & Departed from \\
+    \bottomrule
+  \end{tabularx}
+  \par\smallskip{\footnotesize\raggedright\textit{\notelabel.} $^{a}$~As in version 2.0, which added the statement of who supplies each input and the Hold outcome (\secref{sct:4.2.5}).\par}
+\end{table}
+
+Summing the four scores into a total departs from the source. Its authors computed it but judged it ``not of value for the measurement'' \parencite[11]{fridgeirssonVUCAlityProjectsNew2021}, because a respondent's disposition toward a Likert scale moves all of that respondent's scores together and because the Meter's value lay in the relative difference between dimensions. The Meter's subjects likewise saw little value in a single numerical score \parencite[49]{fridgeirssonAlternativeRiskAssessment2021}. The \ac{AIDE}'s bands need one ordered scale, and the design takes the total. Three of the same authors allowed that an aggregate score can indicate a generic need for a project management response, while reporting the Meter most useful for evoking discussion and risk awareness, with a comparison of the dimensions' relative severity \parencite[51]{fridgeirssonAlternativeRiskAssessment2021}. The anchors are designed to meet the disposition concern: each level is defined by stated conditions and read against stated evidence, not from a rater's disposition. The content-validity ratings bear on each level's wording, not on the sum.
+
+The total maps to a governance-intensity band: 0--4 Standard, 5--8 Elevated, 9--11 High, and 12 Critical. Each band sets its own obligations, from independent review of borderline scores at Elevated to external assessment and escalation to the programme tier at High and a halt to new sourcing at Critical (Table~\ref{tab:spec_vuca_intensity}). The two upper bands raise the intervention only where discretion and concentration both reach a floor (the provider-power floors). The High band raises it to Architectural Redesign where both are at least 3, and the Critical band to Veto where both are 4 or more. Architectural Redesign and Veto, the two most stringent interventions, are never reached on turbulence alone.\looseness=-1
+
+Four rules, three combining a single \ac{VUCA} dimension with the dependency scores, predict the four \ac{BANI} failure modes (brittleness, anxiety, nonlinearity, and incomprehensibility) as an advisory output, each naming what the response must address (Table~\ref{tab:spec_bani}). The bands, their obligations, and these rules are the instrument's own design stipulations, outside the 34 rated anchors: the panel judged the bands' cut-points and the provider-power floors for stringency (\secref{sct:4.2.3}), not the bands' obligations, the volatility gate (\secref{sct:4.1.4}), or the failure-mode rules.
+
+\subsubsection{The Programme and Portfolio Tiers}\label{sct:4.1.4}
+
+The two tiers above the project carry one capability's decision to the levels where dependencies accumulate. The programme tier assesses, by two scores, the capabilities that one shared dependency binds. Aggregate concentration is the share of critical capabilities (criticality 4 or 5) that depend on one foundation-model provider or lineage. Programme substitutability (portfolio substitutability in version 1.0) is the share that tested alternatives could replace within 12 months. The tier's principal outputs are Monitor, Diversify, Hedge, and, where high concentration meets low substitutability, the antifragile barbell. Under the barbell, critical capabilities move to provision at provider discretion 2 or below, its safe end, and frontier proprietary models are confined to non-critical, contained uses. The portfolio tier places the institution's whole estate by systemic exposure and strategic optionality, and returns a Conservative, Selective, or Aggressive posture that admits or withholds new sourcing commitments. A volatility gate withholds the Aggressive posture where Volatility or Uncertainty is 2 or above for any critical capability. Neither tier was rated or tested (\secref{sct:3.3.1}, \secref{sct:3.3.3}). \appref{app:spec_tiers} gives their design with the reason for each choice, the three decision matrices, and a constructed estate of seven capabilities to which the three tiers are applied together.\looseness=-1
+
+\subsubsection{The Decision Procedure and Its Verification}\label{sct:4.1.5}
+
+The institution's \ac{AI} governance function administers the instrument in five steps, drawn for version 2.0 in Figure~\ref{fig:procedure}: (1)~the \ac{VUCA} pre-diagnostic for each capability; (2)~the dependency assessment of the three conditions, under independent review; (3)~the gap diagnostic; (4)~matrix placement and the intervention cascade; and (5)~programme- and portfolio-tier re-scoring on their own cycles, for those tiers' governing bodies, with postures escalated to the board (\appref{app:spec_step5}).
+
+The project-tier output is written first for two decision points: the authorisation to initiate a project, which ISO 21502 places in the pre-project activities \parencite[Clauses~4.3.2 and~6.2]{ISO21502}, and the decision gates through which ISO 21505 has the project's continuation authorised \parencite[Clause~6.3.4]{ISO21505}. The sourcing mode and the intervention are read at the initiating authorisation, and the gap diagnostic's answers are criteria each gate applies. Past the initiating authorisation, the intervention's obligations enter the project's scope and its risk register, and the events on which version 2.0 requires reassessment enter the institution's change process (\appref{app:spec_lifecycle}). The instrument thus has two uses: the assessment before a commitment, and the reassessment of a capability in production (\appref{app:spec_lifecycle}).
+
+Before R1, the project tier's decision logic was verified over all 192{,}000 profiles (\secref{sct:3.3.2}). The verification found and corrected two defects: a monotonicity failure that let a higher input lower the intervention, and capabilities of low criticality reaching Architectural Redesign or Veto, which the criticality cap now prevents. On the corrected logic, five of the seven properties held over every profile. Boundary sensitivity held except in 24 profiles at the highest turbulence total, where raising criticality from 2 to 3 lifts the cap and moves the intervention two levels, from High-Resilience Implementation to Veto, as designed. The scenarios reproduced their anticipated outputs.\looseness=-1
+
+\subsection{R1: Expert Review and the Revision to Version 2.0}\label{sct:4.2}
+
+\subsubsection{Panel and Completion}\label{sct:4.2.1}
+
+Five experts were included, the minimum of the plan's sampling rule. Recruitment for both rounds began on 28~August 2026, and the experts' ratings were collected between 14~September and 13~October 2026. Four held an advisory role on \ac{DORA} \ac{ICT} third-party risk or \ac{AI} governance at a consultancy or audit firm, and one held a senior \ac{IT} risk and governance role. They were among about 30 approached through professional and academic networks, and the study was also announced on social media. All five responded to all 34 anchors, with four \textit{cannot judge} responses on four anchors in three dimensions. Two experts each took part in a debrief session. The written rating is the content-validity~datum.
+
+\subsubsection{Content Validity of the Anchors}\label{sct:4.2.2}
+
+Against the critical value of \numnolead{0.736} (\secref{sct:3.3.3}), only a unanimous \textit{essential} passes: one dissent gives a \ac{CVR} of \numnolead{0.60}, and two give \numnolead{0.20}. Two of the 34 anchors passed, both at 1.00: those for resource criticality levels 4 and 5 (RI-4 and RI-5). Fourteen were rated essential by four experts (\numnolead{0.60}) and 14 by three (\numnolead{0.20}). Four anchors were rated by only four experts and are reported as unrated (Figure~\ref{fig:cvr_anchors}). No anchor rated by all five was rated essential by fewer than three. Of the 170 ratings, 118 were \textit{essential}, 41 \textit{useful but not essential}, seven \textit{not necessary}, and four \textit{cannot judge}. Three experts gave 95 of their 102 ratings as essential, and the other two 23 of their 68. Six of the seven \textit{not necessary} ratings fell on the three countervailing power anchors.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/generated/r1_cvr_anchors}
+  \caption{Content Validity of the 34 Version~1.0 Anchors Against the Critical Value}\label{fig:cvr_anchors}
+  \figurenote{The eight rows are the scored dimensions; each of the 34 anchors is one marker, and the number in each dot is the anchor's level; dots that share a value are set side by side, and the crosses are the three countervailing power anchors, rejected after R1. Unrated anchors are those fewer than five experts rated. \acs{CVR} = content validity ratio; $N$ = experts who gave the anchor a substantive rating. Values in \appref{app:cvr}.}
+\end{figure}
+
+Under the plan, an anchor below the critical value is revised or rejected. Of the 28 below it, 25 were reworded and the three countervailing power anchors rejected with the modifier; the four unrated anchors were reworded on the comments. RI-4 and RI-5, unchanged, are the only anchors whose rated wording carries into version 2.0 (Table~\ref{tab:cvr}).
+
+\subsubsection{Stringency Judgements}\label{sct:4.2.3}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/stringency}
+  \caption{The R1 Stringency Judgements of the 11 Stipulated Rules}\label{fig:stringency}
+  \figurenote{One square per expert's judgement on each rule. Red and blue mark the two directions of departure from \textit{about right}; on the provider-power floors and the criticality cap, which restrain escalation, \textit{not stringent enough} means the rule restrains too little; outlined squares are judgements not given. \acs{RI} = resource criticality; \acs{VUCA} = Volatility, Uncertainty, Complexity, and Ambiguity.}
+\end{figure}
+
+The panel judged 11 stipulated rules as too stringent, about right, or not stringent enough: the test that confirms a criticality score of 4 or 5 (a five-business-day substitute test and the major-incident criteria), the four index bands, the \ac{VUCA} intensity bands, the provider-power floors on the upper \ac{VUCA} paths, the criticality cap, the equal weights of the index, the danger-quadrant cut-points, and the hold-up flag's cut-points. \textit{About right} was the most frequent of the three judgements on every rule (Figure~\ref{fig:stringency}). No rule reached a majority in either direction, so all 11 keep their values in version 2.0. Fourteen responses were \textit{cannot judge} or blank, three of them on the provider-power floors on the upper \ac{VUCA} paths, which were therefore judged by two experts only. Eight responses departed from \textit{about right}, five as \textit{not stringent enough} and three as \textit{too stringent}, never more than one in either direction on a rule.
+
+\subsubsection{Written Judgements: H2 and the Paradox}\label{sct:4.2.4}
+
+R1 tested H2(b), the expert limb of H2, the claim that the infrastructure--service distinction is recognised as governance-relevant, through two written questions (\appref{app:r1_questions}). The blind-spot question asks whether the distinction surfaces a governance blind spot that \ac{DORA}-compliant institutions would be likely to miss. The mechanism question states the \ac{AI} Service Dependency Paradox in an earlier form, without the second of the two bounds \secref{sct:2.2.3} sets, and asks two things: whether the mechanism exists, and whether it is governance-relevant beyond what \ac{DORA} and the \ac{EU} \ac{AI} Act already require. A No to either part codes the answer as a rejection (Table~\ref{tab:plan_rules}).
+
+On the blind-spot question, two experts affirmed and two partially affirmed, choosing the middle option: that \ac{DORA} addresses the distinction under some provisions but inconsistently. None rejected, and one did not respond. With fewer than three affirming, the item did not establish the limb. On the mechanism question, three affirmed both parts and two rejected it, both on existence, so this item, taken alone, supported the limb. By part, three affirmed existence and four relevance, and one could not judge relevance. The mechanism question also carries RQ1's one empirical part, the experts' recognition of the paradox (\secref{sct:2.5.3}); under the plan it counts as one of H2(b)'s two questions. The limb rests on two questions and is read as supported only where both support it (\appref{app:plan_rules}), so H2(b) was not supported. H2's R2 limbs are reported with the R2 cases (\secref{sct:4.3.3}).
+
+\subsubsection{Comments and the Revision to Version 2.0}\label{sct:4.2.5}
+
+The written comments and the session answers yielded 162 recommendations and factual claims. Each was checked against the specification, and against the source where one was cited. Of the 162, 121 were merged into 52 candidate changes, of which 50 led to a change in version 2.0 and two were not adopted. The other 41 confirmed version 1.0, pointed to future work, elaborated written answers, or concerned the method or the scenarios. Two experts judged Scenarios~A and~C fairly drawn, one deferred the answer, and two did not answer; none judged either over-determined, and none proposed a change to them.
+
+All four experts who answered on the time an assessment takes doubted that one assessor could complete an assessment in a sitting of about 90 minutes, the designer's working assumption. On the programme and portfolio tiers, which they judged for plausibility only (\secref{sct:3.3.3}), four questioned whether the rules can be applied as written. Four questioned the feasibility of the barbell's safe end, and of the tested second provider that High-Resilience Implementation requires, where the capacity to self-host is scarce and a market for a small language such as Icelandic may have no adequate open-weight model. Four raised how the scoring treats hosting. Two found that a hosted service can hardly score low: one because the lower provider-discretion anchors require contract terms that standard hosted services do not offer; the other because the Standard turbulence band is nearly unreachable for a hosted model. One of those two, and two more in part, found that the lowest discretion anchor holds only while the model version is fixed. Three asked the gap diagnostic to recognise parties beyond the host and the model provider, such as resellers and integrators.\looseness=-1
+
+The revision itself is counted in a different unit, the element of the instrument changed: 77 in all. The panel's ratings and comments prompted 52 of the 77, a count of elements and not of the candidate changes above, and the author's own architectural review the other 25. All 77 were made before any practitioner took part. There are five principal changes. The countervailing power modifier was removed. A hosting-neutrality rule was added, under which where a model runs moves a score only through the control over the model it confers. Five further gap-diagnostic questions were added, with definitions of the model provider, the infrastructure provider, and any intermediary. A Hold outcome was added, which defers a pre-contract decision that cannot identify the governing framework. Finally, a statement was added of who supplies each input, and from which records. Two anticipated scores are affected under version 2.0: Scenario~C's Volatility moves from 1 to 2, and Scenario~A's resource concentration can no longer be assigned on the scenario's evidence (\secref{sct:4.3.2}).
+
+Before R2, the version 2.0 logic was re-verified over its 128{,}000 profiles: the version 1.0 space with the modifier removed and a pre-contract flag added. Every profile yields one output, and the other properties held as in version 1.0; the designed two-level step occurs in eight profiles. The run after R2, with the three rules removed, returned the same output for every profile. Hold occurs only for a pre-contract assessment whose Ambiguity scores 3, and every other profile yields the intervention version 1.0 gives without the modifier. Figure~\ref{fig:procedure} shows version 2.0 from end to end.
+
+\begin{figure}[p]
+  \centering
+  \begin{altfigure}{Flow diagram of the AIDE version 2.0 from start to finish, read from the top. One AI capability and the provider arrangement behind it enter. Step 1, the VUCA pre-diagnostic, scores Volatility, Uncertainty, Complexity, and Ambiguity from 0 to 3 each and returns a total from 0 to 12, a governance intensity and predicted failure modes. Step 2, the dependency assessment, scores resource criticality, provider discretion and resource concentration from 1 to 5 each and returns the Dependency Index from 3 to 15, provider power and the hold-up flag. Step 3, the gap diagnostic, asks 16 questions, three of which decide whether the infrastructure--service gap is confirmed. Step 4 scores nothing new: the matrix returns a sourcing mode and the cascade returns exactly one output: Hold, or one of the four interventions, Standard Adoption, High-Resilience Implementation, Architectural Redesign or Veto. A dashed line separates these four per-capability steps from Step 5, in which the programme tier returns a design and the portfolio tier a posture. The project-tier result goes to the authorisation that initiates the project and to its decision gates, and the capability is reassessed every year, with Step 1 repeated every quarter where resource criticality is 4 or more, and on an event, which returns it to the start.}
+  \input{figures/aide_procedure}
+  \end{altfigure}
+  \caption{The AIDE (v2.0) End to End: What Each Step Scores and Returns}\label{fig:procedure}
+  \figurenote{The scores and the gap result are carried to Step~4, and one Veto trigger reads the programme tier's result (Figure~\ref{fig:spec_tree}, which gives the rules behind Step~4). The matrices are in Figure~\ref{fig:tier_matrices}; version 1.0, which the experts rated, differed principally in the five changes of \secref{sct:4.2.5}. R1 rated the version 1.0 anchors of Steps 1 and 2 (\secref{sct:4.2}); R2 applied Steps 1 to 4 to two capabilities in production, with the three deciding gap questions (\secref{sct:4.3}); Step~5 is specified and untested. \acsu{AI} = artificial intelligence; \acsu{AIDE} = AI Dependency Evaluation; RI = resource criticality; PD = provider discretion; RC = resource concentration; DI = Dependency Index; max(PD, RC) = the higher of the two; \acs{VUCA} = Volatility, Uncertainty, Complexity, and Ambiguity.} % chktex 36 (max(PD, RC) is notation, not prose)
+\end{figure}
+
+\subsubsection{What the Version 2.0 Rules Return}\label{sct:4.2.6}
+
+A descriptive count shows how the rules distribute their outputs, each combination counted once. Before a commitment (half of the 128{,}000 profiles), the quarter whose Ambiguity scores 3 return Hold; in production none do. Figure~\ref{fig:saturation} shows the other 48{,}000. Among them the response rises with criticality: Architectural Redesign is returned for none at criticality 1 or 2, 40\% at 3, 84\% at 4, and 68\% at 5, where Veto takes a further 20\%. Standard Adoption is returned for 5\% of the 48{,}000. The dependency matters most for critical capabilities on a model the provider can change without an enforceable bound: criticality 4 or 5 and provider discretion 3 or more. Of those combinations (11{,}520 of the 48{,}000), 78\% return Architectural Redesign and 17\% Veto, 95\% together. The shares are the same among the 15{,}360 such profiles in production. The other 5\% return High-Resilience Implementation: discretion 3, no confirmed gap, and an index of 9 or less. Across those 15{,}360, the turbulence inputs never move the intervention between High-Resilience Implementation and the two most stringent outputs. They separate Architectural Redesign from Veto only at the highest total (\secref{sct:5.3}).
+
+\begin{figure}[!t]
+  \centering
+  \input{figures/saturation}
+  \caption{The Intervention the Rules Return Before a Commitment, by Criticality and, for Critical Capabilities, by Provider Discretion (v2.0)}\label{fig:saturation}
+  \figurenote{Each combination of inputs that returns an intervention is counted once, for an assessment before a commitment: the four turbulence scores (0 to 3); criticality, provider discretion, and concentration (1 to 5); and the gap confirmed or not. The shares are of possible combinations, not of how often each occurs in practice. Panel (b) is the part of panel (a) with criticality 4 or 5 and provider discretion 3 to 5. The four interventions are defined in \secref{sct:4.1.2}. Not drawn is Hold (\secref{sct:4.2.5}), which is not an intervention: it applies to the further 16{,}000 combinations whose Ambiguity scores 3, a quarter of the 64{,}000 because one of the four Ambiguity scores triggers it, not because a quarter of assessments would be held. In production those combinations return an intervention too, and of the 15{,}360 at criticality 4 or 5 and provider discretion 3 to 5, 95\% return Architectural Redesign or Veto.}
+\end{figure}
+
+\Needspace{6\baselineskip}
+\subsection{R2: Practitioner Evaluation}\label{sct:4.3}
+
+\subsubsection{Recruitment and Completion}\label{sct:4.3.1}
+
+\enlargethispage{2\baselineskip}Recruitment began on 28~August 2026, as for R1 (\secref{sct:4.2.1}). Six institutions, among them the major banks, were approached directly: two declined for lack of time, one redirected the enquiry internally, and none took the approach further. About 40 practitioners were then contacted individually, and the study was announced on social media. Three practitioners accepted, and all three completed all three phases; their records were collected between 18~October and 6~November 2026. The round thus closed at three, below the plan's minimum of six, and the plan's case-study route applies (\secref{sct:3.3.5}; \appref{app:plan_route}); the cases are reported together (\secref{sct:3.3.7}).
+
+\subsubsection{The Conditions of the Cases}\label{sct:4.3.2}
+
+This section gives the tools the practitioners declared, their familiarity ratings, and their Phase~2 scores against the answer key. All three practitioners declared an \ac{AI} assistant for both phases and web search for Phase~1; the roles declared for the assistant ranged from a drafting and structuring partner for Phase~1 to drafting and entering answers and selecting scores for the practitioner's review. The familiarity self-ratings ranged from 4 to 5 for \ac{DORA}, from 2 to 4 for the \ac{EU} \ac{AI} Act, and from 2 to 5 for how model providers change, retire, or reprice models.
+
+The answer key is the designer's own scoring. For Scenario~A it is resource criticality 5, provider discretion 4, and resource concentration 4, with the gap present and the hold-up flag raised, and 2 on each turbulence dimension, a \ac{VUCA} total of 8. These return Architectural Redesign and predict all four failure modes. Its criticality is 5 because the output is the evidentiary basis of statutory suspicious transaction reports and the manual substitute cannot carry the volume; its discretion 4 because a change reached the capability at one week's notice, and no contract bounds further changes; and its concentration 4 because no alternative has been tested and the bank estimates more than half of the prompt library to be specific to the model.
+
+For Scenario~C, credit decision support on a platform-hosted fine-tune, the key is 3 on each condition, the gap present, and the same turbulence scores. These return High-Resilience Implementation and predict three of the modes, all but brittleness. Scenario~C's criticality is 3 because the output advises a loan officer who decides; its discretion 3 because the provider controls the base model, under published notice, and the fine-tune's retirement, under a published date; and its concentration 3 because one credible alternative exists and the fine-tune would have to be rebuilt.\looseness=-1
+
+On Scenario~C, discretion matched the key in all three cases. Criticality matched it in one, with one case below the key and one above, and concentration in two, with one above. One case matched the key on all three conditions. Two \ac{VUCA} totals were 6 and one was 8, all in the key's Elevated band and each with complexity scored 2. Two results matched the key's, one of them on the turbulence band alone, since at criticality 2, with discretion and concentration at 3, no dependency trigger fires. The third returned Architectural Redesign, since criticality 4 with concentration 4 places the capability in the danger quadrant.
+
+On Scenario~A, discretion matched the key in all three cases, criticality in two, with one below it, and concentration in the two cases that scored it. In those two, the result, the hold-up flag, and the \ac{VUCA} total were the key's. Scenario~A's resource concentration of 4, in the key and in both cases that scored it, rests on the scenario's internal estimate of prompt specificity, which the version 2.0 anchor does not accept as evidence; so do the hold-up flag and the brittleness prediction that follow from it. The intervention does not depend on that score: criticality 5 with discretion 4 places the capability in the danger quadrant, and at the key's other inputs every value of resource concentration returns Architectural Redesign.
+
+\subsubsection{The Cases by Hypothesis}\label{sct:4.3.3}
+
+All three cases' Phase~1 and Phase~2 records were coded under the coding rules (\appref{app:plan_coding}): inclusion under the same two criteria in both phases, de-duplication within each phase, then the novelty rule across the phases. Table~\ref{tab:verdicts} gives each limb's outcome. As administered, the instrument found no exposure the Phase~1 records had missed, the distinction it is built on was already in two of those records and partly in the third, and where its result differed from a practitioner's own it was one level stricter.
+
+\textbf{H1.} No Phase~2 characteristic was novel in any case or scenario. Of the 37 included Phase~2 characteristics (Table~\ref{tab:r2_case}), nine made a point the Phase~1 record had not, on an exposure it had already addressed, and were coded sharpened: a periodic review of the dependency, with the scores checked independently; that the third-party risk assessment should distinguish the model provider from the infrastructure provider, coded twice; a funded programme for the redesign of the dependency; a quarterly reassessment; a move of the capability to an open-weight model under the institution's control, coded in both scenarios (in Scenario~A with frontier models confined to non-critical use); a prompt library refactored into model-agnostic templates; and that an estimate of how far the prompts are specific to the model is not a measured loss on an alternative. The other 28 restated a Phase~1 point; none reversed one.
+
+The Phase~2 count was below the Phase~1 count in every case and scenario (in the one case where Scenario~A returned no result, the Phase~2 record holds none of the answers that are given after a result), so H1(a) failed. With no novel characteristic, H1(b) could not be read: no rating could show whether a practitioner recognised one as governance-relevant.
+
+\begin{table}[htbp]
+  \centering
+  \caption{The Hypothesis Limbs: What Was Measured and What Was Found}\label{tab:verdicts}
+  \small
+  \begin{tabularx}{\textwidth}{L{1.3cm} L{4.6cm} Y L{2.6cm}}
+    \toprule
+    \textbf{Limb} & \textbf{What was measured} & \textbf{What was found} & \textbf{Outcome} \\
+    \midrule
+    H1(a) & Novel characteristics; the Phase~2 count against the Phase~1 count & None novel; Phase~2 below Phase~1 in every case and scenario & Failed \\
+    H1(b) & Importance ratings of the novel items & No novel item to rate & Could not be read \\
+    H2(b) & The experts' two written questions (R1, \secref{sct:4.2.4}) & Blind spot: two affirmed, two in part, one gave no response; mechanism: three affirmed, two rejected & Not supported \\
+    H2(a) & Whether the baseline already held the infrastructure--service distinction & Present in two baselines, in part in one & Contradicted H2 \\
+    H2(c) & Importance of the four items that carry the distinction & Ten ratings of 5 and two of 4 & Supported \\
+    H3(a) & The practitioner's own intervention against the instrument's & Three of five pairs diverged, each by one level & Not falsified \\
+    H3(b) & The rating of each result's direction & Median of 5 & Satisfied \\
+    H4 & Agreement on Scenario~C in each phase & The three baselines agreed, so the test did not run & Not tested \\
+    \bottomrule
+  \end{tabularx}
+  \par\smallskip{\footnotesize\raggedright\textit{\notelabel.} The rules are in Table~\ref{tab:plan_rules}, and each outcome is given in its rule's own words, H2(b) in those of \appref{app:plan_rules} (\secref{sct:3.3.6}); H2(b) comes first because R1 tested it first. On these three cases H1 and H2 are not supported, H3's conditions were met, and H4 was not tested; no inference is drawn from three cases. H1--H4 = the hypotheses (\secref{sct:2.5.3}); R1 = the expert review.\par}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{R2 Cases: Coded Characteristics by Scenario}\label{tab:r2_case}
+  \small
+  \begin{tabular}{l *{3}{S[table-format=2.0]}}
+    \toprule
+    \textbf{Code} & {\textbf{Scenario A}} & {\textbf{Scenario C}} & {\textbf{Both}} \\
+    \midrule
+    Included, Phase~1 & 29 & 31 & 60 \\
+    Included, Phase~2 & 16 & 21 & 37 \\
+    \quad of which \textit{novel} & 0 & 0 & 0 \\
+    \quad of which \textit{corrected} & 0 & 0 & 0 \\
+    \quad of which \textit{sharpened} & 5 & 4 & 9 \\
+    \quad of which \textit{carried} & 11 & 17 & 28 \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip{\footnotesize\raggedright\textit{\notelabel.} The three practitioners' records together, coded under the coding rules (\appref{app:plan}); Phase~1 = the practitioner's own assessment; Phase~2 = the assessment with the \acs{AIDE}; novel = an exposure absent from Phase~1; corrected = a Phase~1 claim reversed; sharpened = a new point on an exposure Phase~1 already addressed; carried = a Phase~1 point made again; novelty codes apply to included Phase~2 characteristics only.\par}
+\end{table}
+
+In the Phase~3 checklist (\secref{sct:3.3.4}), each practitioner judged which of the 16 list items they had raised in Phase~1. That judgement agreed with the coding on 44 of the 47 instances answered yes or no; one was answered \textit{Not sure}. In two of the three disagreements the practitioner judged an item raised that the Phase~1 record does not contain, and in one judged an item not raised that the record addresses.\looseness=-1
+
+\textbf{What the baselines left out.} Set against the checklist, the coding also shows what each record omitted. The three records had 48 chances to address the 16 items, and they did not address 18. Fourteen of the 18 fell among the 13 items that the Phase~2 scoring did not ask about, which had 39 of the chances (3 to 8 not addressed in each record); the other four fell among the three items it could ask about. The practitioners rated 17 of the 18 at 4 or 5 for importance, as they did 47 of all 48. Three arrangements were absent from all three records: a measurement of the performance lost on switching, a right to terminate on a model change, and the terms on prompts and outputs.
+
+\textbf{H2.} In two cases, the practitioner's answer and the coding of the Phase~1 record agreed that the infrastructure--service distinction was already present in the baseline; in the other, both read it as present in part. The distinction was thus present in two baselines and absent from none (present in part counts toward neither; Table~\ref{tab:plan_rules}), so H2(a) contradicted H2. Of the 12 ratings the practitioners gave the four list items that carry the distinction, 10 were 5 and two were 4, so each practitioner judged it non-trivial and H2(c) was supported.
+
+\begin{figure}[tbp]
+  \centering
+  \input{figures/r2_interventions}
+  \caption{Interventions on Scenarios A and C: The Answer Key, the Practitioners' Own, and the Instrument's}\label{fig:r2_interventions} % chktex 13 (a capital letter before a colon, not a sentence end)
+  \figurenote{Each box gives a number of cases, three in each \textit{own} and \textit{\acs{AIDE}} column. \textit{Own} is the practitioner's Phase~1 intervention, mapped onto the instrument's levels by what it would do (\appref{app:plan_coding}); \textit{\acs{AIDE}} is the instrument's result on the practitioner's own Phase~2 scores; the diamond is the answer key, the designer's own scoring, whose resource concentration of 4 on Scenario~A rests on evidence the version 2.0 anchor does not accept (\secref{sct:4.3.2}). The dashed box is a result not shown, because resource concentration was not scored. The boxes are not linked across columns. \acs{RI} = resource criticality; \acs{PD} = provider discretion; \acs{RC} = resource concentration; \acs{VUCA} = the total of the four turbulence scores.}
+\end{figure}
+
+\textbf{H3.} The practitioners' Phase~1 interventions were mapped onto the instrument's intervention levels by what they would do. All six sets, three cases by two scenarios, mapped to High-Resilience Implementation (Figure~\ref{fig:r2_interventions}): each held an exit plan or a tested migration to the alternative and the tracking of the provider's changes; none held a funded migration out of the condition. Three held a tested alternative model. The other three held an alternative to be assessed, not tested, and so met only part of what that level requires. They went beyond Standard Adoption, and the coding placed them at High-Resilience Implementation. The mapping rule places a set at the most interventionist level it ``clearly satisfies'' (\appref{app:plan_coding}), and on a strict reading of those words these three sets would map to Standard Adoption instead. The choice changes no outcome. These three are the baselines of the three pairs that diverge below; mapped at Standard Adoption, those pairs would diverge by two levels and not one, and the outcomes of H3 and H4 would be the same.
+
+Five of the six pairs (a practitioner's mapped level and the instrument's result) could be compared. On Scenario~C the instrument, on each practitioner's own scores, returned the practitioner's own level in two cases and Architectural Redesign in the third; on Scenario~A it returned Architectural Redesign in two cases (\secref{sct:4.3.2}; Figure~\ref{fig:r2_interventions}). In the remaining case the Scenario~A result was not shown. The study tool returns a result only from a complete set of inputs, and in that case resource concentration was skipped (\secref{sct:4.3.2}). On the scores given in that case, the instrument would have returned Architectural Redesign whatever the skipped condition, but the plan does not count a pair without a computed intervention.
+
+Three of the five comparable pairs therefore diverged, each by one level, at least half, as the plan requires, so H3(a) was not falsified. The practitioners rated the direction of the three divergent results 5 and of the other two 4, a median of 5, which satisfied H3(b); every realism rating was 3.\looseness=-1
+
+\textbf{H4.} The hypothesis compares the dispersion of several assessors' Scenario~C outputs where their baselines diverge; the three baselines mapped to the same level, so the test's gate was not met and H4 was not tested.
+
+\textbf{The debrief.} The written debrief answers of all three cases were coded thematically, and the main codes are reported, not the answers, each with the number of cases it holds for:
+\begin{itemize}[label={}, leftmargin=1.5em, itemindent=-1.5em, itemsep=0pt, topsep=2pt]
+  \item \textbf{Interventions for the governance committee:} in two cases, a combination of the practitioner's own Phase~1 interventions and those recommended after the results; in the third, the set recommended after the results, with the practitioner's own Phase~1 interventions as its evidence.\looseness=-1
+  \item \textbf{What surfaced the model-layer and provider issues:} the \ac{AI} assistant in two cases; in the third, the practitioner's own framing, the assistant answering only when asked.
+  \item \textbf{The failure modes the instrument predicted in each of the five results:} as expected in two cases; in part in the third, where the instrument's explanation for Scenario~C, that switching providers does not restore the capability to a predictable baseline, claimed more than the scenario showed. The practitioners named as expected all four modes in two results, brittleness, anxiety, and nonlinearity in one, and anxiety and nonlinearity in the other two, in one of them with that reservation.
+  \item \textbf{Use by a governance team on its own:} possible in two cases, with a short guide and worked examples, in one of them as an aid for challenging an assessment, not as the compliance decision itself; in the third, not in its current form, which would need sector calibration and the programme tier's method. All three named the roles or the team it needs.
+  \item \textbf{The infrastructure--service distinction:} actionable at both the programme and the portfolio level in all three cases, in one by architectural rather than contractual levers.
+  \item \textbf{Whether institutions in the sector govern a model provider separately today:} not known, in two cases; in the third, the answer was that they do not.
+  \item \textbf{What the instrument lacks:} in two cases, a fallback's capacity as distinct from its existence; in two, cost and feasibility beside its recommendations; in one, a route for a condition that cannot be scored on the evidence given; in one, the programme tier's method where the project tier escalates to it, and the serving and filter layer as a dependency of its own.
+  \item \textbf{What it could cut:} repeated or overlapping wording, in all three cases; the failure-mode labels, made optional in one case and removed in another as duplicating the turbulence scores; in one case, length, with a shorter form for regular reviews.
+\end{itemize}

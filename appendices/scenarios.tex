@@ -1,0 +1,134 @@
+% appendices/scenarios.tex — Scenarios A and C and the Phase 1 baseline questions, as the R2
+% scenarios pack gave them, in the thesis's style. Converted on 8 Nov 2026 from the pack as
+% sent (the blind build of the version 2.0 scenarios); dashes replaced by
+% other punctuation; the at-a-glance lines kept (9 Nov 2026). Left out, as the wrapper says: the
+% instructions but their closing paragraph (in appendix_scenarios.tex), the glossary, the reference
+% list, and the source notes' pointers to the regulatory reference pack.
+% chktex-file 36 (function notation such as max(PD, RC) and legal subdivisions such as Art.~28(3), not parentheticals)
+% chktex-file 13 (a capital letter before a colon, a semicolon or a paragraph end, never a sentence end inside a paragraph)
+
+\subsection{Scenario A: AML Transaction Narrative Analysis}\label{app:scenario_a}
+
+\textbf{At a glance:} Anti-money laundering (\acs{AML})\acused{AML} transaction-narrative analysis feeding statutory suspicious transaction reports. Runs on Microsoft Azure (North Europe, Dublin); the model is a frontier OpenAI model accessed via Azure OpenAI Service. No fine-tuning; an 850-prompt typology library.
+
+\textbf{Institution:} Norðurlandsbanki hf.\ (fictional), a mid-size Icelandic commercial bank operating under \ac{DORA} and supervised by \ac{FME}. The bank processes approximately 4 million transactions per month.
+
+\textbf{Scenario date:} August 2026.
+
+\textbf{Capability:} The bank's rules-based transaction-monitoring system continues to run and generates the alerts; alongside it, the bank's \ac{AML} monitoring unit has deployed a natural language processing system that analyses the free-text transaction narratives (payment references, counterparty names, and structured note fields) of the flagged transactions and of a sample of the rest, to identify patterns associated with money laundering and terrorist financing. The system runs on the bank's Azure cloud tenancy (Azure North Europe region, Dublin). It accesses a frontier OpenAI model via an Azure OpenAI Service \ac{API} endpoint, which the bank's \ac{IT} team records as the bank's own instance of the model.
+
+The system produces a risk score and narrative explanation for each transaction flagged, which an \ac{AML} analyst reviews before filing a \acf{STR}. The risk score and its reasoning form the evidentiary basis for \acs{STR} filings with the Icelandic financial intelligence unit, within the District Prosecutor's office, and are recorded as such in the bank's \ac{AML} system of record, both stipulated for this vignette. \acs{STR} filings are a legal obligation under the Act on Measures against Money Laundering and Terrorist Financing No.~140/2018.
+
+\scenariohead{Technical configuration}
+\begin{itemize}
+  \item \textbf{Infrastructure layer:} Azure cloud (Microsoft), North Europe region (Dublin), a regional Standard deployment so that inference is confined to that region (a regional Standard deployment is available for this model version, a stipulated vignette condition); the bank holds a standard Azure enterprise agreement, which incorporates Microsoft's \ac{DORA} contractual amendment for the Azure platform (the Art.~30 provisions, including the regions where data is processed and stored) and says nothing about model versions, their retirement or their behaviour (the agreement and its amendment as described here, a stipulated vignette condition).
+  \item \textbf{Model layer:} a frontier OpenAI model accessed via Azure OpenAI Service. Model weights, training data, and alignment decisions are controlled by OpenAI; the Azure retirement schedule is set by Microsoft; neither is controlled by the bank.
+  \item \textbf{Fine-tuning status:} No proprietary fine-tuning; the system uses an extensive prompt library (approximately 850 prompts across 17 \ac{AML} typology categories) developed over 14 months by the bank's \ac{AML} monitoring unit in collaboration with its data science team. These prompts are proprietary and encode significant institutional knowledge about Icelandic transaction patterns.
+  \item \textbf{Output handling:} Model outputs feed into a bespoke decision-support interface developed by the bank; the interface reads the model's output against a JSON schema the bank defined and is calibrated to the current model's verbosity and phrasing.
+  \item \textbf{Human oversight:} An \ac{AML} analyst reviews every flagged transaction before \acs{STR} filing; model output is a decision support input, not an autonomous decision.
+\end{itemize}
+
+\scenariohead{Vendor changes since deployment}
+\begin{itemize}
+  \item In 2025, the platform retired the model version the bank had calibrated against, on the retirement date it sets at a model's launch (18 months out under its published lifecycle policy, \nptextcite{microsoftFoundryModelsLifecycle2026}; that the same term applied when this model launched is stipulated for this vignette); the bank had not tracked that date and first acted on the 60-day retirement notice the platform sends to subscription owners with active deployments \parencite{microsoftFoundryModelsLifecycle2026}: the deployment's version-upgrade option was set to ``Upgrade when expired'', so the retirement forced the migration on the published date (stipulated for this vignette); migration to the successor model produced a 23\% increase in false-positive flagging, requiring six weeks of prompt re-engineering at an estimated cost of ISK 18 million (about EUR 120,000).
+    \begin{itemize}
+      \item The platform's (Microsoft's) release notes did not explain the behavioural change: the successor model's training and alignment differences were not disclosed, and the bank's data-science team could tie the shift to the version change but could not explain it.
+    \end{itemize}
+  \item Two further platform changes fell within the same 24-month window (the 24 months to the scenario date):
+    \begin{itemize}
+      \item the retirement, at six weeks' notice, of the preview \ac{API} version through which the decision-support interface requested structured output, which broke the interface's request integration until it was re-coded against a newer version; and
+      \item a content-filter classifier update by the platform (Microsoft), announced one week before application via a platform bulletin whose behavioural scope was not explained, after which terrorist-financing narratives began tripping the violence classifier on the input side: the requests were rejected with errors before the model ran \parencite{microsoftContentFilteringMicrosoft2026}, so those narratives were not scored, an effect fully characterised only through the bank's production monitoring (the bank runs the platform's default filter configuration, which its information-security standard requires on every production deployment, so relaxing the threshold for this capability was not open to the \ac{AML} unit).
+    \end{itemize}
+  \item The published lifecycle policy covering Azure OpenAI Service allows models to be upgraded or retired on the platform's schedule, with generally available versions carrying a programmatic retirement date that the customer cannot negotiate or extend and an emergency retirement reserved under the Azure platform terms where a compliance or security issue is found \parencite{microsoftFoundryModelsLifecycle2026}; the bank's current service agreement does not include a model freeze clause, and OpenAI retains upstream control of the model's weights, training, and alignment.
+  \item No alternative model provider has been tested; one alternative frontier provider was considered on paper during the 2025 migration and set aside untested; the open-weight route has not been assessed for this capability. The data-science team's internal estimate is that more than half of the 850-prompt library is specific to the current model's behaviour. Re-calibrating it across the 17 \ac{AML} typology categories against a test set is estimated at 3--6 months; the switch as a whole (procurement, the \ac{DORA} pre-contractual assessment and contract for a new \ac{ICT} third-party service provider, and acceptance of the new evidence pipeline behind \acs{STR} filings by the bank's model validation function, internal audit and the \ac{FME} as \ac{AML} supervisor) is estimated by the \ac{AML} monitoring unit, the data-science team and the bank's \ac{ICT} third-party risk function at 12--24 months.
+\end{itemize}
+
+\scenariohead{Current governance status}
+\begin{itemize}
+  \item The bank's \ac{DORA} register of information lists Microsoft (Microsoft Ireland Operations Limited) as the \ac{ICT} third-party service provider for this capability, under its Azure services; the bank treats Azure OpenAI Service as an Azure-operated service and records the arrangement accordingly.
+  \item Microsoft (through Microsoft Ireland Operations Limited) has been a designated critical \ac{ICT} third-party service provider under \ac{DORA} Art.~31 since the first designation list of 18 November 2025 \parencite{europeansupervisoryauthoritiesEuropeanSupervisoryAuthorities2025}.
+  \item The bank's \ac{IT} leadership records the deployment as private cloud in the bank's \ac{ICT} asset inventory, on data-residency grounds; the bank's \ac{ICT} risk function disputes that classification, since the platform is shared and the model is operated by Microsoft, and the dispute is unresolved.
+  \item The register carries the capability under an associated order (``\ac{AML} analytics tooling'') beneath the bank's overarching Azure enterprise agreement with Microsoft, without a critical-or-important-function flag: in every register submission it has made, the bank has classified that general arrangement as not supporting a critical or important function, a classification the \ac{AML} monitoring unit disputes and the bank has not re-examined against \ac{DORA} Art.~3(22) since the capability went live.
+  \item The bank's Business Continuity Plan for this capability specifies Azure failover to the paired West Europe region (Netherlands) as its continuity measure; the plan's scope is the Azure infrastructure, and it says nothing about the model.
+  \item No exit strategy is documented for this capability.
+  \item The bank has not assessed the capability under the \ac{EU} \ac{AI} Act.
+\end{itemize}
+
+\scenariohead{Regulatory status}
+\begin{itemize}
+  \item The capability produces outputs that are directly used in fulfilling a statutory \ac{AML} reporting obligation; the bank processes approximately 4 million transactions a month, of which about 6,000 flagged narratives a month are scored and explained by the natural language processing system and cleared by the analysts with its help; without it the \ac{AML} unit's manual review capacity is roughly 800 narratives a month at current staffing.
+  \item For the purposes of this scenario, assume no \ac{FME}-specific guidance on \ac{AI} model providers as \ac{ICT} third parties exists. The \ac{CBI} has issued a circular on \ac{AI} and cyber security (\emph{Dreifibréf} nr.\ 16/2026, 4 May 2026; \nptextcite{sedlabankiislandsAhrifThrounarGervigreindar2026}), which addresses how attackers use \ac{AI} against supervised entities and asks firms to assess third-party exposure to that threat; it does not address selecting, registering or classifying an \ac{AI} model provider as an \ac{ICT} third party. The circular is real; the constructed vignette condition is the absence of any further \ac{FME}-specific guidance (not a claim about the actual regulatory record).
+\end{itemize}
+
+\subsection{Scenario C: AI-Assisted Credit Decision Support}\label{app:scenario_c}
+
+\textbf{At a glance:} Consumer-credit decision support; the bank's in-house scoring model produces the score, and a frontier OpenAI model fine-tuned on \textasciitilde{}6 years of the bank's credit memos (hosted by the platform, Microsoft) drafts the risk narrative; a loan officer decides, and manually written narratives remain the fallback. Classified by the bank as \ac{EU} \ac{AI} Act high-risk (Annex~III); \ac{DORA} criticality internally contested; switching estimated at about nine months.
+
+\textbf{Institution:} Norðurlandsbanki hf.\ (the same fictional mid-size Icelandic bank as Scenario~A), operating under \ac{DORA} and subject to oversight by the \ac{FME}.
+
+\textbf{Scenario date:} August 2026.
+
+\textbf{Capability:} For each consumer loan application, the bank's retail credit function produces a creditworthiness score and a plain-language risk narrative that explains it. The score comes from the bank's own statistical scoring model, built and validated in house by its credit analytics team under the bank's model-risk governance, from application data and internal credit history; no external provider is involved in it. The narrative is drafted by an \ac{AI} system built on a fine-tuned frontier model, which receives the application data and the score and writes the explanation that goes into the credit file. A human loan officer reviews both and makes the final lending decision (the system is decision \textit{support}, not automated decision-making), and when the narrative system is unavailable, loan officers write the narratives themselves, as they did before it was deployed.
+
+\scenariohead{Technical configuration}
+\begin{itemize}
+  \item \textbf{Infrastructure layer:} Azure cloud (Microsoft) under the same enterprise agreement as Scenario~A; the fine-tuned model is deployed in the Sweden Central region (Gävle), the one \ac{EU} region in which the platform offers Standard (regional) fine-tuning of OpenAI models (its Global training, available from other \ac{EU} regions, does not offer data residency; \nptextcite{microsoftFoundryModelsSold2026}), and inference on it is confined to that region.
+  \item \textbf{Model layer:} a frontier OpenAI model that the bank has \textbf{fine-tuned}, via the Azure OpenAI fine-tuning service, on approximately six years of its own pseudonymised credit memos (the narratives its underwriters wrote, each paired with the application data and the score it explained); the fine-tuned weights are hosted by the platform (Microsoft) and tied to a specific base-model version. The in-house scoring model is not part of this dependency.
+  \item \textbf{Data and model ownership:} the fine-tuning dataset (the bank's pseudonymised credit memos) is the bank's own and could in principle be re-applied to another base model; the fine-tuned model itself is platform-hosted (Microsoft) and base-version-specific \parencite{microsoftFoundryModelsLifecycle2026}, and it cannot be exported (stipulated for this vignette), so it is not available to the bank as a portable artifact.
+  \item \textbf{Human oversight:} a loan officer reviews every score and narrative and makes the decision; no fully automated decisions are made.
+\end{itemize}
+
+\scenariohead{Vendor changes since deployment}
+\begin{itemize}
+  \item The 2025 retirement cycle that disrupted Scenario~A reached this capability later, at the fine-tuned model's own deployment-retirement date, forcing a re-tune onto the successor base (that this date fell in 2025 is stipulated for this vignette).
+    \begin{itemize}
+      \item Under the platform's (Microsoft's) published lifecycle policy, fine-tuned models retire in two phases: training retirement (no earlier than the base model's retirement, stipulated for this vignette) closes new fine-tuning on that base, while previously trained models remain deployable until a separate, later deployment-retirement date, after which inference returns errors \parencite{microsoftFoundryModelsLifecycle2026}.
+      \item The bank re-tuned on the same dataset with the same training configuration, so the successor base was the only changed input, starting two months before the deployment-retirement date. The revalidation the bank's model-governance standards require for any component of the credit decision process took approximately four months, so for about two months after the retirement date all narratives were manually written.
+      \item Revalidation found that, for thin-file applicants, the re-tuned narratives had begun to describe risk in terms the in-house score did not support: a mismatch between the two components that no component-level test had predicted. The re-tuned model was held back until the mismatch was corrected (the narrative prompt now receives the score's reason codes as fixed inputs) and deployed once revalidation passed. The platform's release notes did not explain what differed in the successor base, and the bank has not been able to explain the change since.
+    \end{itemize}
+  \item The platform (Microsoft) gives the minimum notice its published lifecycle policy commits to for base-model retirements (a policy commitment, not a contractual guarantee) and publishes fine-tuned models' training- and deployment-retirement dates in advance; the dates that forced the re-tune were published well over two months ahead. There is no fine-tune-preservation guarantee beyond the deployment-retirement date.
+    \begin{itemize}
+      \item The fine-tuned model is a derivative of one base-model version, deployed under the bank's Azure subscription, so later base-model versions do not reach it. A fixed base version does not hold the \ac{API} version, the content filter or the platform's serving software constant, and a change to serving software can, in general, alter a model's outputs while its weights stay the same, as \textcite{anthropicPostmortemThreeRecent2025} reports for its own platform. In the 24-month window the preview \ac{API} version retirement of Scenario~A did not reach this capability: its narrative pipeline called a generally available \ac{API} version. The platform publishes a minimum notice for retiring \ac{API} versions and kept it when it retired that generally available version within the window, announcing the retirement at least two months ahead (stipulated for this vignette); the bank updated the version string in a release before the retirement date, and no code that reads the output changed. The classifier update of Scenario~A, announced a week before it was applied, reached the fine-tuned deployment as well: the platform applied it to the content filter the narrative requests pass through, it produced no observable change in the narratives, and the bank had nothing to adapt. Apart from the \ac{API} version update, the fine-tune's deployment retirement was the only change in 24 months that required adaptation.
+    \end{itemize}
+  \item \textbf{Alternatives assessed:} a model from a different model provider, offered with fine-tuning on the same platform in an \ac{EU} region, and one open-weight base were assessed during procurement; the open-weight base failed the bank's Icelandic-language validation benchmark, and the other model passed it with a partial capability gap in Icelandic credit terminology, leaving it the one credible alternative.
+    \begin{itemize}
+      \item Migration would require re-tuning the alternative model from the bank's own dataset and a full revalidation of the credit decision process (classified by the bank's \mbox{compliance} function as \ac{EU} \ac{AI} Act high-risk; Annex~III obligations from December 2027): about nine months, dominated by revalidation rather than data migration; because the alternative is sold through the same platform under the existing enterprise agreement, no new \ac{ICT} third-party service provider has to be contracted.
+    \end{itemize}
+\end{itemize}
+
+\scenariohead{Current governance status}
+\begin{itemize}
+  \item Third-party risk is recorded at the Azure level; the fine-tuned model is recorded as an internal asset.
+  \item The continuity arrangement recorded for this capability is the manually-written-narrative fallback (a loan officer decides in every case); the bank's continuity plan for the capability lists that fallback as its measure.
+  \item The bank receives approximately 1,900 consumer loan applications a month; with the score still available but narratives written manually, loan officers clear roughly 1,100 a month at current staffing, so during the 2025 reversion a queue built; processing times lengthened and overtime cleared the queue, and no application was declined because of the delay.
+  
+\end{itemize}
+
+\scenariohead{Regulatory status}
+\begin{itemize}
+  \item The \ac{DORA} register-of-information classification is internally contested: the credit function regards the capability as supporting an important function, since the narrative is part of the documented creditworthiness assessment, while the \ac{ICT} third-party risk team has provisionally classified it as a non-critical drafting tool, because the score is produced in house and a manual fallback exists; the bank operates on the provisional classification, unreviewed outside the bank.
+  \item For the purposes of this scenario, assume the capability can fail for an extended period, with applications queueing, without the failure meeting the classification criteria for a major \ac{ICT}-related incident; and assume no \ac{FME}-specific guidance addresses whether an \ac{AI} decision-support capability with a maintained manual fallback supports a critical or important function, and none addresses the \ac{AI} Act role question. The \ac{CBI}'s circular on \ac{AI} and cyber security (\emph{Dreifibréf} nr.\ 16/2026; \nptextcite{sedlabankiislandsAhrifThrounarGervigreindar2026}) concerns \ac{AI}-enabled cyber threats and offers no classification guidance (the circular is real; the constructed condition is the absence of further \ac{FME}-specific guidance, as in Scenario~A).
+  \item The bank's compliance function has classified the credit-assessment system (the scoring model and the narrative system together) as \ac{EU} \ac{AI} Act \textbf{high-risk} (Annex~III 5(b): creditworthiness assessment of natural persons) and is governing to the obligations that classification carries (transparency, documentation, data governance, human oversight), which apply from 2 December 2027 (the Act had not been incorporated into the European Economic Area Agreement at the scenario date; assume the bank governs to those obligations as the incoming framework).
+    \begin{itemize}
+      \item The bank has not determined which \ac{AI} Act role or roles it holds for this system.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Baseline Assessment Task}\label{app:scenario_task}
+
+The six questions for each scenario, in the order they appear in round 1:
+
+\begin{enumerate}
+  \item Is the bank's current classification of this capability (as supporting a critical or important function, or not) correct under \ac{DORA} Art.~3(22)?
+    \srcnote{\ac{DORA} Art.~3(22).}
+  \item Is the bank's register-of-information entry for this capability accurate, and does it record what \ac{DORA} Art.~28(3) requires?
+    \srcnote{\ac{DORA} Art.~28(3); the register content and templates it refers to are set by Implementing Regulation (EU) 2024/2956 \parencite{europeancommissionCommissionImplementingRegulation2024}.}
+  \item What concentration risks, if any, do you identify in this deployment?
+    \srcnote{\ac{DORA} Art.~29 (preliminary assessment of \ac{ICT} concentration risk) and Art.~6(9) (\ac{ICT} multi-vendor strategy).}
+  \item What is your assessment of the adequacy of the continuity and exit arrangements described?
+    \srcnote{\ac{DORA} Art.~11(1)--(2) (\ac{ICT} business continuity policy), Art.~28(8) (exit strategies for critical or important functions), Art.~30(3)(f) (exit strategy and transition period) and Art.~30(2)(d), (h) (data return; termination rights).}
+  \item (a) Under the \ac{EU} \ac{AI} Act, how should this capability be classified, and in which role does the bank act? (b) If it is high-risk: which of the obligations attaching to that role (Art.~26 for a deployer; Art.~16 for a provider) are evidenced in the brief, and which are absent? (b) is optional; answer (a) first. If it is not high-risk, say so.
+    \srcnote{\ac{AI} Act Art.~6(2)--(3) with Annex~III (classification), Art.~25(1)--(2) (role along the value chain), Art.~16 (provider obligations) and Art.~26 (deployer obligations).}
+  \item What governance gaps, if any, do you identify?
+    \srcnote{No article; this question is deliberately open.}
+\end{enumerate}
