@@ -1,0 +1,57 @@
+name: Build thesis
+
+# Builds everything from this repository alone, on every push and pull request: the PDF
+# with its checks (make), the lint and unit tests (make test), the logic verification
+# against its expected outputs, and a comparison of the new PDF with the committed one.
+# TeX Live is pinned (TeX Live 2026, the image of 13 Dec 2026) so that a later release
+# cannot reflow the text.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: texlive/texlive@sha256:4817e449593b3a0ae547200910a337721633926d5dbcd3116ec718e3be1f988d
+    env:
+      PDF: Hermannsson_MSc_Making-AI-Service-Dependencies-Visible.pdf
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tools the image may lack
+        run: apt-get update -qq && apt-get install -y -qq make poppler-utils python3 > /dev/null
+
+      - name: Keep the committed PDF for the comparison
+        run: cp "$PDF" /tmp/committed.pdf
+
+      - name: Build the PDF and run its checks
+        run: make
+
+      - name: Lint and unit tests
+        run: make test
+
+      - name: Logic verification
+        run: |
+          python3 verification/verify_aide_logic.py 2>&1 | diff - verification/expected_output_v1.0.txt
+          python3 verification/verify_aide_logic.py --v2 2>&1 | diff - verification/expected_output_v2.0.txt
+          python3 verification/verify_aide_logic.py --saturation 2>&1 | diff - verification/expected_output_saturation.txt
+
+      - name: The new PDF has the committed PDF's pages and text
+        run: |
+          test "$(pdfinfo .build/main.pdf | awk '/^Pages/{print $2}')" = "$(pdfinfo /tmp/committed.pdf | awk '/^Pages/{print $2}')"
+          pdftotext .build/main.pdf /tmp/built.txt
+          pdftotext /tmp/committed.pdf /tmp/committed.txt
+          diff /tmp/built.txt /tmp/committed.txt
+
+      - name: Keep the PDF this run built
+        uses: actions/upload-artifact@v4
+        with:
+          name: thesis-pdf
+          path: .build/main.pdf

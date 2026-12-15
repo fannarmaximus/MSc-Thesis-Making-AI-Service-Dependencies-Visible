@@ -30,6 +30,8 @@ make presubmit   # lists placeholders left in the text
 make test        # lint and structure tests
 ```
 
+GitHub builds it the same way on every push (`.github/workflows/build.yml`): the PDF and its checks, the tests, the logic verification, and a comparison of the new PDF with the committed one.
+
 ## Contents
 
 `main.tex`, `preamble/`, `frontmatter/`, `chapters/`, `appendices/`, `figures/` and `references/` hold the thesis source; `ruthesis.cls` is the class it is set in: the author's reworking of the official Reykjavik University template to APA 7, not official university material. `scripts/` and `tests/` hold the build checks; `verification/` holds the logic verification.
